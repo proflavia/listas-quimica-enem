@@ -19,6 +19,6 @@ const SITE = {
 /* ===== Registro dos alunos (preencher ao publicar) ===== */
 const CONFIG = {
   dominio: '*',                        // '*' = qualquer e-mail; ou só a parte depois do @ (ex.: aluno.escola.com.br); '' = sem identificação
-  registro: '',                     // URL /exec do Apps Script da planilha (fica vazia até a planilha existir)
+  registro: 'https://script.google.com/macros/s/AKfycbyG8OD_kfnBbOA53s_pmpX_cJyFUtByTY5CiykB2eQNPd4BWclH1di5TVir4fO4c-na/exec',                     // URL /exec do Apps Script da planilha (fica vazia até a planilha existir)
   turmas: ['Fórmula Química 2027']
 };
