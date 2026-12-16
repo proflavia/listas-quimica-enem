@@ -5,7 +5,7 @@
 const SITE = {
   disciplina: 'Química',
   escola: 'Fórmula Química do ENEM',            // aparece no cabeçalho
-  turma: 'Grupo de estudos',
+  turma: 'Fórmula Química 2027',
   apelido: 'listas de química',          // título grande da tela inicial
   turmas: '',
   prof: 'Prof.ª Flávia',                  // aparece no cabeçalho e no aviso de privacidade ("... recebe o seu e-mail")
@@ -20,5 +20,5 @@ const SITE = {
 const CONFIG = {
   dominio: '*',                        // '*' = qualquer e-mail; ou só a parte depois do @ (ex.: aluno.escola.com.br); '' = sem identificação
   registro: '',                     // URL /exec do Apps Script da planilha (fica vazia até a planilha existir)
-  turmas: ['Grupo de estudos']
+  turmas: ['Fórmula Química 2027']
 };
