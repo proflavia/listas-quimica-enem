@@ -185,7 +185,7 @@ function criarAbaTurma(ss, t, pos) {
   }
   tur.getRange(2, 2, LINHAS, formulas[0].length).setFormulas(formulas.map(r => r.map(F)));
   tur.getRange(2, 2, LINHAS, 1).setNumberFormat('dd/MM/yyyy HH:mm');
-  tur.getRange(2, COL_LISTA1, LINHAS, LISTAS.length).setNumberFormat('0"/10"');
+  if (LISTAS.length) tur.getRange(2, COL_LISTA1, LINHAS, LISTAS.length).setNumberFormat('0"/10"'); // app sem listas ainda: pula
   tur.getRange(2, 2, LINHAS, formulas[0].length).setHorizontalAlignment('center');
 
   tur.setColumnWidth(1, 280); tur.setColumnWidths(2, formulas[0].length, 130);
