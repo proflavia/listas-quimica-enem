@@ -24,7 +24,7 @@
  * Pode rodar "configurar" de novo quando quiser: os registros e a chamada colada são mantidos.
  */
 
-const URL_APP = 'https://USUARIO.github.io/NOME-DO-REPOSITORIO/'; // endereço público do app, com a barra no fim
+const URL_APP = 'https://proflavia.github.io/listas-quimica-enem/'; // endereço público do app, com a barra no fim
 
 // Preenchidos sozinhos a partir do listas.json do app (não editar):
 let DOMINIO = '', TURMAS = [], LISTAS = [], ROTULOS = {};
