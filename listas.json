@@ -6,30 +6,5 @@
  "turmas": [
   "Grupo de estudos"
  ],
- "listas": [
-  {
-   "tema": "Química Orgânica",
-   "curto": "Orgânica",
-   "lista": "Lista 1",
-   "titulo": "orgânica no enem",
-   "rota": "#/organica/lista-1",
-   "questoes": 10
-  },
-  {
-   "tema": "Química Orgânica",
-   "curto": "Orgânica",
-   "lista": "Lista 2",
-   "titulo": "nomenclatura: hidrocarbonetos",
-   "rota": "#/organica/lista-2",
-   "questoes": 10
-  },
-  {
-   "tema": "Química Orgânica",
-   "curto": "Orgânica",
-   "lista": "Lista 3",
-   "titulo": "nomenclatura: funções orgânicas",
-   "rota": "#/organica/lista-3",
-   "questoes": 10
-  }
- ]
+ "listas": []
 }
