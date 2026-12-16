@@ -561,7 +561,12 @@ const CONFIG = {
 /* ===== Motor do app. Não precisa mexer aqui para criar listas: temas e listas ficam em site.js; as questões, em listas/. ===== */
 const $ = id => document.getElementById(id);
 const ID_KEY = SITE.prefixo + '-aluno', FILA_KEY = SITE.prefixo + '-fila', DIA_KEY = SITE.prefixo + '-ultimo-acesso';
-const getAluno = () => { try { const a = JSON.parse(localStorage.getItem(ID_KEY) || 'null'); return a && a.email ? a : null; } catch(e){ return null; } };
+const getAluno = () => { try { const a = JSON.parse(localStorage.getItem(ID_KEY) || 'null'); if (!a || !a.email) return null;
+  // Turma renomeada ou removida no app: com uma turma só, passa para ela; com várias, pede o login de novo
+  if (CONFIG.turmas.length && CONFIG.turmas.indexOf(a.turma) < 0){
+    if (CONFIG.turmas.length > 1){ localStorage.removeItem(ID_KEY); return null; }
+    a.turma = CONFIG.turmas[0]; localStorage.setItem(ID_KEY, JSON.stringify(a)); }
+  return a; } catch(e){ return null; } };
 const setAluno = a => { try { if (a) localStorage.setItem(ID_KEY, JSON.stringify(a)); else localStorage.removeItem(ID_KEY); } catch(e){} };
 const precisaLogin = () => !!CONFIG.dominio && !getAluno();
 const QUALQUER = CONFIG.dominio === '*';   // '*' = aceita qualquer e-mail (Gmail, Hotmail...)
@@ -580,7 +585,7 @@ async function enviarFila(){
   try {
     let fila = []; try { fila = JSON.parse(localStorage.getItem(FILA_KEY) || '[]'); } catch(e){}
     while (fila.length){
-      await fetch(CONFIG.registro, { method: 'POST', mode: 'no-cors', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(fila[0]) });
+      await fetch(CONFIG.registro, { method: 'POST', mode: 'no-cors', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(CONFIG.turmas.length === 1 ? Object.assign({}, fila[0], { turma: CONFIG.turmas[0] }) : fila[0]) });
       fila.shift(); try { localStorage.setItem(FILA_KEY, JSON.stringify(fila)); } catch(e){}
     }
   } catch(e){} finally { enviando = false; }
