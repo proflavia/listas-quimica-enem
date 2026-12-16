@@ -1,0 +1,2174 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
+<title>Listas de Química · Fórmula Química do ENEM</title>
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#492638">
+<meta name="description" content="Listas interativas de Química do grupo de estudos Fórmula Química do ENEM.">
+<link rel="icon" type="image/png" href="icons/favicon.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Fórmula Q.">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<style>
+@font-face{font-family:'Archivo';font-style:normal;font-display:swap;font-weight:100 900;font-stretch:62% 125%;src:url(fonts/archivo-latin-wdth-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'Archivo';font-style:normal;font-display:swap;font-weight:100 900;font-stretch:62% 125%;src:url(fonts/archivo-latin-ext-wdth-normal.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:'Montserrat';font-style:normal;font-display:swap;font-weight:100 900;src:url(fonts/montserrat-latin-wght-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'Montserrat';font-style:normal;font-display:swap;font-weight:100 900;src:url(fonts/montserrat-latin-ext-wght-normal.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:'Montserrat';font-style:italic;font-display:swap;font-weight:100 900;src:url(fonts/montserrat-latin-wght-italic.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+</style>
+<style>
+:root{
+--bg:#FEF8F1; --surface:#FFFFFF; --ink:#33192A; --muted:#6B5162; --line:#EADBD2;
+--sign:#492638; --sign-ink:#FEF8F1; --lane:#DE7F4B; --road:#2E1824; --road-ink:#FEF8F1;
+--ok:#1B7A45; --ok-bg:#E2F2E8; --bad:#B23A25; --bad-bg:#FAE8E3;
+--tip-bg:#FBF1CF; --tip-ink:#5E4500; --mark-ok:#2FA463; --mark-bad:#C64574;
+--eq-bg:#F8EEE6;
+--f-display:'Archivo','Arial Black',sans-serif;
+--f-body:'Montserrat',system-ui,-apple-system,'Segoe UI',sans-serif;
+--f-mono:'Montserrat',system-ui,sans-serif;
+}
+@media (prefers-color-scheme: dark){
+:root:not([data-theme="light"]){
+--bg:#171217; --surface:#231A22; --ink:#F5ECE7; --muted:#BBAAB4; --line:#3D2D38;
+--sign:#7A3D5C; --sign-ink:#FEF8F1; --lane:#E8925F; --road:#0E0A0E; --road-ink:#FEF8F1;
+--ok:#5CCB8D; --ok-bg:#15301F; --bad:#F28C74; --bad-bg:#3A1C16;
+--tip-bg:#2D2610; --tip-ink:#F2D27A; --mark-ok:#2FA463; --mark-bad:#E0739A;
+--eq-bg:#1C151B; color-scheme:dark;
+}
+}
+:root[data-theme="dark"]{
+--bg:#171217; --surface:#231A22; --ink:#F5ECE7; --muted:#BBAAB4; --line:#3D2D38;
+--sign:#7A3D5C; --sign-ink:#FEF8F1; --lane:#E8925F; --road:#0E0A0E; --road-ink:#FEF8F1;
+--ok:#5CCB8D; --ok-bg:#15301F; --bad:#F28C74; --bad-bg:#3A1C16;
+--tip-bg:#2D2610; --tip-ink:#F2D27A; --mark-ok:#2FA463; --mark-bad:#E0739A;
+--eq-bg:#1C151B; color-scheme:dark;
+}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:17px;line-height:1.55}
+.wrap{max-width:720px;margin:0 auto;padding-block:20px 56px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:flex;flex-direction:column;gap:18px}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,summary:focus-visible{outline:3px solid var(--lane);outline-offset:2px}
+.plate{background:var(--sign);color:var(--sign-ink);border-radius:12px;padding:6px}
+.plate-inner{border:2px solid var(--sign-ink);border-radius:8px;padding:14px 18px 16px;display:flex;flex-direction:column;gap:2px}
+.eyebrow{font-family:var(--f-mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase;opacity:.9}
+.plate h1{font-family:var(--f-display);font-weight:700;font-size:clamp(38px,9vw,52px);line-height:1;margin:6px 0 0;letter-spacing:.01em;text-wrap:balance}
+.plate p{margin:4px 0 0;font-size:17px;opacity:.95}
+.road{background:var(--road);color:var(--road-ink);border-radius:10px;padding:10px 10px 12px;position:relative;overflow:hidden}
+.road-top{display:flex;justify-content:space-between;align-items:baseline;gap:8px;font-family:var(--f-mono);font-size:12px;letter-spacing:.06em;text-transform:uppercase;opacity:.85;margin-bottom:6px}
+.lane{position:relative;height:26px}
+.lane::before{content:"";position:absolute;left:0;right:0;top:50%;height:3px;transform:translateY(-50%);background:repeating-linear-gradient(90deg,var(--lane) 0 14px,transparent 14px 26px);opacity:.9}
+.car{position:absolute;top:50%;transform:translate(-50%,-50%);transition:left .5s ease;width:34px;height:20px}
+.marks{display:grid;grid-template-columns:repeat(10,1fr);gap:4px;margin-top:6px}
+.mk{height:32px;border-radius:5px;border:1.5px solid rgba(243,245,247,.35);background:transparent;color:var(--road-ink);font-family:var(--f-mono);font-size:13px;font-weight:600;padding:0;min-width:0}
+.mk.ok{background:var(--mark-ok);border-color:var(--mark-ok)}
+.mk.bad{background:var(--mark-bad);border-color:var(--mark-bad)}
+.mk.cur{outline:2.5px solid var(--lane);outline-offset:1px}
+.tools{background:var(--surface);border:1px solid var(--line);border-radius:12px}
+.tools summary{padding:14px 18px;font-weight:700;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:12px}
+.tools summary::-webkit-details-marker{display:none}
+.tools summary .chev{font-family:var(--f-mono);color:var(--muted);transition:transform .2s}
+.tools[open] summary .chev{transform:rotate(90deg)}
+.tools-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));gap:10px;padding:0 18px 18px}
+.tool{background:var(--eq-bg);border-radius:8px;padding:12px 14px;min-width:0}
+.tool h4{margin:0 0 6px;font-family:var(--f-mono);font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:600}
+.tool div{font-size:16px;line-height:1.9}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:22px;display:flex;flex-direction:column;gap:16px;min-width:0}
+.qhead{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.qnum{font-family:var(--f-display);font-size:26px;font-weight:700;line-height:1}
+.qnum span{color:var(--muted);font-weight:600}
+.src{font-family:var(--f-mono);font-size:12.5px;padding:3px 9px;border-radius:999px;border:1px solid var(--line);color:var(--muted)}
+.stmt{margin:0;font-size:18px;line-height:1.6}
+.opts{display:flex;flex-direction:column;gap:8px;margin:0;padding:0;list-style:none}
+.opt{display:flex;align-items:center;gap:12px;width:100%;text-align:left;background:var(--surface);border:1.5px solid var(--line);border-radius:10px;padding:11px 14px;transition:border-color .15s,background .15s}
+.opt:hover:not(:disabled){border-color:var(--sign)}
+.opt:disabled{cursor:default}
+.letter{flex:none;width:30px;height:30px;border-radius:6px;display:grid;place-items:center;font-family:var(--f-mono);font-weight:600;font-size:14px;background:var(--eq-bg);color:var(--ink)}
+.opt.is-correct{border-color:var(--ok);background:var(--ok-bg)}
+.opt.is-correct .letter{background:var(--ok);color:var(--surface)}
+.opt.is-wrong{border-color:var(--bad);background:var(--bad-bg)}
+.opt.is-wrong .letter{background:var(--bad);color:var(--surface)}
+.opt.is-dim{opacity:.55}
+.opt .tag{margin-left:auto;font-size:13px;font-weight:700;white-space:nowrap}
+.opt.is-correct .tag{color:var(--ok)}
+.opt.is-wrong .tag{color:var(--bad)}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.btn{border-radius:9px;padding:11px 18px;font-weight:700;border:1.5px solid var(--line);background:var(--surface)}
+.btn:hover{border-color:var(--sign)}
+.btn.primary{background:var(--sign);color:var(--sign-ink);border-color:var(--sign)}
+.btn.primary:hover{filter:brightness(1.08)}
+.btn.ghost{border-color:transparent;background:transparent;color:var(--muted);padding-inline:8px;text-decoration:underline;text-underline-offset:3px}
+.spacer{flex:1}
+.tip{background:var(--tip-bg);color:var(--tip-ink);border-radius:10px;padding:12px 16px;font-size:16px}
+.tip b{font-family:var(--f-mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase;display:block;margin-bottom:2px}
+.feedback{border-radius:10px;padding:12px 16px;font-weight:700;display:flex;gap:10px;align-items:center}
+.feedback.good{background:var(--ok-bg);color:var(--ok)}
+.feedback.bad{background:var(--bad-bg);color:var(--bad)}
+.feedback .ico{font-family:var(--f-mono);font-size:18px}
+.sol{border-top:2px dashed var(--line);padding-top:18px;display:flex;flex-direction:column;gap:14px;min-width:0}
+.sol h3{font-family:var(--f-display);font-size:28px;margin:0;line-height:1}
+.steps{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:14px;counter-reset:st}
+.step{display:grid;grid-template-columns:30px 1fr;gap:12px;counter-increment:st;min-width:0}
+.step::before{content:counter(st);width:30px;height:30px;border-radius:50%;background:var(--sign);color:var(--sign-ink);display:grid;place-items:center;font-family:var(--f-mono);font-weight:600;font-size:14px}
+.step-body{min-width:0}
+.step-label{font-family:var(--f-mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:600;margin:4px 0 4px}
+.step-body p{margin:0 0 8px}
+.step-body p:last-child{margin-bottom:0}
+.step-body ul{margin:0;padding-left:20px}
+.eq{background:var(--eq-bg);border-radius:8px;padding:10px 14px;margin:8px 0;overflow-x:auto;white-space:nowrap;font-size:17px;line-height:2.3;font-variant-numeric:tabular-nums}
+.frac{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;line-height:1.25;margin:0 .15em}
+.frac>span:first-child{border-bottom:1.5px solid currentColor;padding:0 .3em 1px}
+.frac>span:last-child{padding:2px .3em 0}
+.hl{background:var(--tip-bg);color:var(--tip-ink);padding:0 .25em;border-radius:3px;font-weight:700}
+.answer{display:flex;align-items:center;gap:12px;background:var(--ok-bg);color:var(--ok);border-radius:10px;padding:12px 16px;font-weight:700}
+.answer .letter{background:var(--ok);color:var(--surface)}
+.alt{border:1.5px solid var(--line);border-radius:10px;padding:12px 16px;font-size:16px}
+.alt b.lbl,.warn b.lbl{font-family:var(--f-mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase;display:block;margin-bottom:4px}
+.alt b.lbl{color:var(--sign)}
+.warn{background:var(--bad-bg);border-radius:10px;padding:12px 16px;font-size:16px}
+.warn b.lbl{color:var(--bad)}
+.tblwrap{overflow-x:auto;margin:8px 0}
+table{border-collapse:collapse;font-variant-numeric:tabular-nums;font-size:15px;min-width:100%}
+th,td{border:1px solid var(--line);padding:6px 10px;text-align:center;white-space:nowrap}
+th{background:var(--eq-bg);font-weight:700}
+td.meet{background:var(--ok-bg);color:var(--ok);font-weight:700}
+.intro p{margin:0}
+.intro ul{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:4px}
+.score{font-family:var(--f-display);font-size:72px;line-height:.9;font-weight:700}
+.score span{color:var(--muted);font-size:40px}
+.reslist{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,150px),1fr));gap:8px}
+.res{display:flex;align-items:center;gap:8px;width:100%;border:1.5px solid var(--line);border-radius:9px;padding:9px 12px;background:var(--surface);text-align:left}
+.res:hover{border-color:var(--sign)}
+.res .st{margin-left:auto;font-family:var(--f-mono);font-weight:600;font-size:13px}
+.res.ok .st{color:var(--ok)} .res.bad .st{color:var(--bad)} .res.none .st{color:var(--muted)}
+.small{font-size:14px;color:var(--muted)}
+@media (max-width:480px){
+body{font-size:16px}
+.card{padding:18px 16px}
+.stmt{font-size:17px}
+.mk{font-size:11.5px;height:30px}
+.marks{gap:3px}
+}
+@media (prefers-reduced-motion: reduce){ .car,.tools summary .chev{transition:none} }
+.crumbs{display:flex;flex-wrap:wrap;align-items:center;gap:6px;font-family:var(--f-mono);font-size:12.5px;letter-spacing:.04em;color:var(--muted)}
+.crumbs button{background:none;border:0;padding:4px 2px;color:var(--sign);font-weight:600;text-decoration:underline;text-underline-offset:3px}
+.crumbs .sep{opacity:.6}
+.crumbs .here{color:var(--ink);font-weight:600}
+.sect-label{font-family:var(--f-mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:600;margin:0}
+.cards{display:flex;flex-direction:column;gap:12px}
+.tile{display:grid;grid-template-columns:52px 1fr auto;gap:14px;align-items:center;width:100%;text-align:left;background:var(--surface);border:1.5px solid var(--line);border-radius:14px;padding:16px 18px;transition:border-color .15s,transform .15s}
+.tile:hover{border-color:var(--sign)}
+.tile:active{transform:scale(.99)}
+.tile .ico{width:52px;height:52px;border-radius:10px;background:var(--sign);color:var(--sign-ink);display:grid;place-items:center;font-family:var(--f-display);font-weight:700;font-size:24px;border:2px solid var(--sign-ink);outline:3px solid var(--sign)}
+.tile .ico.lane{background:var(--road);color:var(--lane);outline-color:var(--road);border-color:var(--lane);font-family:var(--f-mono);font-size:16px}
+.tile .tt{display:block;margin:0;font-family:var(--f-display);font-size:24px;line-height:1.05}
+.tile .ds{display:block;margin:4px 0 0;font-size:15px;color:var(--muted);line-height:1.4}
+.tile .go{font-family:var(--f-mono);font-weight:600;color:var(--sign);font-size:20px}
+.tile .meta{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.chip{font-family:var(--f-mono);font-size:11.5px;padding:2px 8px;border-radius:999px;border:1px solid var(--line);color:var(--muted)}
+.chip.ok{border-color:var(--ok);color:var(--ok)}
+.note{font-size:14.5px;color:var(--muted);margin:0}
+@media (max-width:480px){.tile{grid-template-columns:44px 1fr auto;padding:14px}.tile .ico{width:44px;height:44px;font-size:20px}.tile .tt{display:block;font-size:21px}}
+:root{--lvi-bg:#E0F1EC;--lvi-ink:#0F4F45;--lva-bg:#2A3037;--lva-ink:#F2B705;--plot2:#B4540A;--lvb-line:#F2B705;--lvi-line:#8DB6EA;--lva-line:#F3F5F7}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--lvi-bg:#1A2B44;--lvi-ink:#9CC0EE;--lva-bg:#0A0E12;--lva-ink:#F2C230;--plot2:#F2A65A}}
+:root[data-theme="dark"]{--lvi-bg:#1A2B44;--lvi-ink:#9CC0EE;--lva-bg:#0A0E12;--lva-ink:#F2C230;--plot2:#F2A65A}
+.lvl{font-family:var(--f-mono);font-size:11.5px;font-weight:600;padding:3px 9px;border-radius:999px;letter-spacing:.02em}
+.lvl-b{background:var(--tip-bg);color:var(--tip-ink)}
+.lvl-i{background:var(--lvi-bg);color:var(--lvi-ink)}
+.lvl-a{background:var(--lva-bg);color:var(--lva-ink);box-shadow:inset 0 0 0 1px var(--lva-ink)}
+.lvrow{display:grid;gap:4px;margin-top:6px}
+.lvrow span{font-family:var(--f-mono);font-size:9.5px;letter-spacing:.06em;text-transform:uppercase;text-align:center;padding-top:4px;border-top:2px solid;color:var(--road-ink);opacity:.85;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.lv-b{border-color:var(--lvb-line)}.lv-i{border-color:var(--lvi-line)}.lv-a{border-color:var(--lva-line)}
+.stmt{display:block}
+.stmt>.fig,.stmt>.tblwrap{margin:12px 0}
+.fig{margin:4px 0 0;background:var(--eq-bg);border-radius:10px;padding:10px 8px 6px;max-width:400px;width:100%}
+.plot{display:block;width:100%;height:auto}
+.plot .pt{font-family:var(--f-mono);font-size:11px;fill:var(--muted)}
+.plot .pt-strong{fill:var(--ink);font-weight:600}
+.plot .pt-lab{font-size:14px;font-weight:600}
+.plot .pt-car{fill:#FFFFFF;font-size:12px;font-weight:600}
+.step-body .fig{margin:8px 0}
+.fld{display:flex;flex-direction:column;gap:6px;font-weight:700;font-size:15px}
+.fld input,.fld select{font:inherit;font-weight:400;font-size:17px;padding:12px 14px;border:1.5px solid var(--line);border-radius:10px;background:var(--surface);color:var(--ink);width:100%}
+.fld input:focus,.fld select:focus{outline:3px solid var(--lane);outline-offset:1px;border-color:var(--sign)}
+#loginErro{color:var(--bad);min-height:1em;margin:0}
+.fld-dica{font-weight:400;color:var(--muted);font-size:13.5px}
+.emailbox{display:flex;flex-direction:column;border:1.5px solid var(--line);border-radius:10px;overflow:hidden;background:var(--surface)}
+.emailbox:focus-within{outline:3px solid var(--lane);outline-offset:1px;border-color:var(--sign)}
+.fld .emailbox input{border:0;border-radius:0;outline:none}
+.fld .emailbox input:focus{outline:none}
+.emailbox .dom{font-size:14px;font-weight:700;color:var(--muted);background:var(--eq-bg);padding:9px 14px;border-top:1px solid var(--line);overflow-wrap:anywhere}
+.note b{overflow-wrap:anywhere}
+/* ===== Identidade por tema (cores). Para um tema novo, copie um bloco th-... e troque as cores. ===== */
+:root{--ray:#B85C00}  /* a cor principal (--sign) vem do app.json */
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--ray:#FFC24A}}
+:root[data-theme="dark"]{--ray:#FFC24A}
+.th-enem, :root.th-enem{--sign:#123E8C;--lane:#8FC1FF;--road:#0B1B3A;--road-ink:#EEF3FB;--lvb-line:#8FC1FF}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]).th-enem, :root:not([data-theme="light"]) .th-enem{--sign:#2552A8;--road:#060F22}}
+:root[data-theme="dark"].th-enem, :root[data-theme="dark"] .th-enem{--sign:#2552A8;--road:#060F22}
+.th-inducao, :root.th-inducao{--sign:#8F4618;--lane:#F2B00A;--road:#23170F;--road-ink:#F8EFE6;--lvb-line:#F2B00A}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]).th-inducao, :root:not([data-theme="light"]) .th-inducao{--sign:#A9561F;--road:#140C07}}
+:root[data-theme="dark"].th-inducao, :root[data-theme="dark"] .th-inducao{--sign:#A9561F;--road:#140C07}
+.th-form, :root.th-form{--sign:#1F4E5F}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]).th-form, :root:not([data-theme="light"]) .th-form{--sign:#2B6A80}}
+:root[data-theme="dark"].th-form, :root[data-theme="dark"] .th-form{--sign:#2B6A80}
+.plate{position:relative;overflow:hidden}
+.plate-inner{position:relative;z-index:1}
+.plate-deco{position:absolute;right:10px;bottom:8px;width:min(44%,220px);color:var(--sign-ink);opacity:.32;pointer-events:none}
+.plate-deco svg{display:block;width:100%;height:auto}
+.th-inducao .plate-deco{opacity:.5}
+/* Trilhas de progresso: onda numa corda e raio de luz */
+.lane2{position:relative;height:30px;margin:0 6px 0 22px;--p:0}
+.lane2 svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.lane2 .ln-base line{stroke:var(--road-ink);stroke-width:2;opacity:.3;vector-effect:non-scaling-stroke}
+.ln-raio .ln-base line{stroke-dasharray:4 6}
+.lane2 .ln-fill{clip-path:inset(0 100% 0 0);transition:clip-path .6s ease}
+.ln-onda .ln-fill path{fill:none;stroke:var(--lane);stroke-width:3;stroke-linejoin:round;vector-effect:non-scaling-stroke}
+.ln-raio .ln-fill line{stroke:var(--lane);stroke-width:4;vector-effect:non-scaling-stroke;filter:drop-shadow(0 0 3px var(--lane))}
+.ln-head{position:absolute;top:50%;left:calc(var(--p) * 1%);transition:left .6s ease}
+.ln-onda .ln-head{width:12px;height:12px;border-radius:50%;background:var(--lane);transform:translate(-50%,-50%);box-shadow:0 0 0 4px rgba(255,255,255,.12)}
+.ln-raio .ln-head{width:0;height:0;border-top:7px solid transparent;border-bottom:7px solid transparent;border-left:12px solid var(--lane);transform:translate(-30%,-50%)}
+.ln-src{position:absolute;left:-18px;top:50%;transform:translateY(-50%)}
+.ln-onda .ln-src{width:4px;height:24px;border-radius:2px;background:var(--road-ink);opacity:.7}
+.ln-raio .ln-src{width:12px;height:12px;border-radius:50%;background:var(--lane);box-shadow:0 0 8px 2px var(--lane)}
+@media (prefers-reduced-motion: reduce){.lane2 .ln-fill,.ln-head{transition:none}}
+/* Revisão do professor */
+.mod{border:1.5px dashed var(--muted);border-radius:10px;padding:10px 14px;font-size:15px;color:var(--muted)}
+.mod b{font-family:var(--f-mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase;display:block;margin-bottom:2px;color:var(--ink)}
+.tbl-txt td,.tbl-txt th{white-space:normal}
+.tbl-txt table{min-width:0;width:100%}
+.tbl-esq td:last-child{text-align:left}
+.tbl-esq td{vertical-align:top}
+@media (max-width:480px){.tbl-txt table{font-size:13.5px}.tbl-txt td,.tbl-txt th{padding:6px 7px}}
+:root.th-enem .plate-inner, :root.th-inducao .plate-inner{padding-bottom:50px}
+.plate-deco{width:150px;bottom:12px;right:14px}
+/* Telas grandes (projetor): um pouco mais largo e maior */
+@media (min-width:1100px){.wrap{max-width:880px}body{font-size:19px}.stmt{font-size:20px}.fig{max-width:520px}}
+
+/* Nível Básico+ */
+:root{--lvbp-bg:#FDEECD;--lvbp-ink:#7D5200;--lvbp-line:#F7C97A}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--lvbp-bg:#33270C;--lvbp-ink:#F5C566}}
+:root[data-theme="dark"]{--lvbp-bg:#33270C;--lvbp-ink:#F5C566}
+.lvl-bp{background:var(--lvbp-bg);color:var(--lvbp-ink);box-shadow:inset 0 0 0 1px var(--lvbp-ink)}
+.lv-bp{border-color:var(--lvbp-line)}
+/* Figuras com fundo claro (imagens e esquemas coloridos), legíveis também no tema escuro */
+.fig.figw{background:#FFFFFF;border:1px solid var(--line);padding:8px;margin-left:auto;margin-right:auto}
+.fig.figw img{display:block;width:100%;height:auto}
+.fig.figw .plot{max-width:100%}
+.stmt p{margin:0 0 10px}
+.stmt p:last-child{margin-bottom:0}
+.stmt .small{font-size:13.5px}
+/* Pegadinha: origem de cada alternativa errada */
+.erros{margin:6px 0 0;padding-left:18px;display:flex;flex-direction:column;gap:4px}
+.erros b{white-space:nowrap}
+/* Tabelas das listas de indução */
+.dtab{width:auto;min-width:0;margin:0 auto}
+/* Formulário */
+.formnav{gap:10px}
+.chip-link{text-decoration:none;color:var(--sign);border-color:var(--sign);font-size:12.5px;padding:4px 10px}
+.formh{font-family:var(--f-display);font-size:28px;line-height:1;margin:0}
+.formsec{gap:12px;scroll-margin-top:12px}
+.form-grid{padding:0}
+.form-grid .tool div small{display:block;font-size:13px;line-height:1.4;color:var(--muted);margin-top:4px}
+.tile.th-form .ico{background:var(--sign);outline-color:var(--sign);font-style:italic;font-family:Georgia,serif}
+/* Contas longas quebram a linha no celular, em vez de ficarem escondidas */
+.eq{white-space:normal;overflow-wrap:anywhere}
+/* ===== Identidade de cada lista do ENEM ===== */
+.th-eletr, :root.th-eletr{--sign:#4C2A85;--lane:#FFD43B;--road:#160D2B;--road-ink:#EEF2FF;--lvb-line:#FFD43B}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]).th-eletr, :root:not([data-theme="light"]) .th-eletr{--sign:#6440A6;--road:#0C0718}}
+:root[data-theme="dark"].th-eletr, :root[data-theme="dark"] .th-eletr{--sign:#6440A6;--road:#0C0718}
+.th-calor, :root.th-calor{--sign:#A9381A;--lane:#FF9F40;--road:#2A120B;--road-ink:#FFF1EA;--lvb-line:#FF9F40}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]).th-calor, :root:not([data-theme="light"]) .th-calor{--sign:#C24A26;--road:#180A06}}
+:root[data-theme="dark"].th-calor, :root[data-theme="dark"] .th-calor{--sign:#C24A26;--road:#180A06}
+.th-mec, :root.th-mec{--sign:#1F5E4A;--lane:#F2B705;--road:#10241D;--road-ink:#EAF5F0;--lvb-line:#F2B705}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]).th-mec, :root:not([data-theme="light"]) .th-mec{--sign:#2A7A61;--road:#08140F}}
+:root[data-theme="dark"].th-mec, :root[data-theme="dark"] .th-mec{--sign:#2A7A61;--road:#08140F}
+:root.th-eletr .plate-inner, :root.th-calor .plate-inner, :root.th-mec .plate-inner, :root.th-home .plate-inner{padding-bottom:50px}
+:root.th-eletr .plate-deco, :root.th-calor .plate-deco, :root.th-mec .plate-deco{opacity:.5}
+.tile .ico svg{display:block}
+/* Trilha "circuito": a corrente percorre o fio e acende a lâmpada */
+.ln-circ{margin-right:30px}
+.ln-circ .ln-base line{stroke-dasharray:none;opacity:.35}
+.ln-circ .ln-fill line{stroke:var(--lane);stroke-width:3.5;vector-effect:non-scaling-stroke;filter:drop-shadow(0 0 3px var(--lane))}
+.ln-circ .ln-head{width:8px;height:8px;border-radius:50%;background:#FFFFFF;transform:translate(-50%,-50%);box-shadow:0 0 6px 2px var(--lane)}
+.ln-circ .ln-src{width:12px;height:20px;left:-20px;border-left:3px solid var(--road-ink);border-right:3px solid var(--road-ink);opacity:.8;transform:translateY(-50%) scaleX(.6)}
+.ln-lamp{position:absolute;right:-26px;top:50%;width:20px;height:20px;border-radius:50%;border:2px solid var(--road-ink);transform:translateY(-50%);opacity:.9}
+.ln-lamp i{position:absolute;inset:2px;border-radius:50%;background:var(--lane);opacity:calc(var(--p) / 100);box-shadow:0 0 12px 4px var(--lane);transition:opacity .6s ease}
+/* Trilha "espectro": a onda passa do infravermelho ao violeta */
+.ln-esp .ln-fill path{stroke:url(#gEsp);stroke-width:3}
+.ln-esp .ln-head{background:#FFFFFF}
+.ln-esp .ln-src{background:var(--lane)}
+@media (prefers-reduced-motion: reduce){.ln-lamp i{transition:none}}
+/* Trilha "bloco": uma força empurra o bloco pela superfície */
+.ln-bloco .ln-base line{stroke:var(--road-ink);stroke-width:2;opacity:.35;vector-effect:non-scaling-stroke}
+.ln-bloco .ln-fill line{stroke:var(--lane);stroke-width:3;vector-effect:non-scaling-stroke}
+.ln-bloco .ln-head{top:7px;width:18px;height:15px;border-radius:2px;background:var(--lane);transform:translateX(-100%)}
+.ln-bloco .ln-head::after{content:"";position:absolute;left:21px;top:6px;width:12px;height:2.5px;background:var(--road-ink)}
+.ln-bloco .ln-head::before{content:"";position:absolute;left:31px;top:2.5px;border-top:4.75px solid transparent;border-bottom:4.75px solid transparent;border-left:7px solid var(--road-ink)}
+.ln-bloco{margin-right:30px}
+.ln-bloco .ln-src{width:4px;height:22px;left:-12px;top:13px;transform:translateY(-50%);background:repeating-linear-gradient(180deg,var(--road-ink) 0 2px,transparent 2px 5px);opacity:.6}
+/* Formulário: essenciais em destaque; complementares recolhidas e mais discretas */
+:root{--main-bg:#E3ECFA;--main-line:#123E8C;--extra-line:#9AA7B6}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--main-bg:#14254A;--main-line:#6F9BE8;--extra-line:#4A5868}}
+:root[data-theme="dark"]{--main-bg:#14254A;--main-line:#6F9BE8;--extra-line:#4A5868}
+.leg{display:inline-block;white-space:nowrap;font-family:var(--f-mono);font-size:11px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;padding:2px 8px;border-radius:999px;margin-right:6px;vertical-align:1px}
+.leg-main{background:var(--main-line);color:#FFFFFF}
+.leg-extra{background:transparent;color:var(--muted);box-shadow:inset 0 0 0 1px var(--extra-line)}
+.formleg{gap:8px}
+.formleg p{font-size:15px}
+.form-tag{margin:0}
+.tool.tool-main{background:var(--main-bg);border-left:4px solid var(--main-line)}
+.tool.tool-main h4{color:var(--main-line)}
+.form-extra{border-top:1.5px dashed var(--line);padding-top:10px}
+.form-extra summary{list-style:none;display:flex;align-items:center;gap:8px;cursor:pointer;padding:4px 0}
+.form-extra summary::-webkit-details-marker{display:none}
+.form-extra summary .chev{margin-left:auto;font-family:var(--f-mono);color:var(--muted);transition:transform .2s}
+.form-extra[open] summary .chev{transform:rotate(90deg)}
+.form-extra .form-grid{margin-top:10px}
+.tool.tool-extra{background:transparent;border:1px dashed var(--extra-line)}
+.tool.tool-extra div{font-size:15px}
+/* Consulta rápida */
+button.chip-link{background:transparent;cursor:pointer;font-family:var(--f-mono)}
+.tbl-pref td:nth-child(2),.tbl-pref td:nth-child(3){font-family:var(--f-mono);white-space:nowrap}
+.tbl-pref td:last-child,.tbl-deriv td:last-child{text-align:left;color:var(--muted);font-size:13.5px}
+.tbl-const td:first-child{text-align:left}
+.tbl-const td:last-child{text-align:left}
+.card .formh + p.small{margin-top:-4px}
+.tbl-deriv .simb{font-family:var(--f-mono);white-space:nowrap}
+.tbl-deriv td:nth-child(2){text-align:left}
+.tbl-pref td,.tbl-pref th{padding:6px 5px}
+
+/* Ondulatória (mesmas cores do app da 2ª série) */
+.th-ondas, :root.th-ondas{--sign:#0B6477;--lane:#FF9466;--road:#0B2830;--road-ink:#EAF5F7;--lvb-line:#FF9466}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]).th-ondas, :root:not([data-theme="light"]) .th-ondas{--sign:#137C91;--lane:#FFA27A;--road:#06191E}}
+:root[data-theme="dark"].th-ondas, :root[data-theme="dark"] .th-ondas{--sign:#137C91;--lane:#FFA27A;--road:#06191E}
+:root.th-ondas .plate-inner, .th-ondas .plate .plate-inner{padding-bottom:50px}
+
+/* Pistas do enunciado: texto alinhado à esquerda */
+.tbl-pistas td, .tbl-pistas th{text-align:left}
+
+/* ===== Mini calculadora flutuante ===== */
+body.com-calc .wrap{padding-bottom:96px}
+.calc-fab{position:fixed;right:max(16px,env(safe-area-inset-right,0px));bottom:max(16px,env(safe-area-inset-bottom,0px));z-index:60;width:54px;height:54px;border-radius:50%;border:2px solid var(--sign-ink);background:var(--sign);color:var(--sign-ink);display:grid;place-items:center;box-shadow:0 6px 18px rgba(0,0,0,.28);cursor:pointer;padding:0}
+.calc-fab svg{width:26px;height:26px}
+.calc-fab.on{background:var(--lane);color:#141B22;border-color:var(--lane)}
+.calc-fab:focus-visible{outline:3px solid var(--lane);outline-offset:3px}
+.calc{position:fixed;right:max(16px,env(safe-area-inset-right,0px));bottom:calc(max(16px,env(safe-area-inset-bottom,0px)) + 66px);z-index:60;width:min(272px,calc(100vw - 32px));background:var(--surface);color:var(--ink);border:1.5px solid var(--line);border-radius:16px;box-shadow:0 14px 40px rgba(0,0,0,.30);padding:10px;font-family:var(--f-body)}
+.calc-top{display:flex;align-items:center;justify-content:space-between;padding:0 2px 6px}
+.calc-tit{font-family:var(--f-mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.calc-x{border:0;background:none;color:var(--muted);font-size:22px;line-height:1;width:32px;height:32px;border-radius:8px;cursor:pointer}
+.calc-x:hover{background:var(--eq-bg);color:var(--ink)}
+.calc-tela{background:var(--eq-bg);border:1px solid var(--line);border-radius:10px;padding:8px 10px;text-align:right;margin-bottom:8px;min-height:62px;display:flex;flex-direction:column;justify-content:flex-end}
+.calc-exp{font-family:var(--f-mono);font-size:19px;font-weight:600;word-break:break-all;line-height:1.3}
+.calc-exp.calc-final{font-size:24px;color:var(--sign)}
+.calc-res{font-family:var(--f-mono);font-size:14px;color:var(--muted);min-height:18px}
+.calc-teclas{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.calc-teclas button{height:46px;border-radius:10px;border:1.5px solid var(--line);background:var(--surface);color:var(--ink);font-family:var(--f-mono);font-size:19px;font-weight:600;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.calc-teclas button:active{transform:scale(.96)}
+.calc-teclas .k-op{background:var(--eq-bg);color:var(--sign)}
+.calc-teclas .k-fn{background:var(--eq-bg);color:var(--muted);font-size:17px}
+.calc-teclas .k-eq{grid-row:span 2;height:auto;background:var(--sign);color:var(--sign-ink);border-color:var(--sign)}
+.calc-teclas .k-zero{grid-column:span 2}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .calc-exp.calc-final{color:var(--lane)}}
+@media print{.calc,.calc-fab{display:none!important}}
+:root[data-theme="dark"] .calc-exp.calc-final{color:var(--lane)}
+
+/* ===== Formulário: fórmula nunca quebra no meio; legenda dos símbolos ===== */
+.fxbox{overflow-x:auto;overflow-y:hidden;-webkit-overflow-scrolling:touch;scrollbar-width:thin}
+.fx{white-space:nowrap;display:inline-block}
+.fx-sep{margin:0 .55em 0 .1em;color:var(--muted)}
+.form-resumo{border-top:1.5px solid var(--line);padding-top:12px}
+.form-resumo .sect-label{margin:0 0 8px}
+.rs-lista{font-size:14px;line-height:1.4}
+.rs{display:grid;grid-template-columns:minmax(4.6em,auto) minmax(0,1fr);gap:10px;padding:4px 0;border-bottom:1px dashed var(--line);break-inside:avoid}
+.rs:last-child{border-bottom:0}
+.rs b{text-align:right;white-space:nowrap}
+.rs > span{color:var(--muted);overflow-wrap:anywhere}
+.rs .un{display:inline-block;margin-left:6px;padding:0 6px;border-radius:6px;background:var(--eq-bg);border:1px solid var(--line);color:var(--ink);font-family:var(--f-mono);font-size:12px;max-width:100%}
+.rs sub{font-size:.75em}
+@media (min-width:640px){.rs-lista{columns:2;column-gap:28px}}
+@media (max-width:360px){.formsec .fxbox{font-size:15px}.formsec .tool.tool-extra .fxbox{font-size:14.5px}}
+
+/* Resolução aprofundada (opcional, recolhida) */
+.deep{border:1.5px dashed var(--sign);border-radius:10px;padding:0 16px;font-size:16px}
+.deep summary{list-style:none;display:flex;align-items:center;gap:10px;cursor:pointer;padding:12px 0}
+.deep summary::-webkit-details-marker{display:none}
+.deep summary b.lbl{font-family:var(--f-mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase;display:block;margin-bottom:2px;color:var(--sign)}
+.deep summary .chev{margin-left:auto;font-family:var(--f-mono);color:var(--muted);transition:transform .2s}
+.deep[open] summary .chev{transform:rotate(90deg)}
+.deep-body{padding:0 0 14px}
+.deep-body p{margin:8px 0}
+
+/* Questões estilo UFRGS: legenda de figura e trilha "montanha-russa" (Trabalho e Energia) */
+.fig figcaption{font-size:12px;line-height:1.35;color:var(--muted);text-align:center;margin:4px 6px 2px}
+.ln-mont .ln-base path{fill:none;stroke:var(--road-ink);stroke-width:2;opacity:.3;vector-effect:non-scaling-stroke}
+.ln-mont .ln-base line{display:none}
+
+.th-lab, :root.th-lab{--sign:#492638;--lane:#DE7F4B;--road:#2E1824;--road-ink:#FEF8F1;--lvb-line:#DE7F4B}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]).th-lab, :root:not([data-theme="light"]) .th-lab{--sign:#7A3D5C;--road:#0E0A0E}}
+:root[data-theme="dark"].th-lab, :root[data-theme="dark"] .th-lab{--sign:#7A3D5C;--road:#0E0A0E}
+.th-org, :root.th-org{--sign:#A8365F;--lane:#EED98E;--road:#2A1220;--road-ink:#FEF8F1;--lvb-line:#EED98E}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]).th-org, :root:not([data-theme="light"]) .th-org{--sign:#B8416C;--road:#120A0F}}
+:root[data-theme="dark"].th-org, :root[data-theme="dark"] .th-org{--sign:#B8416C;--road:#120A0F}
+.th-tab, :root.th-tab{--sign:#A44A1F;--lane:#DCD1FD;--road:#2A160C;--road-ink:#FEF8F1;--lvb-line:#DCD1FD}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]).th-tab, :root:not([data-theme="light"]) .th-tab{--sign:#B8572A;--road:#150B06}}
+:root[data-theme="dark"].th-tab, :root[data-theme="dark"] .th-tab{--sign:#B8572A;--road:#150B06}
+:root.th-lab .plate-inner, :root.th-org .plate-inner, :root.th-tab .plate-inner{padding-bottom:50px}
+:root.th-lab .plate-deco, :root.th-org .plate-deco, :root.th-tab .plate-deco{opacity:.5}
+/* Trilha "cadeia" (cadeia carbônica em zigue-zague) */
+.ln-cad .ln-base path{fill:none;stroke:var(--road-ink);stroke-width:2;opacity:.3;vector-effect:non-scaling-stroke}
+.ln-cad .ln-base line{display:none}
+/* Fórmulas químicas e equações: não quebrar no meio */
+.qf{white-space:nowrap}
+
+/* ===== Identidade Fórmula Química do ENEM ===== */
+.plate{border-radius:24px;padding:0}
+.plate-inner{border:0;padding:20px 22px 22px;gap:4px}
+.plate-logo{display:block;align-self:flex-start;height:34px;width:auto;max-width:60%;object-fit:contain;margin:0 0 10px}
+.plate h1,.tile .tt,.qnum,.sol h3,.score,.formh{font-family:var(--f-display);font-stretch:125%;font-weight:800;letter-spacing:-.02em}
+.plate h1{font-size:clamp(30px,8vw,46px);line-height:.98;margin-top:4px}
+.eyebrow,.sect-label,.step-label,.tool h4,.tip b,.alt b.lbl,.warn b.lbl,.deep summary b.lbl,.mod b,.calc-tit{font-family:var(--f-body);font-weight:700;letter-spacing:.14em}
+.eyebrow{color:var(--lane);opacity:1}
+.sect-label{color:var(--sign)}
+.btn{border-radius:999px;padding:11px 22px}
+.card{border-radius:20px}
+.tile{border-radius:20px}
+.tile .tt{font-size:20px;line-height:1.1}
+.tile .ico{border-radius:14px;border:0;outline:0;background:var(--sign);color:var(--lane)}
+.tile .go{color:var(--lane)}
+.letter{border-radius:999px;font-family:var(--f-display);font-stretch:125%;font-weight:800}
+.qnum{font-size:22px}
+.score{font-size:64px}
+.step::before{font-family:var(--f-display);font-stretch:125%;font-weight:800}
+.chip,.lvl,.src{font-family:var(--f-body);font-weight:600}
+.mk{font-family:var(--f-body);font-weight:700}
+@media (max-width:480px){.tile .tt{font-size:18px}.plate-logo{height:30px}}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .sect-label{color:var(--lane)}}
+:root[data-theme="dark"] .sect-label{color:var(--lane)}
+
+.install{border-color:var(--sign)}
+.install p{margin:0}
+@media (display-mode: standalone){.wrap{padding-top:max(20px,env(safe-area-inset-top,0px))}}
+
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="plate"><div class="plate-deco" id="deco" aria-hidden="true"></div><div class="plate-inner"><img class="plate-logo" src="icons/logo-fq.png" alt="fórmula química" width="96" height="34"><div class="eyebrow" id="eyebrow"></div><h1 id="ptitle"></h1><p id="psub"></p></div></header>
+<nav class="crumbs" id="crumbs" aria-label="Você está em" hidden></nav>
+<main id="view" style="display:flex;flex-direction:column;gap:18px"></main>
+</div>
+<script>
+/* ===== Ajudantes usados em todas as listas ===== */
+const f = (n, d) => `<span class="frac"><span>${n}</span><span>${d}</span></span>`;
+const L = ['A','B','C','D','E'];
+const nf = v => String(v).replace('.', ',');
+let _uid = 0;
+
+/* Figura SVG genérica (segue o tema claro/escuro). vb = "0 0 L A" */
+const fig = (vb, aria, inner, w) => `<figure class="fig"${w ? ` style="max-width:${w}px"` : ''}><svg viewBox="${vb}" class="plot" role="img" aria-label="${aria}">${inner}</svg></figure>`;
+/* Ponta de seta: devolve [defs, url] com id único */
+function seta(cor){ const id = 'sa' + (++_uid); return [`<defs><marker id="${id}" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 Z" fill="${cor}"/></marker></defs>`, `url(#${id})`]; }
+
+/* Pontos de uma senoide: y = A·sen(2π(x − x0)/λ + fase) */
+function sen(A, lam, xa, xb, fase, n){ n = n || 120; fase = fase || 0; const p = []; for (let k = 0; k <= n; k++){ const x = xa + (xb - xa) * k / n; p.push([+x.toFixed(4), +(A * Math.sin(2 * Math.PI * x / lam + fase)).toFixed(4)]); } return p; }
+
+/* Gráfico cartesiano. o = {aria, xmin, xmax, ymin, ymax, xt, yt, xl, yl, L:[{p, c, dash, w, lab, lp}], pts, ann:[[x,y,txt,anchor,cor]], dims:[[x1,y1,x2,y2,txt,dx,dy]], H, W} */
+function plot(o){
+  const W = o.W || 340, H = o.H || 236, l = o.l || 46, r = 18, t = 28, b = 40;
+  const x0 = o.xmin || 0, y0 = o.ymin || 0;
+  const sx = x => +(l + (x - x0) / (o.xmax - x0) * (W - l - r)).toFixed(1);
+  const sy = y => +(H - b - (y - y0) / (o.ymax - y0) * (H - t - b)).toFixed(1);
+  const [defs, mk] = seta('var(--ink)');
+  let s = `<svg viewBox="0 0 ${W} ${H}" class="plot" role="img" aria-label="${o.aria}">${defs}`;
+  (o.xt || []).forEach(x => { s += `<line x1="${sx(x)}" y1="${sy(y0)}" x2="${sx(x)}" y2="${sy(o.ymax)}" stroke="var(--line)"/>`; if (!o.noxl) s += `<text x="${sx(x)}" y="${sy(y0)+16}" text-anchor="middle" class="pt">${nf(x)}</text>`; });
+  (o.yt || []).forEach(y => { s += `<line x1="${sx(x0)}" y1="${sy(y)}" x2="${sx(o.xmax)}" y2="${sy(y)}" stroke="var(--line)"/><text x="${sx(x0)-7}" y="${sy(y)+4}" text-anchor="end" class="pt">${nf(y)}</text>`; });
+  const yax = (y0 < 0 && o.ymax > 0) ? 0 : y0;
+  s += `<line x1="${sx(x0)}" y1="${sy(yax)}" x2="${sx(o.xmax)}" y2="${sy(yax)}" stroke="var(--muted)" stroke-width="1.5"/><line x1="${sx(x0)}" y1="${sy(y0)}" x2="${sx(x0)}" y2="${sy(o.ymax)}" stroke="var(--muted)" stroke-width="1.5"/>`;
+  s += `<text x="${W-r}" y="${H-6}" text-anchor="end" class="pt">${o.xl}</text><text x="${sx(x0)}" y="16" text-anchor="middle" class="pt">${o.yl}</text>`;
+  o.L.forEach(ln => {
+    s += `<polyline points="${ln.p.map(([x,y]) => sx(x)+','+sy(y)).join(' ')}" fill="none" stroke="${ln.c}" stroke-width="${ln.w || 3}" stroke-linecap="round" stroke-linejoin="round"${ln.dash ? ` stroke-dasharray="${ln.dash}"` : ''}/>`;
+    if (ln.lab){ const [x, y] = ln.lp || ln.p[ln.p.length-1]; s += `<text x="${sx(x)}" y="${sy(y)}" class="pt pt-lab" style="fill:${ln.c}">${ln.lab}</text>`; }
+  });
+  (o.dims || []).forEach(([xa, ya, xb, yb, txt, dx, dy]) => {
+    s += `<line x1="${sx(xa)}" y1="${sy(ya)}" x2="${sx(xb)}" y2="${sy(yb)}" stroke="var(--ink)" stroke-width="1.4" marker-start="${mk}" marker-end="${mk}"/>`;
+    if (txt) s += `<text x="${(sx(xa)+sx(xb))/2 + (dx||0)}" y="${(sy(ya)+sy(yb))/2 + (dy||-6)}" text-anchor="middle" class="pt pt-strong">${txt}</text>`;
+  });
+  (o.pts || []).forEach(([x, y]) => { s += `<circle cx="${sx(x)}" cy="${sy(y)}" r="4.5" fill="var(--ink)" stroke="var(--surface)" stroke-width="2"/>`; });
+  (o.ann || []).forEach(([x, y, txt, a, c]) => { s += `<text x="${sx(x)}" y="${sy(y)}" text-anchor="${a || 'middle'}" class="pt pt-strong"${c ? ` style="fill:${c}"` : ''}>${txt}</text>`; });
+  return `<figure class="fig">${s}</svg></figure>`;
+}
+
+/* Tabela simples: cab = [..], linhas = [[..],[..]] */
+const tabela = (cab, linhas, esq) => `<div class="tblwrap tbl-txt${esq ? ' tbl-esq' : ''}"><table>${cab ? `<tr>${cab.map(c => `<th>${c}</th>`).join('')}</tr>` : ''}${linhas.map(r => `<tr>${r.map(c => `<td>${c}</td>`).join('')}</tr>`).join('')}</table></div>`;
+
+/* Pegadinha: de onde vem cada alternativa errada. Uso: warn: erros([['12 g/L', 'esqueceu de converter mL para L'], ...]) */
+const erros = linhas => `De onde vem cada alternativa errada:<ul class="erros">${linhas.map(([a, t]) => `<li><b>${a}</b> ${t}</li>`).join('')}</ul>`;
+
+/* Ícones prontos para usar no campo ico dos temas */
+/* Capelo (revisão para o vestibular) */
+const CAPELO = '<svg viewBox="0 0 40 40" width="30" height="30" aria-hidden="true"><path d="M2 15 L20 7 L38 15 L20 23 Z" fill="currentColor"/><path d="M10 19 V28 Q20 34 30 28 V19 L20 23 Z" fill="currentColor"/><path d="M34 16.5 V27" stroke="currentColor" stroke-width="2"/><circle cx="34" cy="28.5" r="2.2" fill="currentColor"/></svg>';
+/* Cartão-resposta (ícone da revisão para a prova) */
+const CARTAO = '<svg viewBox="0 0 40 40" width="38" height="38" aria-hidden="true"><rect x="5" y="3" width="30" height="34" rx="3" fill="none" stroke="currentColor" stroke-width="2.4"/><circle cx="12.5" cy="12" r="2.7" fill="none" stroke="currentColor" stroke-width="1.5"/><circle cx="20" cy="12" r="2.7" fill="currentColor" stroke="currentColor" stroke-width="1.5"/><circle cx="27.5" cy="12" r="2.7" fill="none" stroke="currentColor" stroke-width="1.5"/><circle cx="12.5" cy="21" r="2.7" fill="none" stroke="currentColor" stroke-width="1.5"/><circle cx="20" cy="21" r="2.7" fill="none" stroke="currentColor" stroke-width="1.5"/><circle cx="27.5" cy="21" r="2.7" fill="currentColor" stroke="currentColor" stroke-width="1.5"/><circle cx="12.5" cy="30" r="2.7" fill="currentColor" stroke="currentColor" stroke-width="1.5"/><circle cx="20" cy="30" r="2.7" fill="none" stroke="currentColor" stroke-width="1.5"/><circle cx="27.5" cy="30" r="2.7" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>';
+/* Erlenmeyer (vidraria) */
+const FRASCO = '<svg viewBox="0 0 40 40" width="30" height="30" aria-hidden="true"><path d="M15 4 h10 M17 4 v12 L7 34 Q6 37 9 37 h22 Q34 37 33 34 L23 16 V4" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linejoin="round"/><path d="M11.5 27 h17 L32 34 Q33 36 30.5 36 h-21 Q7 36 8 34 Z" fill="currentColor"/></svg>';
+
+/* Fórmula ou equação química sem quebra de linha, com índices e cargas automáticos.
+   qf('H2SO4') → H₂SO₄ · qf('SO4^2-') → SO₄²⁻ · qf('2 H2 + O2 -> 2 H2O') · qf('N2 + 3 H2 <=> 2 NH3')
+   Coeficientes (número no começo ou depois de espaço) ficam normais; número depois de letra ou ")" vira índice. */
+const qf = s => `<span class="qf">${String(s)
+  .replace(/<=>/g, '⇌').replace(/->/g, '→')
+  .replace(/\^(\d*[+\-−])/g, (_, c) => `<sup>${c.replace('-', '−')}</sup>`)
+  .replace(/([A-Za-z\)\]])(\d+)/g, '$1<sub>$2</sub>')}</span>`;
+
+/* Nomes com hífen (propan-2-ol, 3-metil-hexano) não quebram no meio da linha. Não mexe dentro de figuras SVG nem de tags. */
+const semQuebra = h => String(h).split(/(<svg[\s\S]*?<\/svg>)/).map(p => p.startsWith('<svg') ? p :
+  p.split(/(<[^>]+>)/).map(t => t.startsWith('<') ? t : t.replace(/[0-9A-Za-zÀ-ÿ,]+(?:-[0-9A-Za-zÀ-ÿ,]+)+/g, m => `<span class="qf">${m}</span>`)).join('')).join('');
+const listaSemQuebra = Q => Q.forEach(q => {
+  ['text', 'hint', 'alt', 'warn'].forEach(k => { if (q[k]) q[k] = semQuebra(q[k]); });
+  q.opts = q.opts.map(semQuebra); q.steps = q.steps.map(([r, h]) => [r, semQuebra(h)]);
+});
+
+/* Figuras em bastão geradas a partir de SMILES (RDKit). Não editar à mão: rodar o gerador. */
+const FIG_BUTANO = fig('0 0 146 71', "Fórmula em bastão: uma linha em zigue-zague com três segmentos, sem ramificações e só com ligações simples.", `<line x1="119.5" y1="26.1" x2="88.4" y2="44.0" stroke="var(--ink)" stroke-width="2.2" stroke-linecap="round"/><line x1="88.4" y1="44.0" x2="57.2" y2="26.0" stroke="var(--ink)" stroke-width="2.2" stroke-linecap="round"/><line x1="57.2" y1="26.0" x2="26.0" y2="44.0" stroke="var(--ink)" stroke-width="2.2" stroke-linecap="round"/>`, 166);
+const FIG_CICLOHEXANO = fig('0 0 115 125', "Fórmula em bastão: um hexágono, com seis vértices e só ligações simples.", `<line x1="26.0" y1="80.0" x2="26.0" y2="44.0" stroke="var(--ink)" stroke-width="2.2" stroke-linecap="round"/><line x1="26.0" y1="44.0" x2="57.2" y2="26.0" stroke="var(--ink)" stroke-width="2.2" stroke-linecap="round"/><line x1="57.2" y1="26.0" x2="88.4" y2="44.0" stroke="var(--ink)" stroke-width="2.2" stroke-linecap="round"/><line x1="88.4" y1="44.0" x2="88.4" y2="80.0" stroke="var(--ink)" stroke-width="2.2" stroke-linecap="round"/><line x1="88.4" y1="80.0" x2="57.2" y2="98.0" stroke="var(--ink)" stroke-width="2.2" stroke-linecap="round"/><line x1="57.2" y1="98.0" x2="26.0" y2="80.0" stroke="var(--ink)" stroke-width="2.2" stroke-linecap="round"/>`, 135);
+const FIG_ISOBUTANO = fig('0 0 115 107', "Fórmula em bastão: um vértice central ligado a três pontas, só com ligações simples.", `<line x1="57.2" y1="26.0" x2="57.2" y2="62.0" stroke="var(--ink)" stroke-width="2.2" stroke-linecap="round"/><line x1="57.2" y1="62.0" x2="88.4" y2="80.0" stroke="var(--ink)" stroke-width="2.2" stroke-linecap="round"/><line x1="57.2" y1="62.0" x2="26.0" y2="80.0" stroke="var(--ink)" stroke-width="2.2" stroke-linecap="round"/>`, 135);
+const FIG_3MH = fig('0 0 208 107', "Fórmula em bastão: uma cadeia em zigue-zague com uma ramificação de dois segmentos saindo de um dos vértices; só ligações simples.", `<line x1="119.6" y1="26.0" x2="119.5" y2="62.0" stroke="var(--ink)" stroke-width="2.2" stroke-linecap="round"/><line x1="119.5" y1="62.0" x2="150.7" y2="80.0" stroke="var(--ink)" stroke-width="2.2" stroke-linecap="round"/><line x1="150.7" y1="80.0" x2="181.9" y2="62.1" stroke="var(--ink)" stroke-width="2.2" stroke-linecap="round"/><line x1="119.5" y1="62.0" x2="88.4" y2="80.0" stroke="var(--ink)" stroke-width="2.2" stroke-linecap="round"/><line x1="88.4" y1="80.0" x2="57.2" y2="62.0" stroke="var(--ink)" stroke-width="2.2" stroke-linecap="round"/><line x1="57.2" y1="62.0" x2="26.0" y2="79.9" stroke="var(--ink)" stroke-width="2.2" stroke-linecap="round"/>`, 228);
+const FIG_TOLUENO = fig('0 0 146 125', "Fórmula em bastão: um anel aromático com uma ligação simples saindo de um vértice e terminando numa ponta livre.", `<line x1="26.0" y1="98.0" x2="57.2" y2="80.0" stroke="var(--ink)" stroke-width="2.2" stroke-linecap="round"/><line x1="57.2" y1="80.0" x2="57.2" y2="44.0" stroke="var(--ink)" stroke-width="2.2" stroke-linecap="round"/><line x1="63.2" y1="74.2" x2="63.2" y2="49.7" stroke="var(--ink)" stroke-width="2.2" stroke-linecap="round"/><line x1="57.2" y1="44.0" x2="88.4" y2="26.0" stroke="var(--ink)" stroke-width="2.2" stroke-linecap="round"/><line x1="88.4" y1="26.0" x2="119.6" y2="44.0" stroke="var(--ink)" stroke-width="2.2" stroke-linecap="round"/><line x1="90.4" y1="34.1" x2="111.6" y2="46.3" stroke="var(--ink)" stroke-width="2.2" stroke-linecap="round"/><line x1="119.6" y1="44.0" x2="119.5" y2="80.0" stroke="var(--ink)" stroke-width="2.2" stroke-linecap="round"/><line x1="119.5" y1="80.0" x2="88.4" y2="98.0" stroke="var(--ink)" stroke-width="2.2" stroke-linecap="round"/><line x1="111.6" y1="77.7" x2="90.3" y2="89.9" stroke="var(--ink)" stroke-width="2.2" stroke-linecap="round"/><line x1="88.4" y1="98.0" x2="57.2" y2="80.0" stroke="var(--ink)" stroke-width="2.2" stroke-linecap="round"/>`, 166);
+const FIG_ISOOCTANO = fig('0 0 177 107', "Fórmula em bastão: uma cadeia em que um vértice tem três pontas ligadas a ele e outro vértice tem duas pontas; só ligações simples.", `<line x1="101.5" y1="30.8" x2="119.5" y2="62.0" stroke="var(--ink)" stroke-width="2.2" stroke-linecap="round"/><line x1="119.5" y1="62.0" x2="137.5" y2="30.8" stroke="var(--ink)" stroke-width="2.2" stroke-linecap="round"/><line x1="119.5" y1="62.0" x2="150.7" y2="79.9" stroke="var(--ink)" stroke-width="2.2" stroke-linecap="round"/><line x1="119.5" y1="62.0" x2="88.4" y2="80.0" stroke="var(--ink)" stroke-width="2.2" stroke-linecap="round"/><line x1="88.4" y1="80.0" x2="57.2" y2="62.0" stroke="var(--ink)" stroke-width="2.2" stroke-linecap="round"/><line x1="57.2" y1="62.0" x2="26.0" y2="80.0" stroke="var(--ink)" stroke-width="2.2" stroke-linecap="round"/><line x1="57.2" y1="62.0" x2="57.1" y2="26.0" stroke="var(--ink)" stroke-width="2.2" stroke-linecap="round"/>`, 197);
+const FIG_ISOPRENO = fig('0 0 146 107', "Fórmula em bastão: uma cadeia de quatro carbonos com duas ligações duplas, uma em cada ponta, e um traço de ramificação saindo do segundo carbono.", `<line x1="85.1" y1="26.0" x2="85.2" y2="62.0" stroke="var(--ink)" stroke-width="2.2" stroke-linecap="round"/><line x1="91.5" y1="26.0" x2="91.6" y2="62.0" stroke="var(--ink)" stroke-width="2.2" stroke-linecap="round"/><line x1="88.4" y1="62.0" x2="119.6" y2="79.9" stroke="var(--ink)" stroke-width="2.2" stroke-linecap="round"/><line x1="88.4" y1="62.0" x2="57.2" y2="80.1" stroke="var(--ink)" stroke-width="2.2" stroke-linecap="round"/><line x1="58.8" y1="77.3" x2="27.6" y2="59.3" stroke="var(--ink)" stroke-width="2.2" stroke-linecap="round"/><line x1="55.6" y1="82.8" x2="24.4" y2="64.9" stroke="var(--ink)" stroke-width="2.2" stroke-linecap="round"/>`, 166);
+const FIG_ACETONA = fig('0 0 115 107', "Fórmula em bastão: um vértice central ligado a duas pontas e, por ligação dupla, a um átomo de oxigênio.", `<line x1="88.4" y1="80.1" x2="57.2" y2="62.0" stroke="var(--ink)" stroke-width="2.2" stroke-linecap="round"/><line x1="57.2" y1="62.0" x2="26.0" y2="79.9" stroke="var(--ink)" stroke-width="2.2" stroke-linecap="round"/><line x1="60.4" y1="62.0" x2="60.5" y2="35.0" stroke="var(--ink)" stroke-width="2.2" stroke-linecap="round"/><line x1="54.0" y1="62.0" x2="54.1" y2="35.0" stroke="var(--ink)" stroke-width="2.2" stroke-linecap="round"/><text x="57.4" y="31.0" text-anchor="middle" class="pt pt-lab" style="fill:var(--ink)">O</text>`, 135);
+const FIG_IPA = fig('0 0 115 107', "Fórmula em bastão: um vértice central ligado a duas pontas e a um grupo OH.", `<line x1="88.4" y1="80.1" x2="57.2" y2="62.0" stroke="var(--ink)" stroke-width="2.2" stroke-linecap="round"/><line x1="57.2" y1="62.0" x2="26.0" y2="79.9" stroke="var(--ink)" stroke-width="2.2" stroke-linecap="round"/><line x1="57.2" y1="62.0" x2="57.3" y2="35.0" stroke="var(--ink)" stroke-width="2.2" stroke-linecap="round"/><text x="51.9" y="31.0" text-anchor="start" class="pt pt-lab" style="fill:var(--ink)">OH</text>`, 135);
+const FIG_BUTANOATO = fig('0 0 240 107', "Fórmula em bastão de um éster: de um lado, uma cadeia de três segmentos termina num carbono com ligação dupla a um oxigênio; esse carbono se liga a outro oxigênio, que se liga a uma cadeia de dois carbonos.", `<line x1="213.1" y1="80.1" x2="181.9" y2="62.1" stroke="var(--ink)" stroke-width="2.2" stroke-linecap="round"/><line x1="181.9" y1="62.1" x2="150.7" y2="80.0" stroke="var(--ink)" stroke-width="2.2" stroke-linecap="round"/><line x1="150.7" y1="80.0" x2="119.5" y2="62.0" stroke="var(--ink)" stroke-width="2.2" stroke-linecap="round"/><line x1="122.7" y1="62.0" x2="122.8" y2="35.0" stroke="var(--ink)" stroke-width="2.2" stroke-linecap="round"/><line x1="116.3" y1="62.0" x2="116.4" y2="35.0" stroke="var(--ink)" stroke-width="2.2" stroke-linecap="round"/><line x1="119.5" y1="62.0" x2="96.2" y2="75.5" stroke="var(--ink)" stroke-width="2.2" stroke-linecap="round"/><line x1="80.6" y1="75.5" x2="57.2" y2="62.0" stroke="var(--ink)" stroke-width="2.2" stroke-linecap="round"/><line x1="57.2" y1="62.0" x2="26.0" y2="79.9" stroke="var(--ink)" stroke-width="2.2" stroke-linecap="round"/><text x="119.6" y="31.0" text-anchor="middle" class="pt pt-lab" style="fill:var(--ink)">O</text><text x="88.4" y="85.0" text-anchor="middle" class="pt pt-lab" style="fill:var(--ink)">O</text>`, 260);
+const FIG_TMA = fig('0 0 115 107', "Fórmula em bastão: um átomo de nitrogênio central ligado a três pontas, cada uma um grupo CH3.", `<line x1="57.2" y1="26.0" x2="57.2" y2="53.0" stroke="var(--ink)" stroke-width="2.2" stroke-linecap="round"/><line x1="65.0" y1="66.5" x2="88.4" y2="80.0" stroke="var(--ink)" stroke-width="2.2" stroke-linecap="round"/><line x1="49.4" y1="66.5" x2="26.0" y2="80.0" stroke="var(--ink)" stroke-width="2.2" stroke-linecap="round"/><text x="57.2" y="67.0" text-anchor="middle" class="pt pt-lab" style="fill:var(--ink)">N</text>`, 135);
+const FIG_MIBK = fig('0 0 177 107', "Fórmula em bastão: uma cadeia com um carbono ligado por dupla a um oxigênio e, na outra ponta da cadeia, uma ramificação.", `<line x1="26.0" y1="80.0" x2="57.2" y2="62.0" stroke="var(--ink)" stroke-width="2.2" stroke-linecap="round"/><line x1="57.2" y1="62.0" x2="57.2" y2="26.0" stroke="var(--ink)" stroke-width="2.2" stroke-linecap="round"/><line x1="57.2" y1="62.0" x2="88.4" y2="80.0" stroke="var(--ink)" stroke-width="2.2" stroke-linecap="round"/><line x1="88.4" y1="80.0" x2="119.5" y2="62.1" stroke="var(--ink)" stroke-width="2.2" stroke-linecap="round"/><line x1="119.5" y1="62.1" x2="150.7" y2="80.1" stroke="var(--ink)" stroke-width="2.2" stroke-linecap="round"/><line x1="122.7" y1="62.1" x2="122.8" y2="35.1" stroke="var(--ink)" stroke-width="2.2" stroke-linecap="round"/><line x1="116.3" y1="62.0" x2="116.4" y2="35.0" stroke="var(--ink)" stroke-width="2.2" stroke-linecap="round"/><text x="119.6" y="31.1" text-anchor="middle" class="pt pt-lab" style="fill:var(--ink)">O</text>`, 197);
+const FIG_ISOAMILA = fig('0 0 240 107', "Fórmula em bastão de um éster: um carbono com ligação dupla a um oxigênio e uma ponta, ligado a outro oxigênio; esse oxigênio se liga a uma cadeia de quatro carbonos com uma ramificação perto do fim.", `<line x1="26.0" y1="79.9" x2="57.2" y2="62.0" stroke="var(--ink)" stroke-width="2.2" stroke-linecap="round"/><line x1="60.4" y1="62.0" x2="60.5" y2="35.0" stroke="var(--ink)" stroke-width="2.2" stroke-linecap="round"/><line x1="54.0" y1="62.0" x2="54.1" y2="35.0" stroke="var(--ink)" stroke-width="2.2" stroke-linecap="round"/><line x1="57.2" y1="62.0" x2="80.6" y2="75.5" stroke="var(--ink)" stroke-width="2.2" stroke-linecap="round"/><line x1="96.2" y1="75.6" x2="119.6" y2="62.1" stroke="var(--ink)" stroke-width="2.2" stroke-linecap="round"/><line x1="119.6" y1="62.1" x2="150.7" y2="80.2" stroke="var(--ink)" stroke-width="2.2" stroke-linecap="round"/><line x1="150.7" y1="80.2" x2="181.9" y2="62.2" stroke="var(--ink)" stroke-width="2.2" stroke-linecap="round"/><line x1="181.9" y1="62.2" x2="213.1" y2="80.3" stroke="var(--ink)" stroke-width="2.2" stroke-linecap="round"/><line x1="181.9" y1="62.2" x2="182.0" y2="26.2" stroke="var(--ink)" stroke-width="2.2" stroke-linecap="round"/><text x="57.3" y="31.0" text-anchor="middle" class="pt pt-lab" style="fill:var(--ink)">O</text><text x="88.4" y="85.1" text-anchor="middle" class="pt pt-lab" style="fill:var(--ink)">O</text>`, 260);
+
+/* ---------- Química Orgânica · Lista 2: nomenclatura de hidrocarbonetos (mais fácil) ---------- */
+const TOOLS_NOM1 = [
+  ['Prefixo: nº de carbonos', 'met 1 · et 2 · prop 3 · but 4 · pent 5 · hex 6 · hept 7 · oct 8'],
+  ['Infixo: ligações entre carbonos', 'an: só simples · en: uma dupla · in: uma tripla · dien: duas duplas'],
+  ['Sufixo', 'o: hidrocarboneto'],
+  ['Cadeia fechada', 'prefixo ciclo (ciclo-hexano) · anel aromático de 6 C: benzeno'],
+  ['Ramificações', 'metil: –CH<sub>3</sub> · etil: –CH<sub>2</sub>–CH<sub>3</sub> · di, tri: dois, três grupos iguais'],
+  ['Regras de numeração', '1) cadeia principal: a mais longa, com as duplas e triplas · 2) numerar pela ponta que dá o menor número à dupla ou tripla · 3) depois, os menores números às ramificações']
+];
+
+const Q_NOM1 = [
+  {
+    nivel: 'básico',
+    mod: 'Inédita. Formato ENEM enxuto. Contexto: eteno no amadurecimento de frutas.',
+    text: `Frutas como a banana liberam um gás, o eteno, que acelera o próprio amadurecimento; por isso, bananas guardadas num saco fechado amadurecem mais rápido.
+      Qual é a fórmula estrutural do eteno?`,
+    opts: [qf('H3C–CH3'), qf('HC≡CH'), qf('H2C=CH2'), qf('H2C=CH–CH3'), qf('H3C–CH2–OH')],
+    ans: 2,
+    hint: 'Separe o nome em pedaços: "et" diz quantos carbonos; "en" diz que tipo de ligação há entre eles; "o" diz a função.',
+    steps: [
+      ['Prefixo', 'et = 2 carbonos.'],
+      ['Infixo', 'en = uma ligação dupla entre carbonos.'],
+      ['Sufixo e resposta', 'o = hidrocarboneto (só C e H). Completando cada carbono com H até 4 ligações: <span class="hl">' + qf('H2C=CH2') + '</span>']
+    ],
+    alt: 'No dia a dia o eteno é chamado de etileno. O nome oficial e o usual descrevem a mesma substância, que também é a matéria-prima do polietileno das sacolas plásticas.',
+    warn: erros([
+      [qf('H3C–CH3') + ':', 'é o etano. Acertou os 2 carbonos, mas "an" seria só ligações simples; o "en" pede uma dupla.'],
+      [qf('HC≡CH') + ':', 'é o etino. Confundiu "en" (dupla) com "in" (tripla).'],
+      [qf('H2C=CH–CH3') + ':', 'é o propeno, com 3 carbonos. O prefixo "et" indica 2.'],
+      [qf('H3C–CH2–OH') + ':', 'é o etanol. O sufixo "o" indica hidrocarboneto; álcool teria o sufixo "ol".']
+    ])
+  },
+  {
+    nivel: 'básico',
+    mod: 'Inédita. Formato ENEM enxuto. Contexto: butano no gás de isqueiro.',
+    text: `O gás dos isqueiros descartáveis é formado principalmente por butano, cuja fórmula em bastão está representada abaixo.
+      ${FIG_BUTANO}
+      No nome butano, o trecho "an" informa que`,
+    opts: ['só há ligações simples entre os carbonos.', 'a cadeia principal tem quatro carbonos.', 'a cadeia de carbonos é aberta, sem anel.', 'a substância é formada só por carbono e hidrogênio.', 'há uma ligação dupla entre dois carbonos.'],
+    ans: 0,
+    hint: 'O nome de um hidrocarboneto tem três partes, e cada uma responde a uma pergunta diferente. Qual parte fala do tipo de ligação?',
+    steps: [
+      ['As três partes', '<div class="eq">but: 4 carbonos</div><div class="eq">an: só ligações simples</div><div class="eq">o: hidrocarboneto</div>'],
+      ['Conferindo na figura', 'Os 3 traços do bastão ligam 4 carbonos (as pontas e os vértices) e são todos simples.'],
+      ['Resposta', '<span class="hl">"an" indica só ligações simples entre os carbonos.</span>']
+    ],
+    alt: 'Troque só o infixo e veja a molécula mudar: butano (só simples), buteno (uma dupla), butino (uma tripla). Prefixo e sufixo continuam iguais.',
+    warn: erros([
+      ['Quatro carbonos:', 'essa informação está no prefixo "but", não no "an".'],
+      ['Cadeia aberta:', 'o nome não tem "ciclo", e é isso que mostra que a cadeia é aberta; o "an" fala das ligações.'],
+      ['Hidrocarboneto:', 'quem diz isso é o sufixo "o", no fim do nome.'],
+      ['Ligação dupla:', 'dupla seria o infixo "en" (buteno).']
+    ])
+  },
+  {
+    nivel: 'básico',
+    mod: 'Inédita. Formato ENEM enxuto. Contexto: ciclo-hexano como solvente e na produção do náilon.',
+    text: `Uma substância obtida do petróleo, usada como solvente e na produção do náilon, tem a fórmula em bastão representada abaixo.
+      ${FIG_CICLOHEXANO}
+      O nome oficial da substância representada é`,
+    opts: ['hexano.', 'benzeno.', 'ciclo-hexanol.', 'ciclo-hexeno.', 'ciclo-hexano.'],
+    ans: 4,
+    hint: 'Conte os vértices, veja se a cadeia é aberta ou fechada e olhe se há algum traço duplo.',
+    steps: [
+      ['Carbonos', 'O hexágono tem 6 vértices: 6 carbonos (hex).'],
+      ['Cadeia e ligações', 'A cadeia é fechada (prefixo ciclo) e todas as ligações são simples (an).'],
+      ['Resposta', '<span class="hl">ciclo-hexano</span>']
+    ],
+    alt: 'Benzeno e ciclo-hexano são desenhados como hexágonos, mas o benzeno tem três traços duplos alternados dentro do anel. Sem eles, não é benzeno.',
+    warn: erros([
+      ['Hexano:', 'acertou os 6 carbonos e as ligações simples, mas esqueceu o "ciclo" da cadeia fechada.'],
+      ['Benzeno:', 'achou que todo hexágono é benzeno; o benzeno tem três ligações duplas no anel.'],
+      ['Ciclo-hexanol:', 'o sufixo "ol" indica um grupo OH, e não há oxigênio na figura.'],
+      ['Ciclo-hexeno:', '"en" indicaria uma ligação dupla, e todos os traços são simples.']
+    ])
+  },
+  {
+    nivel: 'intermediário',
+    mod: 'Inédita. Formato ENEM. Contexto: buta-1,3-dieno na borracha sintética SBR.',
+    text: `A borracha sintética usada em pneus (SBR) é produzida a partir de duas substâncias: o estireno e o buta-1,3-dieno. No nome desta última, "dien" indica duas ligações duplas, e os números 1 e 3 indicam onde elas começam na cadeia.
+      Qual é a fórmula estrutural do buta-1,3-dieno?`,
+    opts: [qf('H2C=CH–CH2–CH3'), qf('H2C=CH–CH=CH2'), qf('H2C=C=CH–CH3'), qf('HC≡C–C≡CH'), qf('H2C=CH–CH=CH–CH3')],
+    ans: 1,
+    hint: 'Escreva 4 carbonos em fila e numere de 1 a 4. Uma dupla começa no carbono 1 (entre 1 e 2); a outra começa no carbono 3 (entre quais carbonos?).',
+    steps: [
+      ['Cadeia', '"but" = 4 carbonos: C1, C2, C3 e C4.'],
+      ['Duplas', '<div class="eq">dupla 1: entre C1 e C2</div><div class="eq">dupla 3: entre C3 e C4</div>'],
+      ['Completar com H', 'Cada carbono fica com 4 ligações: <span class="hl">' + qf('H2C=CH–CH=CH2') + '</span>']
+    ],
+    alt: 'Conferência rápida pela fórmula: 4 carbonos com duas duplas têm 6 H (' + qf('C4H6') + '). Um alcano com 4 carbonos teria 10 H; cada dupla tira 2 H.',
+    warn: erros([
+      [qf('H2C=CH–CH2–CH3') + ':', 'é o but-1-eno: só tem uma dupla, e "dien" pede duas.'],
+      [qf('H2C=C=CH–CH3') + ':', 'colocou a segunda dupla começando no carbono 2 (buta-1,2-dieno), e não no 3.'],
+      [qf('HC≡C–C≡CH') + ':', 'trocou "en" por "in": essas são duas triplas.'],
+      [qf('H2C=CH–CH=CH–CH3') + ':', 'tem 5 carbonos (penta-1,3-dieno); "but" indica 4.']
+    ])
+  },
+  {
+    nivel: 'intermediário',
+    mod: 'Inédita. Formato ENEM enxuto. Contexto: isobutano (R-600a) como gás de refrigeração.',
+    text: `Muitas geladeiras atuais usam, como gás de refrigeração, o isobutano (R-600a), que agride menos a camada de ozônio do que os gases antigos. Sua fórmula em bastão está abaixo.
+      ${FIG_ISOBUTANO}
+      O nome oficial (IUPAC) do isobutano é`,
+    opts: ['butano.', '1-metilpropano.', '2-metilbutano.', '2-metilpropano.', 'dimetiletano.'],
+    ans: 3,
+    hint: 'Procure o maior caminho de carbonos que dá para percorrer sem voltar. Quantos carbonos tem? O que sobra é ramificação.',
+    steps: [
+      ['Cadeia principal', 'O maior caminho passa por 3 carbonos (de uma ponta, pelo vértice central, até outra ponta): propano.'],
+      ['Ramificação', 'Sobra 1 carbono preso ao carbono central: um grupo metil. Numerando por qualquer ponta, ele fica no carbono 2.'],
+      ['Resposta', '<span class="hl">2-metilpropano</span> (também escrito só metilpropano, porque o metil só pode estar no carbono 2).']
+    ],
+    alt: 'Isobutano e butano têm a mesma fórmula, ' + qf('C4H10') + ', mas cadeias diferentes: são isômeros de cadeia. Por isso os nomes oficiais precisam ser diferentes.',
+    warn: erros([
+      ['Butano:', 'a fórmula molecular é a mesma, mas o butano tem cadeia reta; aqui há uma ramificação.'],
+      ['1-metilpropano:', 'um metil no carbono da ponta só aumentaria a cadeia (seria o butano). Ramificação nunca fica no carbono 1.'],
+      ['2-metilbutano:', 'contou o carbono da ramificação também na cadeia principal: a molécula teria 5 carbonos.'],
+      ['Dimetiletano:', 'escolheu uma cadeia de 2 carbonos; a cadeia principal deve ser a mais longa, de 3.']
+    ])
+  },
+  {
+    nivel: 'intermediário',
+    mod: 'Inédita. Formato ENEM enxuto. Contexto: hidrocarbonetos ramificados da gasolina.',
+    text: `A gasolina é uma mistura de hidrocarbonetos, muitos deles ramificados. Um deles tem a fórmula em bastão representada abaixo.
+      ${FIG_3MH}
+      O nome oficial (IUPAC) dessa substância é`,
+    opts: ['3-metil-hexano.', '4-metil-hexano.', '2-etilpentano.', '3-metilpentano.', 'heptano.'],
+    ans: 0,
+    hint: 'A cadeia principal é o caminho mais longo, e ele pode "virar" para dentro da ramificação. Depois numere pela ponta que deixa a ramificação com o menor número.',
+    steps: [
+      ['Cadeia principal', 'O caminho mais longo tem 6 carbonos (ele entra pelo traço de dois segmentos): hexano.'],
+      ['Ramificação e numeração', 'Sobra 1 carbono: metil.<div class="eq">por uma ponta: carbono 3</div><div class="eq">pela outra: carbono 4</div>Vale o menor número: 3.'],
+      ['Resposta', '<span class="hl">3-metil-hexano</span> (o hífen antes do "h" faz parte da grafia).']
+    ],
+    alt: 'Conferência pela fórmula: 6 + 1 = 7 carbonos, ' + qf('C7H16') + '. Qualquer nome certo para essa figura tem de somar 7 carbonos.',
+    warn: erros([
+      ['4-metil-hexano:', 'achou a cadeia certa, mas numerou pela ponta que dá o número maior à ramificação.'],
+      ['2-etilpentano:', 'escolheu uma cadeia de 5 carbonos; ramificação etil no carbono 2 é sinal de que a cadeia principal podia ser mais longa.'],
+      ['3-metilpentano:', 'contou 5 carbonos na cadeia principal, e o total ficaria 6, não 7.'],
+      ['Heptano:', 'contou os 7 carbonos, mas o heptano tem cadeia reta, e esta é ramificada.']
+    ])
+  },
+  {
+    nivel: 'intermediário',
+    mod: 'Inédita. Formato ENEM enxuto. Contexto: tolueno em solventes, tintas e colas.',
+    text: `O tolueno é um solvente presente em tintas, colas e no thinner. Por ser tóxico, seu uso exige ambiente ventilado. Sua fórmula em bastão está abaixo.
+      ${FIG_TOLUENO}
+      O nome oficial (IUPAC) do tolueno é`,
+    opts: ['benzeno.', 'etilbenzeno.', 'metilbenzeno.', 'metilciclo-hexano.', 'metilciclo-hexeno.'],
+    ans: 2,
+    hint: 'O anel com três duplas alternadas tem nome próprio. Quantos carbonos tem o grupo preso a ele?',
+    steps: [
+      ['O anel', 'Hexágono com três duplas alternadas: anel <b>benzênico</b>. Ele é a parte principal do nome: benzeno.'],
+      ['O grupo preso', 'O traço que sai do anel termina numa ponta: 1 carbono, um grupo metil.'],
+      ['Resposta', '<span class="hl">metilbenzeno</span>']
+    ],
+    alt: 'Com um único grupo no anel não é preciso número, porque qualquer carbono do anel benzênico é equivalente. Com dois grupos, os números voltam a ser necessários.',
+    warn: erros([
+      ['Benzeno:', 'viu o anel, mas esqueceu o grupo metil preso a ele.'],
+      ['Etilbenzeno:', 'contou o grupo como 2 carbonos; o traço tem uma ponta só: 1 carbono.'],
+      ['Metilciclo-hexano:', 'não considerou as três duplas do anel; o ciclo-hexano só tem ligações simples.'],
+      ['Metilciclo-hexeno:', 'viu só uma dupla; são três, alternadas, o que caracteriza o anel benzênico.']
+    ])
+  },
+  {
+    nivel: 'avançado',
+    mod: 'Inédita. Formato ENEM. Contexto: isoctano e índice de octanagem da gasolina.',
+    text: `O índice de octanagem da gasolina é medido em comparação com o isoctano, ao qual se atribui o valor 100. A fórmula em bastão do isoctano está abaixo.
+      ${FIG_ISOOCTANO}
+      Um estudante deu a essa substância o nome 2,4,4-trimetilpentano. Sobre esse nome, é correto afirmar que`,
+    opts: ['está correto, porque a numeração pode começar por qualquer uma das pontas.', 'está errado, porque a molécula tem 8 carbonos e deve se chamar octano.', 'está errado, porque o certo é 2,2,4-metilpentano, sem o prefixo tri.', 'está errado, porque a cadeia principal tem 6 carbonos.', 'está errado, porque a numeração certa dá 2,2,4-trimetilpentano.'],
+    ans: 4,
+    hint: 'Compare os dois sentidos de numeração da cadeia de 5 carbonos. Qual dos dois conjuntos de números é menor no primeiro ponto em que eles diferem?',
+    steps: [
+      ['Cadeia principal', 'O maior caminho tem 5 carbonos: pentano. Os outros 3 carbonos são grupos metil.'],
+      ['Os dois sentidos', '<div class="eq">de um lado: 2, 2, 4</div><div class="eq">do outro: 2, 4, 4</div>No primeiro ponto em que diferem, 2 é menor que 4. Vence 2, 2, 4.'],
+      ['Resposta', 'Três metis = trimetil. <span class="hl">O nome correto é 2,2,4-trimetilpentano.</span>']
+    ],
+    alt: 'Conferência: 5 carbonos da cadeia + 3 metis = 8 carbonos, ' + qf('C8H18') + '. Por isso o nome comum é "isoctano": é um isômero do octano, não o octano.',
+    warn: erros([
+      ['Qualquer ponta:', 'a numeração não é livre: ela deve dar os menores números às ramificações.'],
+      ['Octano:', 'a fórmula ' + qf('C8H18') + ' é a mesma, mas o octano tem cadeia reta; esta é ramificada.'],
+      ['Sem o prefixo tri:', 'são três grupos metil iguais, e o número de grupos sempre aparece no nome (di, tri, tetra).'],
+      ['Cadeia de 6 carbonos:', 'nenhum caminho desta molécula passa por 6 carbonos; o maior tem 5.']
+    ])
+  },
+  {
+    nivel: 'avançado',
+    mod: 'Inédita. Formato ENEM. Contexto: isopreno, unidade da borracha natural e dos terpenos.',
+    text: `A borracha natural, extraída do látex da seringueira, é formada pela união de muitas moléculas de isopreno. A mesma unidade aparece em aromas de plantas, como o do limão. A fórmula em bastão do isopreno está abaixo.
+      ${FIG_ISOPRENO}
+      O nome oficial (IUPAC) do isopreno é`,
+    opts: ['3-metilbuta-1,3-dieno.', '2-metilbut-1-eno.', 'penta-1,3-dieno.', '2-metilbuta-1,3-dieno.', '2-metilpenta-1,3-dieno.'],
+    ans: 3,
+    hint: 'A cadeia principal tem de conter as duas duplas. Os números das duplas saem iguais pelos dois lados? Se saírem, o que decide a numeração?',
+    steps: [
+      ['Cadeia principal', 'A cadeia com as duas duplas tem 4 carbonos: buta-dieno. Sobra 1 carbono: metil.'],
+      ['Numeração', '<div class="eq">duplas: 1 e 3 pelos dois lados</div>Empatou nas duplas: vale o menor número para a ramificação.<div class="eq">metil no carbono 2 (e não 3)</div>'],
+      ['Resposta', '<span class="hl">2-metilbuta-1,3-dieno</span>']
+    ],
+    alt: 'Por que "buta" e não "but"? Quando o infixo começa com consoante (dien), acrescenta-se um "a" ao prefixo para facilitar a pronúncia: buta-1,3-dieno.',
+    warn: erros([
+      ['3-metilbuta-1,3-dieno:', 'numerou pelo outro lado. Com as duplas empatadas, a ramificação deve ficar com o menor número.'],
+      ['2-metilbut-1-eno:', 'viu só uma das duplas; há duas, uma em cada ponta.'],
+      ['Penta-1,3-dieno:', 'tratou o metil como parte de uma cadeia reta de 5 carbonos; essa é outra substância, sem ramificação.'],
+      ['2-metilpenta-1,3-dieno:', 'contou o metil duas vezes: na cadeia principal e como ramificação (daria 6 carbonos).']
+    ])
+  },
+  {
+    nivel: 'avançado',
+    mod: 'Inédita. Formato ENEM. Contexto: alcenos ramificados na gasolina de craqueamento.',
+    text: `No refino do petróleo, o craqueamento quebra moléculas grandes em menores e produz alcenos ramificados, que entram na composição da gasolina. Um deles é o 3-metilbut-1-eno.
+      Qual é a fórmula molecular dessa substância?`,
+    opts: [qf('C4H8'), qf('C5H10'), qf('C5H8'), qf('C5H12'), qf('C7H14')],
+    ans: 1,
+    hint: 'Monte a estrutura a partir do nome: quantos carbonos na cadeia principal, onde fica a dupla e onde fica o metil? Depois complete com H.',
+    steps: [
+      ['Montar a cadeia', 'but = 4 carbonos; 1-eno = dupla entre C1 e C2; 3-metil = um ' + qf('CH3') + ' no carbono 3.<div class="eq">' + qf('H2C=CH–CH(CH3)–CH3') + '</div>'],
+      ['Contar', '<div class="eq">C: 4 + 1 = 5</div><div class="eq">H: 2 + 1 + 1 + 3 + 3 = 10</div>'],
+      ['Resposta', '<span class="hl">' + qf('C5H10') + '</span>']
+    ],
+    alt: 'Atalho: um alcano com 5 carbonos tem 2·5 + 2 = 12 H. Uma dupla tira 2 H: 12 − 2 = 10. O metil não muda a conta, porque ele só faz parte dos 5 carbonos.',
+    warn: erros([
+      [qf('C4H8') + ':', 'contou só a cadeia principal e esqueceu o carbono (e os H) do grupo metil.'],
+      [qf('C5H8') + ':', 'tirou 4 H pela dupla, como se fosse uma tripla ou duas duplas; uma dupla tira só 2 H.'],
+      [qf('C5H12') + ':', 'tratou como alcano e esqueceu a dupla indicada por "en".'],
+      [qf('C7H14') + ':', 'leu o "3" como três grupos metil; ele só indica a posição do único metil.']
+    ])
+  }
+];
+listaSemQuebra(Q_NOM1);
+
+/* ---------- Química Orgânica · Lista 3: nomenclatura das funções orgânicas (intermediária) ---------- */
+const TOOLS_NOM2 = [
+  ['Prefixo e infixo', 'met 1 · et 2 · prop 3 · but 4 · pent 5 · hex 6 · an: só simples · en: dupla · in: tripla'],
+  ['Sufixos das funções', 'álcool: ol · aldeído: al · cetona: ona · ácido carboxílico: ácido ...oico · amina: amina'],
+  ['Éster e éter', 'éster R–COO–R′: (parte do ácido)oato de (parte do álcool)ila · éter R–O–R′: (menor)óxi(maior)ano'],
+  ['Numeração', 'a cadeia principal contém o grupo funcional, e ele recebe o menor número possível; depois, as ramificações'],
+  ['Contando H no anel', 'anel benzênico: 6 C; cada carbono do anel ligado a um grupo perde 1 H']
+];
+
+const Q_NOM2 = [
+  {
+    nivel: 'básico',
+    mod: 'Inédita. Formato ENEM enxuto. Contexto: acetona em removedores de esmalte.',
+    text: `A acetona, presente em muitos removedores de esmalte, é um solvente que evapora rápido. Sua fórmula em bastão está abaixo.
+      ${FIG_ACETONA}
+      O nome oficial (IUPAC) da acetona é`,
+    opts: ['propanal.', 'propan-2-ol.', 'ácido propanoico.', 'propanona.', 'propano.'],
+    ans: 3,
+    hint: 'Onde está o C=O: na ponta da cadeia ou entre dois carbonos? Cada caso tem um sufixo diferente.',
+    steps: [
+      ['Carbonos', '2 pontas + 1 vértice = 3 carbonos: prop. Só ligações simples entre carbonos: an.'],
+      ['Grupo funcional', 'O C=O está no carbono do meio, entre dois carbonos: <b>cetona</b>, sufixo "ona".'],
+      ['Resposta', '<span class="hl">propanona</span> (não precisa de número: em 3 carbonos, a cetona só pode estar no carbono 2).']
+    ],
+    alt: 'Regra de bolso para o C=O: na ponta, com um H, é aldeído (-al); no meio, entre carbonos, é cetona (-ona); na ponta, com um OH junto, é ácido carboxílico (-oico).',
+    warn: erros([
+      ['Propanal:', 'aldeído tem o C=O na ponta da cadeia; aqui ele está no carbono do meio.'],
+      ['Propan-2-ol:', 'o oxigênio está ligado por dupla, sem H: não é um grupo OH de álcool.'],
+      ['Ácido propanoico:', 'ácido carboxílico teria um C=O e um OH no mesmo carbono da ponta.'],
+      ['Propano:', 'esqueceu o oxigênio: propano é só carbono e hidrogênio.']
+    ])
+  },
+  {
+    nivel: 'básico',
+    mod: 'Inédita. Formato ENEM enxuto. Contexto: ácido acético no vinagre (nome → fórmula).',
+    text: `O vinagre é uma solução aquosa de ácido acético, cujo nome oficial é ácido etanoico. Ele é obtido pela fermentação do vinho ou de outras bebidas.
+      Qual é a fórmula estrutural condensada do ácido etanoico?`,
+    opts: [qf('CH3–CH2–OH'), qf('CH3–COOH'), qf('CH3–CHO'), qf('H–COO–CH3'), qf('H–COOH')],
+    ans: 1,
+    hint: 'Quantos carbonos o prefixo "et" indica? E qual grupo a palavra "ácido" com o final "oico" pede na ponta da cadeia?',
+    steps: [
+      ['Prefixo', 'et = 2 carbonos.'],
+      ['Função', '"ácido ...oico" = ácido carboxílico: grupo COOH na ponta da cadeia, e o carbono do COOH conta na cadeia.'],
+      ['Resposta', '2 carbonos, sendo um deles o do COOH: <span class="hl">' + qf('CH3–COOH') + '</span>']
+    ],
+    alt: 'O sabor azedo do vinagre vem do H do grupo COOH, que se ioniza em água e libera ' + qf('H^+') + '. É por isso que essa função se chama ácido.',
+    warn: erros([
+      [qf('CH3–CH2–OH') + ':', 'é o etanol, um álcool. É dele que vem o ácido acético na fermentação, mas não é o ácido.'],
+      [qf('CH3–CHO') + ':', 'é o etanal, um aldeído: tem o C=O na ponta, mas sem o OH.'],
+      [qf('H–COO–CH3') + ':', 'é o metanoato de metila, um éster: o O do meio está entre dois carbonos.'],
+      [qf('H–COOH') + ':', 'é o ácido metanoico, com 1 carbono; "et" indica 2.']
+    ])
+  },
+  {
+    nivel: 'básico',
+    mod: 'Inédita. Formato ENEM enxuto. Contexto: álcool isopropílico na limpeza de eletrônicos.',
+    text: `O álcool isopropílico é usado na limpeza de placas eletrônicas, porque evapora rápido e não deixa resíduos. Seu nome oficial é propan-2-ol, e sua fórmula em bastão está abaixo.
+      ${FIG_IPA}
+      No nome propan-2-ol, o número 2 indica que`,
+    opts: ['o grupo OH está ligado ao carbono 2 da cadeia.', 'a molécula tem dois grupos OH, um em cada ponta da cadeia.', 'a cadeia principal tem dois carbonos.', 'há uma ramificação no carbono 2.', 'há uma ligação dupla no carbono 2.'],
+    ans: 0,
+    hint: 'O número fica logo antes do sufixo "ol". A que parte do nome ele se refere?',
+    steps: [
+      ['As partes do nome', '<div class="eq">prop: 3 carbonos</div><div class="eq">an: só ligações simples</div><div class="eq">2-ol: OH no carbono 2</div>'],
+      ['Conferindo na figura', 'Numerando a cadeia de 3 carbonos por qualquer ponta, o OH está no carbono do meio, o 2.'],
+      ['Resposta', '<span class="hl">O OH está ligado ao carbono 2.</span>']
+    ],
+    alt: 'O propan-1-ol tem o OH na ponta da cadeia. Os dois têm a mesma fórmula, ' + qf('C3H8O') + ', mas são substâncias diferentes: isômeros de posição.',
+    warn: erros([
+      ['Dois grupos OH:', 'dois OH seriam indicados por "diol" (propano-1,3-diol, por exemplo).'],
+      ['Dois carbonos:', 'quem indica o número de carbonos é o prefixo "prop" (3).'],
+      ['Ramificação:', 'o OH é o grupo funcional, não uma ramificação; ramificação seria um grupo de carbonos, como metil.'],
+      ['Ligação dupla:', 'dupla seria o infixo "en"; "an" mostra que só há ligações simples.']
+    ])
+  },
+  {
+    nivel: 'intermediário',
+    mod: 'Inédita. Formato ENEM. Contexto: ésteres como aromatizantes (aroma de abacaxi).',
+    text: `Muitos sucos em pó e balas usam ésteres como aromatizantes artificiais. O aroma de abacaxi, por exemplo, vem principalmente do éster representado abaixo.
+      ${FIG_BUTANOATO}
+      O nome oficial (IUPAC) desse éster é`,
+    opts: ['etanoato de butila.', 'propanoato de etila.', 'etoxibutano.', 'ácido butanoico.', 'butanoato de etila.'],
+    ans: 4,
+    hint: 'Separe o éster no O do meio. O lado que tem o C=O vem do ácido e dá a primeira parte do nome (-oato); o outro lado vem do álcool e dá a segunda (-ila). Conte os carbonos de cada lado.',
+    steps: [
+      ['Lado do ácido', 'Do lado do C=O há 4 carbonos, contando o próprio carbono do C=O: but → <b>butanoato</b>.'],
+      ['Lado do álcool', 'Do outro lado do O há 2 carbonos: et → <b>etila</b>.'],
+      ['Resposta', '<span class="hl">butanoato de etila</span>']
+    ],
+    alt: 'O éster é "filho" de um ácido e de um álcool: ácido butanoico + etanol → butanoato de etila + água. O nome guarda as duas origens.',
+    warn: erros([
+      ['Etanoato de butila:', 'inverteu as partes: a primeira palavra vem do lado do C=O (4 carbonos), e não do lado de 2 carbonos.'],
+      ['Propanoato de etila:', 'não contou o carbono do C=O; ele faz parte da cadeia do ácido.'],
+      ['Etoxibutano:', 'ignorou o C=O e tratou a molécula como éter; com o C=O vizinho ao O, a função é éster.'],
+      ['Ácido butanoico:', 'o ácido teria um OH no lugar do grupo etila; aqui o O está ligado a outro carbono.']
+    ])
+  },
+  {
+    nivel: 'intermediário',
+    mod: 'Inédita. Formato ENEM enxuto. Contexto: trimetilamina no cheiro de peixe.',
+    text: `O cheiro característico de peixe vem principalmente de uma amina, cuja fórmula em bastão está abaixo. Por ser uma base, ela é neutralizada pelo suco de limão, o que ajuda a reduzir o odor.
+      ${FIG_TMA}
+      O nome dessa amina é`,
+    opts: ['metilamina.', 'dimetilamina.', 'trimetilamina.', 'trimetilamida.', 'propan-1-amina.'],
+    ans: 2,
+    hint: 'Quantos grupos de carbono estão ligados ao N? E de que tamanho é cada um?',
+    steps: [
+      ['Grupos ligados ao N', 'Três pontas, cada uma com 1 carbono: três grupos metil, todos ligados diretamente ao N.'],
+      ['Função', 'N ligado só a carbonos, sem C=O vizinho: <b>amina</b>.'],
+      ['Resposta', 'Três metis + amina: <span class="hl">trimetilamina</span>']
+    ],
+    alt: 'O limão funciona porque é uma reação ácido-base: o ácido cítrico transforma a amina num sal, que não evapora e por isso não chega ao nariz.',
+    warn: erros([
+      ['Metilamina:', 'contou só um dos grupos metil; o N está ligado a três.'],
+      ['Dimetilamina:', 'contou dois metis; são três pontas ligadas ao N.'],
+      ['Trimetilamida:', 'amida exige um C=O ligado ao N, e aqui não há oxigênio.'],
+      ['Propan-1-amina:', 'juntou os três carbonos numa cadeia só; na figura, cada carbono está ligado direto ao N, e não um ao outro.']
+    ])
+  },
+  {
+    nivel: 'intermediário',
+    mod: 'Inédita. Formato ENEM. Leitura de tabela: reconhecer a função pelo nome (aldeído).',
+    text: `Uma indústria química usa várias substâncias de 4 carbonos, listadas na tabela.
+      ${tabela(['Substância', 'Uso'], [
+        ['butan-1-ol', 'solvente de tintas'],
+        ['butanal', 'matéria-prima de plásticos'],
+        ['butanona', 'solvente de colas'],
+        ['ácido butanoico', 'responsável pelo cheiro de manteiga rançosa'],
+        ['butanoato de metila', 'aroma de maçã']], true)}
+      Para uma síntese, o técnico precisa de uma substância que tenha um grupo C=O na ponta da cadeia, ligado a um átomo de hidrogênio. Qual delas ele deve escolher?`,
+    opts: ['butan-1-ol', 'butanal', 'butanona', 'ácido butanoico', 'butanoato de metila'],
+    ans: 1,
+    hint: 'C=O na ponta, ligado a H, é uma função com um sufixo de duas letras. Qual nome da tabela termina assim?',
+    steps: [
+      ['Qual função é essa', 'C=O na ponta da cadeia, ligado a H: grupo CHO, função <b>aldeído</b>.'],
+      ['Sufixo', 'O sufixo dos aldeídos é "al".'],
+      ['Resposta', '<span class="hl">butanal</span>']
+    ],
+    alt: 'Os cinco nomes têm o mesmo começo, "but", porque todos têm 4 carbonos. O que muda de uma substância para outra é o final, que indica a função.',
+    warn: erros([
+      ['Butan-1-ol:', 'é um álcool (sufixo "ol"): tem um OH na ponta, e não um C=O.'],
+      ['Butanona:', 'é uma cetona: o C=O está no meio da cadeia, entre dois carbonos.'],
+      ['Ácido butanoico:', 'tem C=O na ponta, mas ligado a um OH, e não a um H.'],
+      ['Butanoato de metila:', 'é um éster: o C=O está ligado a um O que se liga a outro carbono.']
+    ])
+  },
+  {
+    nivel: 'intermediário',
+    mod: 'Inédita. Formato ENEM enxuto. Contexto: metil-isobutilcetona (MIBK), solvente industrial.',
+    text: `Um solvente usado em tintas e na extração de metais é conhecido comercialmente pela sigla MIBK. Sua fórmula em bastão está abaixo.
+      ${FIG_MIBK}
+      O nome oficial (IUPAC) desse solvente é`,
+    opts: ['2-metilpentan-4-ona.', '4-metilpentan-2-ol.', 'hexan-2-ona.', '4-metilpentan-2-ona.', '4-metilpentanal.'],
+    ans: 3,
+    hint: 'Primeiro identifique a função pelo C=O. Depois numere a cadeia principal pela ponta que dá o menor número ao carbono do grupo funcional, mesmo que a ramificação fique com número maior.',
+    steps: [
+      ['Função e cadeia', 'C=O no meio da cadeia: cetona (-ona). A cadeia mais longa com o C=O tem 5 carbonos: pentan-...-ona.'],
+      ['Numeração', 'O grupo funcional tem prioridade: numerando pela ponta mais próxima do C=O, ele fica no carbono 2.<div class="eq">metil no carbono 4</div>'],
+      ['Resposta', '<span class="hl">4-metilpentan-2-ona</span>']
+    ],
+    alt: 'Nos hidrocarbonetos, a ramificação decide a numeração. Quando há grupo funcional, ele vem antes: primeiro o menor número para ele, depois para as ramificações.',
+    warn: erros([
+      ['2-metilpentan-4-ona:', 'numerou para dar o menor número à ramificação; o grupo funcional (C=O) tem prioridade.'],
+      ['4-metilpentan-2-ol:', 'trocou a cetona por álcool; o O está ligado por dupla, sem H.'],
+      ['Hexan-2-ona:', 'contou o carbono da ramificação na cadeia principal, como se a cadeia fosse reta; essa é outra substância.'],
+      ['4-metilpentanal:', 'aldeído teria o C=O na ponta da cadeia; aqui ele está no carbono 2.']
+    ])
+  },
+  {
+    nivel: 'avançado',
+    mod: 'Inédita. Formato ENEM. Contexto: ácido salicílico em produtos para acne (nome → fórmula molecular).',
+    text: `O ácido salicílico, presente em sabonetes e loções para acne, ajuda a remover a camada de células mortas da pele. Seu nome oficial é ácido 2-hidroxibenzoico: um anel benzênico ligado a um grupo COOH e, no carbono vizinho, a um grupo OH.
+      Qual é a fórmula molecular do ácido salicílico?`,
+    opts: [qf('C7H6O3'), qf('C6H6O3'), qf('C7H6O2'), qf('C7H8O3'), qf('C7H12O3')],
+    ans: 0,
+    hint: 'Monte por partes: quantos C tem o anel, e o grupo COOH acrescenta um carbono? Quantos carbonos do anel ficam com H depois de receber os dois grupos?',
+    steps: [
+      ['Carbonos', '<div class="eq">anel benzênico: 6 C</div><div class="eq">grupo COOH: 1 C · total: 7 C</div>'],
+      ['Hidrogênios', 'Dos 6 carbonos do anel, 2 estão ligados aos grupos; sobram 4 com H.<div class="eq">anel: 4 H</div><div class="eq">OH e COOH: 1 + 1 = 2 H</div><div class="eq">total: 6 H</div>'],
+      ['Oxigênios e resposta', '<div class="eq">O: 1 (OH) + 2 (COOH) = 3</div><span class="hl">' + qf('C7H6O3') + '</span>']
+    ],
+    alt: 'O "benzoico" já inclui o carbono do COOH: o ácido benzoico é ' + qf('C6H5–COOH') + ' (' + qf('C7H6O2') + '). O ácido salicílico é o mesmo com um OH a mais no anel: troca-se um H por OH e entra um O.',
+    warn: erros([
+      [qf('C6H6O3') + ':', 'não contou o carbono do grupo COOH, que também faz parte da molécula.'],
+      [qf('C7H6O2') + ':', 'esqueceu o grupo OH (hidróxi): essa é a fórmula do ácido benzoico.'],
+      [qf('C7H8O3') + ':', 'deixou 6 H no anel, sem descontar os 2 carbonos que estão ligados aos grupos.'],
+      [qf('C7H12O3') + ':', 'tratou o anel como se só tivesse ligações simples (como no ciclo-hexano), com mais H em cada carbono.']
+    ])
+  },
+  {
+    nivel: 'avançado',
+    mod: 'Inédita. Formato ENEM. Isomeria de função identificada pelos nomes.',
+    text: `Ao organizar o estoque, um técnico de laboratório separou os frascos de reagentes que têm a mesma fórmula molecular, mas pertencem a funções orgânicas diferentes, os chamados isômeros de função. Ele dispunha de frascos com os seguintes rótulos: propan-1-ol, propan-2-ol, propanal, propanona e ácido propanoico.
+      Qual par de rótulos corresponde a isômeros de função?`,
+    opts: ['propan-1-ol e propan-2-ol', 'propan-1-ol e propanal', 'propanona e propan-2-ol', 'ácido propanoico e propanal', 'propanal e propanona'],
+    ans: 4,
+    hint: 'Escreva a fórmula molecular de cada substância a partir do nome. Para ser isômero de função, precisa da mesma fórmula e de funções diferentes.',
+    steps: [
+      ['Fórmulas', '<ul><li>propan-1-ol e propan-2-ol: ' + qf('C3H8O') + '</li><li>propanal e propanona: ' + qf('C3H6O') + '</li><li>ácido propanoico: ' + qf('C3H6O2') + '</li></ul>'],
+      ['Mesma fórmula e função diferente', 'Propanal (aldeído) e propanona (cetona) têm a mesma fórmula, ' + qf('C3H6O') + ', e funções diferentes.'],
+      ['Resposta', '<span class="hl">propanal e propanona</span>']
+    ],
+    alt: 'Aldeído e cetona com o mesmo número de carbonos são sempre isômeros de função: os dois têm um C=O, que só muda de posição (na ponta ou no meio). O mesmo vale para álcool e éter.',
+    warn: erros([
+      ['Propan-1-ol e propan-2-ol:', 'têm a mesma fórmula, mas a mesma função (álcool): são isômeros de posição.'],
+      ['Propan-1-ol e propanal:', 'o álcool tem 2 H a mais (' + qf('C3H8O') + ' contra ' + qf('C3H6O') + '): não são isômeros.'],
+      ['Propanona e propan-2-ol:', 'também diferem em 2 H; reduzir a cetona dá o álcool, mas não são isômeros.'],
+      ['Ácido propanoico e propanal:', 'o ácido tem um O a mais (' + qf('C3H6O2') + '): não são isômeros.']
+    ])
+  },
+  {
+    nivel: 'avançado',
+    mod: 'Inédita. Formato ENEM. Contexto: acetato de isoamila (aroma de banana e feromônio de alarme das abelhas).',
+    text: `O aroma artificial de banana é feito com o acetato de isoamila, um éster que também é liberado pelas abelhas quando picam, como sinal de alarme para a colmeia. Sua fórmula em bastão está abaixo.
+      ${FIG_ISOAMILA}
+      O nome oficial (IUPAC) desse éster é`,
+    opts: ['3-metilbutanoato de etila.', 'etanoato de 2-metilbutila.', 'etanoato de 3-metilbutila.', 'etanoato de pentila.', 'metanoato de 3-metilbutila.'],
+    ans: 2,
+    hint: 'Separe no O do meio. No lado do álcool, a numeração começa no carbono ligado ao O. Em que carbono fica a ramificação?',
+    steps: [
+      ['Lado do ácido', 'Do lado do C=O há 2 carbonos (o do C=O e a ponta): <b>etanoato</b>.'],
+      ['Lado do álcool', 'A cadeia ligada ao O tem 4 carbonos, numerados a partir do carbono preso ao O.<div class="eq">ramificação metil no carbono 3</div><b>3-metilbutila</b>.'],
+      ['Resposta', '<span class="hl">etanoato de 3-metilbutila</span>']
+    ],
+    alt: '"Acetato" é o nome usual de "etanoato" (vem de ácido acético) e "isoamila" é o nome usual do grupo 3-metilbutila. Por isso os dois nomes falam da mesma substância.',
+    warn: erros([
+      ['3-metilbutanoato de etila:', 'inverteu as partes: a parte ramificada está do lado do álcool, ligada ao O, e não do lado do C=O.'],
+      ['Etanoato de 2-metilbutila:', 'numerou a cadeia do álcool a partir da ponta livre; a numeração começa no carbono ligado ao O.'],
+      ['Etanoato de pentila:', 'contou os 5 carbonos do lado do álcool como cadeia reta e ignorou a ramificação.'],
+      ['Metanoato de 3-metilbutila:', 'esqueceu a ponta do lado do ácido; são 2 carbonos (etanoato), e não 1.']
+    ])
+  }
+];
+listaSemQuebra(Q_NOM2);
+
+/* ---------- Química Orgânica · Lista 1 (estilo ENEM: funções, fórmulas, propriedades, isomeria e reações) ---------- */
+const TOOLS_ORG1 = [
+  ['Fórmula em bastão', 'Cada vértice ou ponta de traço é um carbono. Complete com H até o carbono ter 4 ligações.'],
+  ['Funções oxigenadas', 'álcool: OH em C saturado · fenol: OH no anel aromático · aldeído: C=O na ponta · cetona: C=O no meio · ácido carboxílico: COOH · éster: COO entre carbonos · éter: O entre carbonos'],
+  ['Funções nitrogenadas', 'amina: N ligado a carbonos (sem C=O vizinho) · amida: N ligado a um C=O'],
+  ['Isomeria', 'plana: cadeia, posição, função · geométrica: cis/trans na dupla · óptica: carbono quiral (4 ligantes diferentes), 2<sup>n</sup> isômeros ópticos'],
+  ['Interações', 'ligação de hidrogênio (H ligado a O, N ou F) > dipolo-dipolo > dispersão de London (cresce com a cadeia)'],
+  ['Massas molares', 'H = 1 · C = 12 · O = 16 (g/mol)']
+];
+
+/* Anel aromático: vértices do hexágono e desenho com 3 duplas internas */
+const _hex = (cx, cy, r, a0) => [0, 1, 2, 3, 4, 5].map(k => { const t = (a0 + 60 * k) * Math.PI / 180; return [+(cx + r * Math.cos(t)).toFixed(1), +(cy + r * Math.sin(t)).toFixed(1)]; });
+const _anel = (P, cx, cy) => `<polygon points="${P.map(p => p.join(',')).join(' ')}" fill="none" stroke="var(--ink)" stroke-width="2.2" stroke-linejoin="round"/>` +
+  [0, 2, 4].map(k => { const a = P[k], b = P[(k + 1) % 6], s = .74; const q = p => [(cx + (p[0] - cx) * s).toFixed(1), (cy + (p[1] - cy) * s).toFixed(1)];
+    const [x1, y1] = q([a[0] + (b[0] - a[0]) * .15, a[1] + (b[1] - a[1]) * .15]), [x2, y2] = q([a[0] + (b[0] - a[0]) * .85, a[1] + (b[1] - a[1]) * .85]);
+    return `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="var(--ink)" stroke-width="2.2"/>`; }).join('');
+const _ln = (x1, y1, x2, y2) => `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="var(--ink)" stroke-width="2.2" stroke-linecap="round"/>`;
+const _tx = (x, y, t, a) => `<text x="${x}" y="${y}" text-anchor="${a || 'middle'}" class="pt pt-lab" style="fill:var(--ink)">${t}</text>`;
+
+/* Q1: vanilina em bastão */
+const _PV = _hex(120, 100, 34, -90);
+const FIG_VANILINA = fig('0 0 260 190', 'Fórmula estrutural em bastão da vanilina: um anel aromático com três substituintes. No vértice de cima, um traço leva a um carbono ligado por dupla a um oxigênio, na ponta. No vértice de baixo à direita, um traço leva a um oxigênio, que se liga a um traço terminando numa ponta livre. No vértice de baixo, um grupo OH.',
+  _anel(_PV, 120, 100) + _ln(120, 66, 120, 42) + _ln(120, 42, 141, 30) + _ln(122, 46, 143, 34) + _tx(150, 33, 'O') +
+  _ln(149.4, 117, 168, 128) + _tx(177, 135, 'O') + _ln(186, 128, 206, 116) + _ln(120, 134, 120, 154) + _tx(120, 171, 'OH'), 260);
+
+/* Q2: paracetamol em bastão */
+const _PP = _hex(95, 80, 32, 0);
+const FIG_PARACETAMOL = fig('0 0 260 150', 'Fórmula estrutural em bastão do paracetamol: um anel aromático. À esquerda do anel, um grupo HO. À direita, o anel se liga a um N, que tem um H embaixo; o N se liga a um carbono que tem dupla com um oxigênio, para cima, e um traço que termina numa ponta livre.',
+  _anel(_PP, 95, 80) + _ln(63, 80, 46, 80) + _tx(42, 85, 'HO', 'end') + _ln(127, 80, 145, 80) + _tx(152, 85, 'N') + _ln(152, 90, 152, 100) + _tx(152, 116, 'H') +
+  _ln(159, 76, 180, 64) + _ln(180, 64, 180, 40) + _ln(185, 62, 185, 40) + _tx(183, 33, 'O') + _ln(180, 64, 201, 76), 260);
+
+/* Q4: trechos de cadeia com dupla ligação, estrutura 1 e estrutura 2 */
+const _cadeia = (dx, h2baixo, lab) => {
+  const X = v => v + dx;
+  return _ln(X(50), 60, X(90), 60) + _ln(X(54), 66, X(86), 66) +
+    _ln(X(50), 60, X(40), 40) + `<text x="${X(36)}" y="34" text-anchor="middle" class="pt pt-strong">H</text>` +
+    _ln(X(50), 60, X(30), 85) + _ln(X(30), 85, X(10), 70) + `<text x="${X(6)}" y="66" text-anchor="end" class="pt">…</text>` +
+    (h2baixo
+      ? _ln(X(90), 60, X(100), 82) + `<text x="${X(104)}" y="98" text-anchor="middle" class="pt pt-strong">H</text>` + _ln(X(90), 60, X(110), 35) + _ln(X(110), 35, X(130), 50) + `<text x="${X(134)}" y="54" class="pt">…</text>`
+      : _ln(X(90), 60, X(100), 40) + `<text x="${X(104)}" y="34" text-anchor="middle" class="pt pt-strong">H</text>` + _ln(X(90), 60, X(110), 85) + _ln(X(110), 85, X(130), 70) + `<text x="${X(134)}" y="74" class="pt">…</text>`) +
+    `<text x="${X(70)}" y="122" text-anchor="middle" class="pt pt-strong">${lab}</text>`;
+};
+const FIG_CISTRANS = fig('0 0 320 130', 'Dois trechos de cadeia carbônica, cada um com uma dupla ligação entre dois carbonos. Na estrutura 1, os dois átomos de hidrogênio da dupla estão do mesmo lado, para cima, e as duas continuações da cadeia ficam para baixo. Na estrutura 2, um hidrogênio está para cima e o outro para baixo, e as continuações da cadeia ficam em lados opostos.',
+  _cadeia(0, false, 'estrutura 1') + `<line x1="160" y1="20" x2="160" y2="110" stroke="var(--line)" stroke-width="1.5"/>` + _cadeia(170, true, 'estrutura 2'), 320);
+
+/* Q6: transesterificação (biodiesel) */
+const FIG_BIODIESEL = fig('0 0 300 190', 'Esquema da produção de biodiesel. Em cima: um triglicerídeo, com três linhas CH2, CH e CH2 ligadas entre si, cada uma presa a um grupo O–CO–R, mais 3 CH3OH. Uma seta para baixo, com a indicação catalisador, leva aos produtos: 3 R–COO–CH3, o biodiesel, mais uma substância X.',
+  `<text x="44" y="30" text-anchor="end" class="pt pt-lab" style="fill:var(--ink)">H₂C</text><text x="46" y="30" class="pt pt-lab" style="fill:var(--ink)">–O–CO–R</text>` +
+  `<line x1="34" y1="36" x2="34" y2="48" stroke="var(--ink)" stroke-width="1.8"/>` +
+  `<text x="44" y="64" text-anchor="end" class="pt pt-lab" style="fill:var(--ink)">HC</text><text x="46" y="64" class="pt pt-lab" style="fill:var(--ink)">–O–CO–R</text>` +
+  `<line x1="34" y1="70" x2="34" y2="82" stroke="var(--ink)" stroke-width="1.8"/>` +
+  `<text x="44" y="98" text-anchor="end" class="pt pt-lab" style="fill:var(--ink)">H₂C</text><text x="46" y="98" class="pt pt-lab" style="fill:var(--ink)">–O–CO–R</text>` +
+  `<text x="200" y="64" text-anchor="middle" class="pt pt-lab" style="fill:var(--ink)">+ 3 CH₃OH</text>` +
+  `<path d="M150 112 V136" stroke="var(--ink)" stroke-width="2"/><path d="M144 130 L150 139 L156 130" fill="none" stroke="var(--ink)" stroke-width="2"/>` +
+  `<text x="160" y="128" class="pt">catalisador</text>` +
+  `<text x="150" y="162" text-anchor="middle" class="pt pt-lab" style="fill:var(--ink)">3 R–COO–CH₃  +  X</text>` +
+  `<text x="122" y="180" text-anchor="middle" class="pt">(biodiesel)</text>`, 300);
+
+/* Q7: treonina */
+const FIG_TREONINA = fig('0 0 260 100', 'Fórmula estrutural da treonina: uma cadeia H3C, CH, CH, COOH, ligados em sequência. O primeiro CH tem um grupo OH para cima; o segundo CH tem um grupo NH2 para cima.',
+  _tx(48, 80, 'H₃C', 'end') + _ln(52, 75, 70, 75) + _tx(84, 80, 'CH') + _ln(98, 75, 116, 75) + _tx(130, 80, 'CH') + _ln(144, 75, 160, 75) + _tx(162, 80, 'COOH', 'start') +
+  _ln(80, 63, 80, 44) + _tx(82, 36, 'OH') + _ln(126, 63, 126, 44) + _tx(128, 36, 'NH₂'), 260);
+
+const Q_ORG1 = [
+  {
+    nivel: 'básico',
+    mod: 'Inédita. Inspirada nas questões do ENEM que pedem a fórmula molecular a partir de uma estrutura em bastão (aromatizantes e fármacos).',
+    text: `A vanilina é a principal substância responsável pelo aroma da baunilha e é muito usada como aromatizante em doces e sorvetes. Sua fórmula estrutural em bastão está representada abaixo.
+      ${FIG_VANILINA}
+      Qual é a fórmula molecular da vanilina?`,
+    opts: [qf('C7H5O3'), qf('C8H8O3'), qf('C8H5O3'), qf('C8H7O3'), qf('C8H11O3')],
+    ans: 1,
+    hint: 'Na fórmula em bastão, os H ligados a carbono não aparecem. Quantas ligações cada vértice do anel já faz, e quantas faltam para chegar a 4?',
+    steps: [
+      ['Carbonos', 'Anel: 6 vértices = 6 C.<div class="eq">grupo de cima (C=O): 1 C</div><div class="eq">ponta ligada ao O: 1 C</div><div class="eq">total: 8 C</div>'],
+      ['Hidrogênios', 'Três carbonos do anel estão sem substituinte: 1 H cada.<div class="eq">anel: 3 H</div><div class="eq">C do grupo C=O: 1 H</div><div class="eq">ponta (CH<sub>3</sub>): 3 H</div><div class="eq">OH: 1 H · total: 8 H</div>'],
+      ['Oxigênios e resposta', 'Um O no C=O, um entre o anel e o CH<sub>3</sub>, um no OH: 3 O.<div class="eq"><span class="hl">' + qf('C8H8O3') + '</span></div>']
+    ],
+    alt: 'Conferência rápida: um carbono "de ponta" de traço é sempre CH<sub>3</sub>; o carbono do C=O na ponta da cadeia (grupo aldeído) é sempre CHO, com 1 H escondido.',
+    warn: erros([
+      [qf('C7H5O3') + ':', 'não contou a ponta do traço ligado ao O como carbono, e por isso perdeu o C e os 3 H do CH<sub>3</sub>.'],
+      [qf('C8H5O3') + ':', 'esqueceu os 3 H dos carbonos do anel que não aparecem no desenho.'],
+      [qf('C8H7O3') + ':', 'esqueceu o H escondido no carbono do C=O da ponta (o grupo é CHO).'],
+      [qf('C8H11O3') + ':', 'colocou 6 H no anel, como no benzeno, sem descontar os 3 carbonos que já estão ligados a outros grupos.']
+    ])
+  },
+  {
+    nivel: 'básico',
+    mod: 'Inédita. Inspirada em itens do ENEM sobre identificação de funções orgânicas em medicamentos.',
+    text: `O paracetamol é um dos analgésicos e antitérmicos mais vendidos no Brasil. Sua fórmula estrutural está representada abaixo.
+      ${FIG_PARACETAMOL}
+      As funções orgânicas presentes na molécula de paracetamol são`,
+    opts: ['álcool e amina.', 'álcool e amida.', 'fenol e amina.', 'fenol e cetona.', 'fenol e amida.'],
+    ans: 4,
+    hint: 'Olhe para os vizinhos: o OH está ligado a que tipo de carbono? E o N está ao lado de que grupo?',
+    steps: [
+      ['O grupo OH', 'O OH está preso diretamente a um carbono do anel aromático. Isso define <b>fenol</b>, não álcool (álcool tem OH em carbono saturado).'],
+      ['O grupo com N', 'O N está ligado a um carbono que tem C=O. O conjunto N–C=O define <b>amida</b> (N sozinho entre carbonos seria amina).'],
+      ['Resposta', '<span class="hl">fenol e amida</span>']
+    ],
+    alt: 'Regra de bolso: antes de dar nome a um grupo, olhe o átomo vizinho. OH + anel = fenol; N + C=O = amida; C=O entre dois carbonos, sem O nem N do lado = cetona.',
+    warn: erros([
+      ['álcool e amina:', 'confundiu os dois grupos: o OH está no anel (fenol) e o N está ao lado de um C=O (amida).'],
+      ['álcool e amida:', 'acertou a amida, mas chamou de álcool um OH que está no anel aromático.'],
+      ['fenol e amina:', 'acertou o fenol, mas olhou só para o N, sem perceber o C=O vizinho que transforma o grupo em amida.'],
+      ['fenol e cetona:', 'viu o C=O e chamou de cetona, mas ele está ligado a um N: o conjunto é uma amida.']
+    ])
+  },
+  {
+    nivel: 'básico',
+    mod: 'Inédita. Inspirada no ENEM sobre interações intermoleculares e temperatura de ebulição (combustíveis e solventes). Pontos de ebulição reais, a 1 atm, arredondados.',
+    text: `O gás de cozinha contém propano, e o éter dimetílico já foi testado como combustível alternativo. O etanol, por sua vez, é líquido à temperatura ambiente. A tabela compara as três substâncias.
+      ${tabela(['Substância', 'Fórmula', 'Massa molar', 'Ebulição (1 atm)'], [
+        ['propano', qf('CH3CH2CH3'), '44 g/mol', '−42 °C'],
+        ['éter dimetílico', qf('CH3OCH3'), '46 g/mol', '−24 °C'],
+        ['etanol', qf('CH3CH2OH'), '46 g/mol', '78 °C']])}
+      A temperatura de ebulição muito maior do etanol se deve principalmente ao fato de suas moléculas`,
+    opts: ['formarem ligações de hidrogênio entre si.', 'terem massa molar maior que a das demais substâncias.', 'terem ligações covalentes mais fortes.', 'terem cadeia carbônica mais longa.', 'serem apolares e se atraírem mais.'],
+    ans: 0,
+    hint: 'Etanol e éter dimetílico têm a mesma massa molar e os mesmos átomos. O que muda é onde está o O: a que átomo está ligado o H do etanol?',
+    steps: [
+      ['O que a tabela descarta', 'Etanol e éter têm a mesma massa molar (46 g/mol) e o mesmo número de carbonos. Então nem massa nem tamanho de cadeia explicam a diferença de 102 °C entre eles.'],
+      ['A diferença de estrutura', 'No etanol há um H ligado diretamente ao O (grupo OH), e H ligado a O faz <b>ligação de hidrogênio</b>. No éter, os H estão todos em carbono.'],
+      ['Resposta', 'Para ferver, é preciso separar as moléculas umas das outras; as ligações de hidrogênio do etanol seguram mais. <span class="hl">Ligações de hidrogênio entre as moléculas.</span>']
+    ],
+    alt: 'Na ebulição nenhuma molécula se quebra: o etanol continua sendo etanol no vapor. Só as atrações entre moléculas são vencidas. Por isso a explicação está sempre nas interações intermoleculares.',
+    warn: erros([
+      ['Massa molar maior:', 'a tabela mostra que o éter tem a mesma massa molar do etanol e ferve a −24 °C.'],
+      ['Ligações covalentes mais fortes:', 'na ebulição as ligações dentro da molécula não se rompem; quem é vencida é a atração entre moléculas.'],
+      ['Cadeia mais longa:', 'o etanol tem 2 carbonos, como o éter, e o propano tem 3. A cadeia não é maior.'],
+      ['Apolares:', 'o etanol é polar por causa do OH; moléculas apolares, como o propano, se atraem menos.']
+    ])
+  },
+  {
+    nivel: 'intermediário',
+    mod: 'Inédita. Inspirada no ENEM sobre gordura trans (hidrogenação parcial de óleos) e isomeria geométrica.',
+    text: `Na hidrogenação parcial de óleos vegetais, usada para produzir algumas margarinas e recheios, parte das duplas ligações das cadeias dos ácidos graxos muda de arranjo espacial, formando a chamada gordura trans, cujo consumo está associado ao aumento do colesterol ruim (LDL). A figura mostra o trecho em torno da dupla ligação em duas cadeias com a mesma fórmula molecular.
+      ${FIG_CISTRANS}
+      Sobre as estruturas 1 e 2, é correto afirmar que são`,
+    opts: ['isômeros geométricos, e a estrutura 1 é a forma trans.', 'isômeros ópticos, e a estrutura 1 é a forma trans.', 'isômeros de posição da dupla, e a estrutura 1 é a forma trans.', 'isômeros geométricos, e a estrutura 2 é a forma trans.', 'isômeros de função, e a estrutura 2 é a forma trans.'],
+    ans: 3,
+    hint: 'Nas duas, a dupla está no mesmo lugar e os grupos são os mesmos. Muda só o lado em que cada H ficou. "Trans" quer dizer "do outro lado".',
+    steps: [
+      ['Tipo de isomeria', 'Mesma fórmula, mesma sequência de átomos e dupla no mesmo lugar; só muda a posição no espaço dos grupos presos à dupla, que não gira. Isso é <b>isomeria geométrica</b> (cis/trans).'],
+      ['Qual é a trans', 'Na estrutura 1, os dois H ficam do mesmo lado da dupla: forma <b>cis</b>.<div class="eq">estrutura 2: um H de cada lado</div>Na estrutura 2, cada H fica de um lado: forma <b>trans</b>.'],
+      ['Resposta', '<span class="hl">Isômeros geométricos; a estrutura 2 é a trans.</span>']
+    ],
+    alt: 'Olhe para as cadeias em vez dos H: na forma cis a cadeia "dobra" (as duas continuações saem do mesmo lado); na trans ela segue quase reta. Cadeias retas se empacotam melhor, e por isso a gordura trans é mais sólida à temperatura ambiente.',
+    warn: erros([
+      ['Geométricos, com a 1 como trans:', 'acertou o tipo, mas trocou os nomes: na estrutura 1 os H estão do mesmo lado, e isso é cis.'],
+      ['Ópticos:', 'isomeria óptica depende de carbono quiral, e o que diferencia as estruturas é o arranjo em torno da dupla.'],
+      ['De posição:', 'a dupla ligação está no mesmo lugar nas duas; isômeros de posição teriam a dupla (ou o grupo) em outro carbono.'],
+      ['De função:', 'as duas estruturas têm os mesmos grupos; isômeros de função pertencem a funções orgânicas diferentes.']
+    ])
+  },
+  {
+    nivel: 'intermediário',
+    mod: 'Inédita. Formato ENEM. Inspirada em itens do ENEM sobre a ação de limpeza do sabão (estrutura anfifílica e micelas).',
+    text: `Em projetos de reciclagem, o óleo de cozinha usado é aquecido com soda cáustica (hidróxido de sódio) e se transforma em sabão. Um dos principais componentes desse sabão é o estearato de sódio, ${qf('CH3(CH2)16COO^-')} ${qf('Na^+')}, formado por uma longa cadeia de carbonos e hidrogênios e uma extremidade com carga elétrica. Ao lavar uma panela engordurada, a água sozinha não remove a gordura, mas a água com sabão remove.
+      A ação de limpeza do sabão se explica porque suas moléculas`,
+    opts: ['reagem com a gordura e a transformam em gás carbônico e água.', 'têm uma extremidade iônica que se liga à gordura e uma longa cadeia apolar que se liga à água.', 'têm uma cadeia apolar que se liga à gordura e uma extremidade iônica que se liga à água.', 'são totalmente apolares e dissolvem a gordura, que depois sai com a água.', 'são totalmente iônicas e se dissolvem na água junto com a gordura.'],
+    ans: 2,
+    hint: 'A gordura é apolar, e a água é polar. Que parte da molécula do sabão se parece com a gordura, e que parte se parece com o que se dissolve bem em água?',
+    steps: [
+      ['As duas partes do sabão', 'A cadeia ' + qf('CH3(CH2)16') + ' é apolar, como a gordura. A extremidade ' + qf('COO^-') + ' ' + qf('Na^+') + ' é iônica e interage bem com a água, que é polar.'],
+      ['Semelhante dissolve semelhante', 'As cadeias apolares de várias moléculas de sabão se misturam à gordura e a envolvem; as extremidades iônicas ficam viradas para fora, em contato com a água. Esse aglomerado é a <b>micela</b>.'],
+      ['Resposta', 'No enxágue, a água arrasta as micelas com a gordura dentro. <span class="hl">Cadeia apolar na gordura, extremidade iônica na água.</span>']
+    ],
+    alt: 'Cuidado com a soda cáustica: ela é muito corrosiva para a pele e os olhos. Na fabricação de sabão, usar luvas e óculos e nunca fazer sem a orientação de um adulto responsável.',
+    warn: erros([
+      ['Reagem e transformam em gás carbônico e água:', 'isso seria uma combustão. O sabão não destrói a gordura: só a envolve e a leva com a água.'],
+      ['Extremidade iônica na gordura e cadeia na água:', 'acertou que há duas partes, mas trocou os papéis. A parte apolar é a que combina com a gordura.'],
+      ['Totalmente apolares:', 'se fossem, dissolveriam a gordura mas não sairiam com a água. É a extremidade iônica que garante o enxágue.'],
+      ['Totalmente iônicas:', 'uma substância só iônica se dissolveria na água, mas não teria afinidade com a gordura, que é apolar.']
+    ])
+  },
+  {
+    nivel: 'intermediário',
+    mod: 'Inédita. Inspirada no ENEM sobre biodiesel (transesterificação de óleos com metanol).',
+    text: `O biodiesel brasileiro é produzido principalmente a partir do óleo de soja. Na reação, chamada de transesterificação, o óleo (um triglicerídeo) reage com metanol na presença de um catalisador, como mostra o esquema, em que R representa as longas cadeias dos ácidos graxos.
+      ${FIG_BIODIESEL}
+      O coproduto X, que sai junto com o biodiesel e é aproveitado na indústria de cosméticos, é o`,
+    opts: ['metanol, um monoálcool.', 'etanol, um monoálcool.', 'ácido graxo, um ácido carboxílico.', 'sabão, um sal orgânico.', 'glicerol, um triálcool.'],
+    ans: 4,
+    hint: 'Os três grupos R–CO saem do triglicerídeo e vão para o biodiesel. O que sobra do "esqueleto" da esquerda, com os três O?',
+    steps: [
+      ['O que muda de lugar', 'Cada grupo R–CO– deixa o triglicerídeo e se une ao CH<sub>3</sub>O– do metanol, formando o éster metílico R–COO–CH<sub>3</sub> (o biodiesel).'],
+      ['O que sobra', 'Fica o esqueleto de 3 carbonos, cada um com um O, que recebe o H do metanol:<div class="eq">' + qf('CH2OH') + ' – ' + qf('CHOH') + ' – ' + qf('CH2OH') + '</div>'],
+      ['Resposta', 'Três grupos OH em três carbonos: o propano-1,2,3-triol. <span class="hl">Glicerol (glicerina), um triálcool.</span>']
+    ],
+    alt: 'É a mesma "troca de pares" da saponificação: lá, a base leva os grupos R–CO e forma sabão; aqui, o metanol leva os grupos R–CO e forma éster. Nos dois casos o glicerol sobra.',
+    warn: erros([
+      ['Metanol:', 'o metanol é um reagente (entra à esquerda), não o produto que sobra.'],
+      ['Etanol:', 'associou "biocombustível" a etanol, mas o álcool que reage aqui é o metanol, e o que sobra tem 3 OH.'],
+      ['Ácido graxo:', 'pensou numa hidrólise com água; aqui os grupos R–CO viram éster metílico, não ácido livre.'],
+      ['Sabão:', 'confundiu com a saponificação, que usa uma base forte; aqui o reagente é o metanol.']
+    ])
+  },
+  {
+    nivel: 'intermediário',
+    mod: 'Inédita. Inspirada no ENEM e vestibulares sobre isomeria óptica em aminoácidos e fármacos (carbono quiral e 2^n).',
+    text: `A treonina é um aminoácido essencial, presente em suplementos alimentares; só uma de suas formas espaciais é usada pelo organismo na produção de proteínas. Sua fórmula estrutural está abaixo.
+      ${FIG_TREONINA}
+      Quantos carbonos quirais tem a treonina, e quantos isômeros ópticos são possíveis para essa fórmula?`,
+    opts: ['2 carbonos quirais e 4 isômeros ópticos', '1 carbono quiral e 2 isômeros ópticos', '2 carbonos quirais e 2 isômeros ópticos', '3 carbonos quirais e 8 isômeros ópticos', '4 carbonos quirais e 16 isômeros ópticos'],
+    ans: 0,
+    hint: 'Teste carbono por carbono: ele faz 4 ligações simples com 4 grupos diferentes? Um carbono com dupla ligação ou com dois H iguais pode ser quiral?',
+    steps: [
+      ['Carbono a carbono', '<ul><li>' + qf('H3C') + ': 3 H iguais, não é quiral.</li><li>CH do OH: H, OH, ' + qf('CH3') + ' e o resto da cadeia, quiral.</li><li>CH do ' + qf('NH2') + ': H, ' + qf('NH2') + ', COOH e o resto da cadeia, quiral.</li><li>COOH: tem dupla C=O, não é quiral.</li></ul>'],
+      ['Número de isômeros', `Com n carbonos quirais diferentes, o número máximo de isômeros ópticos é 2<sup>n</sup>.<div class="eq">2<sup>2</sup> = 4</div>`],
+      ['Resposta', '<span class="hl">2 carbonos quirais e 4 isômeros ópticos.</span>']
+    ],
+    alt: 'Os 4 isômeros formam 2 pares de imagens especulares (enantiômeros). Entre um par e outro, os isômeros não são imagens especulares entre si: são chamados diastereoisômeros e podem ter propriedades físicas diferentes.',
+    warn: erros([
+      ['1 carbono quiral e 2 isômeros:', 'não testou o carbono ligado ao OH, que também tem 4 grupos diferentes.'],
+      ['2 carbonos quirais e 2 isômeros:', 'achou os 2 carbonos quirais, mas pensou que só existe um par de imagens especulares; com 2 quirais são 2<sup>2</sup>.'],
+      ['3 carbonos quirais e 8 isômeros:', 'contou também o carbono do COOH, que tem uma dupla ligação e não pode ser quiral.'],
+      ['4 carbonos quirais e 16 isômeros:', 'considerou quiral todo carbono da cadeia, sem verificar os 4 ligantes diferentes.']
+    ])
+  },
+  {
+    nivel: 'avançado',
+    mod: 'Inédita. Formato ENEM. Inspirada em itens do ENEM de estequiometria industrial com rendimento.',
+    text: `O acetato de etila é um éster usado como solvente em removedores de esmalte e como aroma artificial de frutas. Uma indústria o produz pela reação entre ácido acético e etanol, representada pela equação:
+      <div class="eq">${qf('CH3COOH + C2H5OH')}</div><div class="eq">${qf('-> CH3COOC2H5 + H2O')}</div>
+      Em um lote, 120 kg de ácido acético (60 g/mol) reagiram com etanol em excesso, e o processo teve rendimento de 75%. A massa molar do acetato de etila é 88 g/mol.
+      A massa de acetato de etila produzida nesse lote foi mais próxima de`,
+    opts: ['44 kg', '90 kg', '132 kg', '176 kg', '235 kg'],
+    ans: 2,
+    hint: 'Pela equação, quantos mols de éster cada mol de ácido acético forma? Calcule a massa que sairia com 100% e só depois aplique o rendimento.',
+    steps: [
+      ['Proporção da equação', 'A equação balanceada tem coeficientes 1 : 1: cada mol de ácido acético forma 1 mol de acetato de etila.'],
+      ['Massa com 100%', `<div class="eq">n = ${f('120 000 g', '60 g/mol')} = 2 000 mol</div><div class="eq">2 000 · 88 g = 176 000 g</div><div class="eq">= 176 kg</div>`],
+      ['Rendimento', '<div class="eq">176 · 0,75 = 132 kg</div><span class="hl">132 kg de acetato de etila.</span>']
+    ],
+    alt: 'Por proporção de massas: 60 g de ácido dão 88 g de éster; então 120 kg (2 000 vezes 60 g) dariam 176 kg. Com 75% de rendimento, três quartos disso: 132 kg.',
+    warn: erros([
+      ['44 kg:', 'aplicou 25%, a parte que não virou produto, em vez de 75%.'],
+      ['90 kg:', 'aplicou o rendimento direto na massa de ácido (120 · 0,75), sem passar pela proporção em mol e pela massa molar do éster.'],
+      ['176 kg:', 'esqueceu o rendimento: é a massa que se obteria com 100%.'],
+      ['235 kg:', 'dividiu pelo rendimento em vez de multiplicar (176 ÷ 0,75), obtendo mais produto do que o máximo possível.']
+    ])
+  },
+  {
+    nivel: 'avançado',
+    mod: 'Inédita. Inspirada no ENEM sobre interações intermoleculares e tamanho da cadeia (leitura de gráfico com duas séries). Pontos de ebulição reais a 1 atm, arredondados.',
+    text: `Na escolha de solventes, a indústria compara pontos de ebulição. O gráfico mostra a temperatura de ebulição, a 1 atm, de alcanos de cadeia normal (curva tracejada, “alcanos”) e de álcoois com o grupo OH na ponta da cadeia (curva contínua, “álcoois”), de 1 a 6 carbonos.
+      ${plot({ aria: 'Gráfico da temperatura de ebulição em graus Celsius em função do número de carbonos, de 1 a 6. Curva tracejada, alcanos: de cerca de menos 162 graus, com 1 carbono, até cerca de 69 graus, com 6 carbonos. Curva contínua, álcoois: de cerca de 65 graus, com 1 carbono, até cerca de 157 graus, com 6 carbonos. As duas curvas sobem, e a distância entre elas vai se reduzindo.',
+        xmin: 1, xmax: 6, ymin: -180, ymax: 180, xt: [1, 2, 3, 4, 5, 6], yt: [-160, -80, 0, 80, 160], xl: 'nº de C', yl: 'PE (°C)', l: 50,
+        L: [{ p: [[1, -162], [2, -89], [3, -42], [4, -1], [5, 36], [6, 69]], c: 'var(--plot2)', dash: '6 4', lab: 'alcanos', lp: [3.4, -95] },
+            { p: [[1, 65], [2, 78], [3, 97], [4, 117], [5, 138], [6, 157]], c: 'var(--sign)', lab: 'álcoois', lp: [1.2, 120] }],
+        pts: [[1, -162], [2, -89], [3, -42], [4, -1], [5, 36], [6, 69], [1, 65], [2, 78], [3, 97], [4, 117], [5, 138], [6, 157]] })}
+      Comparando um álcool e um alcano com o mesmo número de carbonos, a diferença entre suas temperaturas de ebulição`,
+    opts: ['aumenta com a cadeia, pois cada carbono a mais faz uma ligação de hidrogênio.', 'diminui com a cadeia, pois as forças de dispersão crescem e o OH pesa menos.', 'diminui com a cadeia, pois os álcoois maiores deixam de fazer ligações de hidrogênio.', 'fica constante, pois o grupo OH é o mesmo em todos os álcoois da série.', 'diminui com a cadeia, pois os alcanos maiores passam a fazer ligações de hidrogênio.'],
+    ans: 1,
+    hint: 'Leia as duas curvas em 1 carbono e em 6 carbonos e compare as distâncias. Depois pense: o que cresce com a cadeia nas duas séries, e o que é igual em todos os álcoois?',
+    steps: [
+      ['Leitura do gráfico', '<div class="eq">1 C: 65 − (−162) ≈ 227 °C</div><div class="eq">6 C: 157 − 69 ≈ 88 °C</div>A diferença <b>diminui</b> com o aumento da cadeia.'],
+      ['O que é igual e o que cresce', 'Todo álcool da série tem um único grupo OH, que faz ligação de hidrogênio. Já as forças de dispersão de London crescem com o tamanho da cadeia, nas duas séries.'],
+      ['Conclusão', 'Em moléculas pequenas, a ligação de hidrogênio é quase toda a atração; em moléculas grandes, a cadeia apolar domina e o OH faz menos diferença. <span class="hl">A diferença diminui, porque a dispersão cresce e o OH pesa cada vez menos.</span>']
+    ],
+    alt: 'Pense em "quanto do total é OH": no metanol, o OH é quase metade da molécula; no hexan-1-ol, é uma ponta pequena de uma cadeia de 6 carbonos. Por isso o hexan-1-ol já se parece mais com um alcano do que o metanol (e se mistura muito menos com água).',
+    warn: erros([
+      ['Aumenta:', 'leu o gráfico ao contrário e ainda supôs que cada carbono faz ligação de hidrogênio; só o H do OH faz.'],
+      ['Diminui, porque os álcoois maiores deixam de fazer ligação de hidrogênio:', 'acertou a leitura, mas todos os álcoois continuam com o OH e continuam fazendo ligação de hidrogênio.'],
+      ['Fica constante:', 'pensou só no OH, que é igual em todos, e não leu o gráfico: as distâncias mudam bastante.'],
+      ['Diminui, porque os alcanos passam a fazer ligação de hidrogênio:', 'alcanos só têm H ligado a carbono e não fazem ligação de hidrogênio, de nenhum tamanho.']
+    ])
+  },
+  {
+    nivel: 'avançado',
+    mod: 'Inédita. Formato ENEM. Inspirada em itens do ENEM sobre isomeria plana e identificação de compostos (análise de amostra).',
+    text: `Um laboratório de controle de qualidade recebeu uma amostra de solvente cujo rótulo indicava apenas a fórmula molecular ${qf('C4H10O')}. Antes de escolher os padrões para a análise, a técnica precisou listar todas as substâncias que poderiam estar no frasco: álcoois e éteres de cadeia aberta e saturada, contando apenas isômeros planos, sem considerar isômeros espaciais.
+      Quantas substâncias diferentes a técnica precisou considerar?`,
+    opts: ['4', '5', '6', '7', '8'],
+    ans: 3,
+    hint: 'Separe em dois grupos: com o O ligado a um H (álcoois) e com o O entre dois carbonos (éteres). Em cada grupo, varie a cadeia (reta ou ramificada) e a posição do O.',
+    steps: [
+      ['Álcoois (4)', `<div class="eq">butan-1-ol</div><div class="eq">butan-2-ol</div><div class="eq">2-metilpropan-1-ol</div><div class="eq">2-metilpropan-2-ol</div>`],
+      ['Éteres (3)', `<div class="eq">metoxipropano</div><div class="eq">2-metoxipropano</div><div class="eq">etoxietano</div>`],
+      ['Total', '<div class="eq">4 + 3 = 7</div><span class="hl">7 substâncias.</span>']
+    ],
+    alt: 'Para não esquecer nenhuma, monte primeiro as cadeias de 4 carbonos (reta e ramificada) e "pendure" o OH em cada carbono diferente; depois coloque o O em cada ligação C–C diferente. Posições equivalentes por simetria dão a mesma substância.',
+    warn: erros([
+      ['4:', 'contou só os álcoois e esqueceu que os éteres têm a mesma fórmula (isomeria de função).'],
+      ['5:', 'contou os 4 álcoois e só o etoxietano, sem perceber que o O pode ficar em outras posições (metoxipropano e 2-metoxipropano).'],
+      ['6:', 'esqueceu o álcool terciário, 2-metilpropan-2-ol, com o OH no carbono central da cadeia ramificada.'],
+      ['8:', 'contou separadamente as duas formas espaciais do butan-2-ol (que tem carbono quiral), mas o enunciado pede só isômeros planos.']
+    ])
+  }
+];
+
+/* ===== Configuração do app: turma, temas e listas =====
+   É o único arquivo que muda a cada lista nova (além do arquivo da lista em fonte/listas/).
+   Para incluir uma lista: crie fonte/listas/<tema>-<n>.js com TOOLS_... e Q_... e acrescente um item em "listas" do tema.
+   A planilha de registros se atualiza sozinha a partir daqui (via listas.json, gerado pelo montar.py). */
+const SITE = {
+  disciplina: 'Química',
+  escola: 'Fórmula Química do ENEM',            // aparece no cabeçalho
+  turma: 'Grupo de estudos',
+  apelido: 'listas de química',          // título grande da tela inicial
+  turmas: '',
+  prof: 'Prof.ª Flávia',                  // aparece no cabeçalho e no aviso de privacidade ("... recebe o seu e-mail")
+  prefixo: 'fqenem',                      // curto, sem espaço: separa o progresso deste app de outros apps no mesmo celular
+  decoHome: 'vidraria',                 // desenho do cabeçalho da tela inicial: vidraria, molecula, tabela, capelo
+  textoHome: 'Aqui ficam as listas de Química do grupo. Escolha um tema e depois a lista. Cada lista mostra uma questão por vez, do nível básico ao avançado, com dica e resolução detalhada logo depois de responder.',
+  notaHome: 'Novas listas entram aqui ao longo do ano.',
+  temas: [
+    {
+      id: 'organica', ico: 'C', nome: 'Química Orgânica', curto: 'Orgânica',
+      cls: 'th-org', estilo: 'cadeia', deco: 'molecula',
+      resumo: 'Funções, fórmulas, propriedades, isomeria e reações, do jeito que o ENEM cobra.',
+      listas: [
+        { id: 'lista-1', key: 'fqenem-organica-1-v1', num: 1,
+          titulo: 'orgânica no enem',
+          resumo: 'Fórmula em bastão, funções orgânicas, ponto de ebulição, isomeria, sabão, biodiesel e estequiometria.',
+          intro: 'Do básico ao avançado, com estruturas, tabela e gráfico. Leia a figura com calma: em orgânica, a resposta quase sempre está nos detalhes da estrutura.',
+          tools: TOOLS_ORG1, Q: Q_ORG1 },
+        { id: 'lista-2', key: 'fqenem-organica-2-v1', num: 2,
+          titulo: 'nomenclatura: hidrocarbonetos',
+          resumo: 'Prefixo, infixo e sufixo; cadeias fechadas, aromáticas e ramificadas; regras de numeração.',
+          intro: 'A lista mais tranquila de nomenclatura: comece por aqui. Na caixa de ferramentas estão os prefixos, os infixos e as regras de numeração.',
+          tools: TOOLS_NOM1, Q: Q_NOM1 },
+        { id: 'lista-3', key: 'fqenem-organica-3-v1', num: 3,
+          titulo: 'nomenclatura: funções orgânicas',
+          resumo: 'Álcool, aldeído, cetona, ácido, éster e amina: dar nome, montar a fórmula e comparar isômeros.',
+          intro: 'Nomenclatura das funções, com numeração pelo grupo funcional e ésteres. Vale fazer depois da lista de hidrocarbonetos.',
+          tools: TOOLS_NOM2, Q: Q_NOM2 }
+      ]
+    }
+  ]
+};
+
+/* ===== Registro dos alunos (preencher ao publicar) ===== */
+const CONFIG = {
+  dominio: '*',                        // '*' = qualquer e-mail; ou só a parte depois do @ (ex.: aluno.escola.com.br); '' = sem identificação
+  registro: '',                     // URL /exec do Apps Script da planilha (fica vazia até a planilha existir)
+  turmas: ['Grupo de estudos']
+};
+
+/* ===== Motor do app. Não precisa mexer aqui para criar listas: temas e listas ficam em site.js; as questões, em listas/. ===== */
+const $ = id => document.getElementById(id);
+const ID_KEY = SITE.prefixo + '-aluno', FILA_KEY = SITE.prefixo + '-fila', DIA_KEY = SITE.prefixo + '-ultimo-acesso';
+const getAluno = () => { try { const a = JSON.parse(localStorage.getItem(ID_KEY) || 'null'); return a && a.email ? a : null; } catch(e){ return null; } };
+const setAluno = a => { try { if (a) localStorage.setItem(ID_KEY, JSON.stringify(a)); else localStorage.removeItem(ID_KEY); } catch(e){} };
+const precisaLogin = () => !!CONFIG.dominio && !getAluno();
+const QUALQUER = CONFIG.dominio === '*';   // '*' = aceita qualquer e-mail (Gmail, Hotmail...)
+function emailValido(e){ if (QUALQUER) return /^[a-z0-9._%+-]+@[a-z0-9-]+(\.[a-z0-9-]+)+$/.test(e); const d = CONFIG.dominio.toLowerCase().replace(/^@/, ''); return new RegExp('^[a-z0-9._%+-]+@' + d.replace(/[.]/g, '\\.') + '$').test(e); }
+function enviar(ev){
+  const a = getAluno(); if (!CONFIG.registro || !a) return;
+  const item = Object.assign({ email: a.email, turma: a.turma, quando: new Date().toISOString(), dispositivo: /mobi|android|iphone|ipad/i.test(navigator.userAgent) ? 'celular/tablet' : 'computador' }, ev);
+  let fila = []; try { fila = JSON.parse(localStorage.getItem(FILA_KEY) || '[]'); } catch(e){}
+  fila.push(item); try { localStorage.setItem(FILA_KEY, JSON.stringify(fila.slice(-60))); } catch(e){}
+  enviarFila();
+}
+let enviando = false;
+async function enviarFila(){
+  if (!CONFIG.registro || enviando || navigator.onLine === false) return;
+  enviando = true;
+  try {
+    let fila = []; try { fila = JSON.parse(localStorage.getItem(FILA_KEY) || '[]'); } catch(e){}
+    while (fila.length){
+      await fetch(CONFIG.registro, { method: 'POST', mode: 'no-cors', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(fila[0]) });
+      fila.shift(); try { localStorage.setItem(FILA_KEY, JSON.stringify(fila)); } catch(e){}
+    }
+  } catch(e){} finally { enviando = false; }
+}
+window.addEventListener('online', enviarFila);
+function registrarAcessoDoDia(){
+  const a = getAluno(); if (!CONFIG.registro || !a) return;
+  const marca = a.email + '|' + new Date().toLocaleDateString('sv-SE');
+  let ult = null; try { ult = localStorage.getItem(DIA_KEY); } catch(e){}
+  if (ult !== marca){ enviar({ evento: 'acesso' }); try { localStorage.setItem(DIA_KEY, marca); } catch(e){} }
+}
+/* Tempo ativo: conta só com a lista aberta, a tela visível e o aluno interagindo (pausa após 3 min parado) */
+let tMarca = null, tInter = Date.now();
+['click','keydown','scroll','touchstart'].forEach(ev => window.addEventListener(ev, () => {
+  const agora = Date.now();
+  // Voltou depois de mais de 3 min parado: fecha a contagem anterior (só até 3 min após a última interação) antes de recomeçar
+  if (LI && tMarca !== null && agora - tInter > 180000) contarTempo();
+  if (LI && tMarca === null && document.visibilityState === 'visible') tMarca = agora;
+  tInter = agora;
+}, { passive: true }));
+function contarTempo(){
+  if (!LI || !st || tMarca === null) return;
+  const fim = Math.min(Date.now(), tInter + 180000);
+  if (fim > tMarca) st.tempo = (st.tempo || 0) + (fim - tMarca) / 1000;
+  tMarca = Date.now() <= tInter + 180000 ? Date.now() : null;
+  store(LI.key, st);
+}
+document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden'){ contarTempo(); tMarca = null; } else if (LI){ tMarca = Date.now(); tInter = Date.now(); } });
+const reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+const toTop = () => window.scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' });
+const load = k => { try { const s = JSON.parse(localStorage.getItem(k) || 'null'); if (s && typeof s === 'object') return Object.assign({ answers:{}, hints:{}, cur:-1 }, s); } catch(e){} return { answers:{}, hints:{}, cur:-1 }; };
+const store = (k, s) => { try { localStorage.setItem(k, JSON.stringify(s)); } catch(e){} };
+
+let T = null, LI = null, st = null; // tema, lista e progresso atuais
+
+function stats(l){ const s = load(l.key); let n = 0, c = 0; l.Q.forEach((q,i)=>{ const a = s.answers[i]; if (a !== undefined){ n++; if (a === q.ans) c++; } }); return { n, c, total: l.Q.length }; }
+
+function plate(eyebrow, title, sub){
+  $('eyebrow').textContent = eyebrow; $('ptitle').textContent = title; $('psub').textContent = sub;
+  const r = document.documentElement;
+  SITE.temas.forEach(t => { t.cls && r.classList.remove(t.cls); t.listas.forEach(l => l.cls && r.classList.remove(l.cls)); });
+  r.classList.remove('th-home');
+  const cls = (LI && LI.cls) || (T && T.cls);
+  if (cls) r.classList.add(cls);
+  if (!T) r.classList.add('th-home');
+  $('deco').innerHTML = T ? decoTema((LI && LI.deco) || T.deco || T.estilo) : decoTema(SITE.decoHome || 'capelo');
+}
+/* Enfeite do cabeçalho de cada tema */
+function decoTema(e){
+  if (e === 'capelo' || e === 'conquista'){
+    const cap = `<g transform="translate(150 6) scale(1.3)"><path d="M2 15 L20 7 L38 15 L20 23 Z" fill="currentColor"/><path d="M10 19 V28 Q20 34 30 28 V19 L20 23 Z" fill="currentColor"/><path d="M34 16.5 V27" stroke="currentColor" stroke-width="2"/><circle cx="34" cy="28.5" r="2.2" fill="currentColor"/></g>`;
+    if (e === 'capelo') return `<svg viewBox="0 0 220 80" aria-hidden="true">${cap}<path d="M150 70 h56" stroke="currentColor" stroke-width="2" opacity=".6"/></svg>`;
+    return `<svg viewBox="0 0 220 80" aria-hidden="true"><path d="M4 78 L70 36 L96 52 L136 22 L216 78 Z" fill="currentColor" opacity=".35"/><path d="M136 22 V2" stroke="currentColor" stroke-width="2.5"/><path d="M137 2 L160 8 L137 14 Z" fill="currentColor"/><path d="M40 78 L52 68 L62 72 L74 60 L86 64 L100 54 L112 58 L124 40 L134 26" fill="none" stroke="currentColor" stroke-width="2" stroke-dasharray="3 4"/></svg>`;
+  }
+  if (e === 'circuito'){
+    return `<svg viewBox="0 0 220 80" aria-hidden="true"><path d="M40 20 H180 V60 H40 Z" fill="none" stroke="currentColor" stroke-width="2.5"/><rect x="30" y="30" width="20" height="20" fill="var(--sign)"/><path d="M30 34 H50 M34 46 H46" stroke="currentColor" stroke-width="3"/><path d="M90 60 l5 -8 l10 16 l10 -16 l10 16 l5 -8" fill="var(--sign)" stroke="currentColor" stroke-width="2.5"/><circle cx="180" cy="40" r="15" fill="var(--sign)" stroke="currentColor" stroke-width="2.5"/><path d="M172 36 q8 10 16 0" fill="none" stroke="currentColor" stroke-width="2"/><path d="M180 14 V6 M198 22 L204 16 M162 22 L156 16 M204 40 H212" stroke="currentColor" stroke-width="2.5"/></svg>`;
+  }
+  if (e === 'calor'){
+    let d = 'M96 44'; for (let x = 96; x <= 218; x += 3) d += ` L${x} ${(44 - 12 * Math.sin(2 * Math.PI * (x - 96) / 30)).toFixed(1)}`;
+    return `<svg viewBox="0 0 220 80" aria-hidden="true"><rect x="38" y="6" width="14" height="52" rx="7" fill="none" stroke="currentColor" stroke-width="2.5"/><circle cx="45" cy="64" r="11" fill="currentColor"/><rect x="42" y="26" width="6" height="36" fill="currentColor"/><path d="M58 16 h8 M58 26 h8 M58 36 h8 M58 46 h8" stroke="currentColor" stroke-width="2"/><path d="${d}" fill="none" stroke="currentColor" stroke-width="3"/></svg>`;
+  }
+  if (e === 'forcas'){
+    return `<svg viewBox="0 0 220 80" aria-hidden="true"><path d="M4 70 H110" stroke="currentColor" stroke-width="2.5"/><rect x="36" y="38" width="34" height="32" fill="currentColor" opacity=".55"/><path d="M70 54 H104 M98 48 L106 54 L98 60" fill="none" stroke="currentColor" stroke-width="3"/><path d="M36 54 H12 M18 48 L10 54 L18 60" fill="none" stroke="currentColor" stroke-width="2" opacity=".7"/><path d="M168 8 Q182 40 168 72 Q154 40 168 8 Z" fill="currentColor" opacity=".45"/><path d="M120 24 H168 L214 46 M120 56 H168 L214 34" fill="none" stroke="currentColor" stroke-width="2"/></svg>`;
+  }
+  if (e === 'enem'){
+    return `<svg viewBox="0 0 220 80" aria-hidden="true"><path d="M8 74 L92 30 L132 30 L212 74 Z" fill="currentColor" opacity=".35"/><path d="M110 70 L110 62 M110 54 L110 47 M110 41 L110 36 M110 32 L110 30" stroke="currentColor" stroke-width="3"/><path d="M150 30 V2" stroke="currentColor" stroke-width="2.5"/><path d="M150 2 h22 v5 h-22 z M150 7 h22 v5 h-22 z" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M150 2 h5.5 v5 h-5.5 z M161 2 h5.5 v5 h-5.5 z M155.5 7 h5.5 v5 h-5.5 z M166.5 7 h5.5 v5 h-5.5 z" fill="currentColor"/></svg>`;
+  }
+  if (e === 'montanha'){
+    let d = 'M4 70'; for (let x = 4; x <= 216; x += 3){ const h = 52 * (1 - 0.6 * (x - 4) / 212); d += ` L${x} ${(72 - h * Math.abs(Math.sin(Math.PI * (x - 4) / 70))).toFixed(1)}`; }
+    return `<svg viewBox="0 0 220 80" aria-hidden="true"><path d="${d}" fill="none" stroke="currentColor" stroke-width="3"/><path d="M4 76 H216" stroke="currentColor" stroke-width="1.5" opacity=".5"/><rect x="28" y="12" width="22" height="12" rx="3" fill="currentColor"/><circle cx="33" cy="26" r="3" fill="currentColor"/><circle cx="45" cy="26" r="3" fill="currentColor"/></svg>`;
+  }
+  if (e === 'colisao'){
+    return `<svg viewBox="0 0 220 80" aria-hidden="true"><path d="M4 70 H216" stroke="currentColor" stroke-width="2.5"/><rect x="40" y="38" width="40" height="32" fill="currentColor" opacity=".55"/><rect x="128" y="44" width="30" height="26" fill="none" stroke="currentColor" stroke-width="2.5"/><path d="M8 54 H34 M28 48 L36 54 L28 60" fill="none" stroke="currentColor" stroke-width="3"/><path d="M190 57 H164 M170 51 L162 57 L170 63" fill="none" stroke="currentColor" stroke-width="3"/><path d="M104 28 L104 18 M92 32 L86 24 M116 32 L122 24" stroke="currentColor" stroke-width="2.5"/></svg>`;
+  }
+  if (e === 'bobina'){
+    let esp = ''; for (let k = 0; k < 6; k++) esp += `<ellipse cx="${118 + k * 14}" cy="40" rx="7" ry="26" fill="none" stroke="currentColor" stroke-width="3"/>`;
+    return `<svg viewBox="0 0 220 80" aria-hidden="true"><rect x="6" y="30" width="34" height="20" fill="currentColor" opacity=".55"/><rect x="40" y="30" width="34" height="20" fill="none" stroke="currentColor" stroke-width="2.5"/><text x="23" y="45" text-anchor="middle" font-size="14" font-weight="700" fill="var(--sign)">N</text><text x="57" y="45" text-anchor="middle" font-size="14" font-weight="700" fill="currentColor">S</text><path d="M80 40 H104" stroke="currentColor" stroke-width="2.5"/><path d="M98 34 L106 40 L98 46" fill="none" stroke="currentColor" stroke-width="2.5"/>${esp}</svg>`;
+  }
+  if (e === 'onda'){
+    let d = 'M0 40'; for (let x = 0; x <= 220; x += 4) d += ` L${x} ${(40 - 14 * Math.sin(2 * Math.PI * x / 55)).toFixed(1)}`;
+    return `<svg viewBox="0 0 220 80" aria-hidden="true"><path d="${d}" fill="none" stroke="currentColor" stroke-width="3"/><path d="${d}" transform="translate(0 22)" fill="none" stroke="currentColor" stroke-width="1.5" opacity=".5"/></svg>`;
+  }
+  if (e === 'raio'){
+    const cores = ['#FF5A4F','#FF9F40','#FFE24D','#55D17A','#4FA3FF','#8B6CFF'];
+    return `<svg viewBox="0 0 220 80" aria-hidden="true"><line x1="0" y1="52" x2="104" y2="40" stroke="#FFFFFF" stroke-width="3"/><polygon points="96,70 128,14 160,70" fill="none" stroke="currentColor" stroke-width="2.5"/>${cores.map((c, i) => `<line x1="140" y1="44" x2="220" y2="${30 + i * 8}" stroke="${c}" stroke-width="2.5"/>`).join('')}</svg>`;
+  }
+  if (e === 'vidraria'){
+    return `<svg viewBox="0 0 220 80" aria-hidden="true"><path d="M110 6 h22 M114 6 v22 L96 70 Q95 76 101 76 h40 Q147 76 146 70 L128 28 V6" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round"/><path d="M103 56 h36 L144 70 Q145 74 141 74 h-40 Q97 74 98 70 Z" fill="currentColor" opacity=".55"/><circle cx="114" cy="48" r="3" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="124" cy="38" r="2.2" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M160 30 v42 Q160 76 164 76 h30 Q198 76 198 72 V30 M156 30 h46" fill="none" stroke="currentColor" stroke-width="2.5"/><path d="M161 52 h36 v20 Q197 75 194 75 h-30 Q161 75 161 72 Z" fill="currentColor" opacity=".35"/><path d="M168 40 h8 M168 48 h8 M168 56 h8" stroke="currentColor" stroke-width="1.6"/></svg>`;
+  }
+  if (e === 'molecula'){
+    const hx = [0,1,2,3,4,5].map(k => [150 + 22 * Math.cos(Math.PI / 3 * k + Math.PI / 6), 40 + 22 * Math.sin(Math.PI / 3 * k + Math.PI / 6)].map(v => v.toFixed(1)));
+    return `<svg viewBox="0 0 220 80" aria-hidden="true"><polygon points="${hx.map(p => p.join(',')).join(' ')}" fill="none" stroke="currentColor" stroke-width="2.5"/><circle cx="150" cy="40" r="11" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M${hx[3][0]} ${hx[3][1]} L106 52 M${hx[5][0]} ${hx[5][1]} L194 28" stroke="currentColor" stroke-width="2.5"/><circle cx="102" cy="54" r="7" fill="currentColor"/><circle cx="198" cy="26" r="7" fill="currentColor" opacity=".6"/><path d="M102 54 L84 44 M102 54 L96 72" stroke="currentColor" stroke-width="2"/><circle cx="82" cy="43" r="4" fill="currentColor" opacity=".6"/><circle cx="95" cy="74" r="4" fill="currentColor" opacity=".6"/></svg>`;
+  }
+  if (e === 'tabela'){
+    let s = ''; const cel = (c, r, o) => `<rect x="${92 + c * 15}" y="${8 + r * 15}" width="13" height="13" rx="2" fill="currentColor" opacity="${o}"/>`;
+    s += cel(0, 0, .8) + cel(7, 0, .8);
+    for (let c of [0, 1, 6, 7]) s += cel(c, 1, c < 2 ? .8 : .45);
+    for (let c of [2, 3, 4, 5]) s += cel(c, 1, .45);
+    for (let r = 2; r < 4; r++) for (let c = 0; c < 8; c++) s += cel(c, r, c < 2 ? .8 : c > 5 ? .45 : .3);
+    return `<svg viewBox="0 0 220 80" aria-hidden="true">${s}</svg>`;
+  }
+  return '';
+}
+/* Trilha de progresso: estrada (carro), onda (corda) ou raio de luz */
+function trilha(n){
+  const e = (LI && LI.estilo) || (T && T.estilo) || 'estrada';
+  if (e === 'bloco'){
+    return `<div class="lane2 ln-bloco" id="lane" data-estilo="bloco">
+      <svg class="ln-base" viewBox="0 0 1000 30" preserveAspectRatio="none" aria-hidden="true"><line x1="0" y1="24" x2="1000" y2="24"/></svg>
+      <svg class="ln-fill" viewBox="0 0 1000 30" preserveAspectRatio="none" aria-hidden="true"><line x1="0" y1="24" x2="1000" y2="24"/></svg>
+      <span class="ln-src" aria-hidden="true"></span><span class="ln-head" aria-hidden="true"></span></div>`;
+  }
+  if (e === 'circuito'){
+    return `<div class="lane2 ln-circ" id="lane" data-estilo="circuito">
+      <svg class="ln-base" viewBox="0 0 1000 30" preserveAspectRatio="none" aria-hidden="true"><line x1="0" y1="15" x2="1000" y2="15"/></svg>
+      <svg class="ln-fill" viewBox="0 0 1000 30" preserveAspectRatio="none" aria-hidden="true"><line x1="0" y1="15" x2="1000" y2="15"/></svg>
+      <span class="ln-src" aria-hidden="true"></span><span class="ln-head" aria-hidden="true"></span><span class="ln-lamp" aria-hidden="true"><i></i></span></div>`;
+  }
+  if (e === 'espectro'){
+    let d = 'M0 15'; for (let x = 0; x <= 1000; x += 4) d += ` L${x} ${(15 - 10 * Math.sin(2 * Math.PI * x * (n + 4) * (1 + x / 1000) / 2000)).toFixed(2)}`;
+    return `<div class="lane2 ln-onda ln-esp" id="lane" data-estilo="espectro">
+      <svg class="ln-base" viewBox="0 0 1000 30" preserveAspectRatio="none" aria-hidden="true"><line x1="0" y1="15" x2="1000" y2="15"/></svg>
+      <svg class="ln-fill" viewBox="0 0 1000 30" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="gEsp" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="1000" y2="0"><stop offset="0" stop-color="#E5482F"/><stop offset=".3" stop-color="#FF9F40"/><stop offset=".5" stop-color="#FFE24D"/><stop offset=".65" stop-color="#55D17A"/><stop offset=".82" stop-color="#4FA3FF"/><stop offset="1" stop-color="#A57CFF"/></linearGradient></defs><path d="${d}"/></svg>
+      <span class="ln-src" aria-hidden="true"></span><span class="ln-head" aria-hidden="true"></span></div>`;
+  }
+  if (e === 'montanha'){
+    let d = 'M0 26'; for (let x = 0; x <= 1000; x += 4){ const h = 22 * (1 - 0.55 * x / 1000); d += ` L${x} ${(26 - h * Math.abs(Math.sin(Math.PI * x * Math.max(2, Math.round(n / 3)) / 1000))).toFixed(2)}`; }
+    return `<div class="lane2 ln-onda ln-mont" id="lane" data-estilo="montanha">
+      <svg class="ln-base" viewBox="0 0 1000 30" preserveAspectRatio="none" aria-hidden="true"><path d="${d}"/></svg>
+      <svg class="ln-fill" viewBox="0 0 1000 30" preserveAspectRatio="none" aria-hidden="true"><path d="${d}"/></svg>
+      <span class="ln-src" aria-hidden="true"></span><span class="ln-head" aria-hidden="true"></span></div>`;
+  }
+  if (e === 'cadeia'){
+    const k = Math.max(4, n); let d = 'M0 22';
+    for (let i = 1; i <= k; i++) d += ` L${(1000 * i / k).toFixed(1)} ${i % 2 ? 8 : 22}`;
+    return `<div class="lane2 ln-onda ln-cad" id="lane" data-estilo="cadeia">
+      <svg class="ln-base" viewBox="0 0 1000 30" preserveAspectRatio="none" aria-hidden="true"><path d="${d}"/></svg>
+      <svg class="ln-fill" viewBox="0 0 1000 30" preserveAspectRatio="none" aria-hidden="true"><path d="${d}"/></svg>
+      <span class="ln-src" aria-hidden="true"></span><span class="ln-head" aria-hidden="true"></span></div>`;
+  }
+  if (e === 'onda'){
+    let d = 'M0 15'; for (let x = 0; x <= 1000; x += 4) d += ` L${x} ${(15 - 10 * Math.sin(2 * Math.PI * x * n / 1000)).toFixed(2)}`;
+    return `<div class="lane2 ln-onda" id="lane" data-estilo="onda">
+      <svg class="ln-base" viewBox="0 0 1000 30" preserveAspectRatio="none" aria-hidden="true"><line x1="0" y1="15" x2="1000" y2="15"/></svg>
+      <svg class="ln-fill" viewBox="0 0 1000 30" preserveAspectRatio="none" aria-hidden="true"><path d="${d}"/></svg>
+      <span class="ln-src" aria-hidden="true"></span><span class="ln-head" aria-hidden="true"></span></div>`;
+  }
+  if (e === 'raio'){
+    return `<div class="lane2 ln-raio" id="lane" data-estilo="raio">
+      <svg class="ln-base" viewBox="0 0 1000 30" preserveAspectRatio="none" aria-hidden="true"><line x1="0" y1="15" x2="1000" y2="15"/></svg>
+      <svg class="ln-fill" viewBox="0 0 1000 30" preserveAspectRatio="none" aria-hidden="true"><line x1="0" y1="15" x2="1000" y2="15"/></svg>
+      <span class="ln-src" aria-hidden="true"></span><span class="ln-head" aria-hidden="true"></span></div>`;
+  }
+  return `<div class="lane" id="lane" data-estilo="estrada">
+        <svg class="car" id="car" viewBox="0 0 34 20" aria-hidden="true">
+          <path d="M3 13 L5 8 Q6 6 9 6 L21 6 Q23 6 25 8 L29 11 Q32 11.5 32 14 L32 15 L2 15 L2 14 Q2 13 3 13 Z" fill="var(--lane)"/>
+          <path d="M8 8 L12 8 L12 11 L6.5 11 Z M14 8 L20 8 Q21.5 8 23 9.5 L24.5 11 L14 11 Z" fill="var(--road)"/>
+          <circle cx="9" cy="15.5" r="3" fill="var(--road-ink)"/><circle cx="25" cy="15.5" r="3" fill="var(--road-ink)"/>
+        </svg>
+      </div>`;
+}
+function crumbs(items){
+  const c = $('crumbs');
+  if (!items){ c.hidden = true; c.innerHTML = ''; return; }
+  c.hidden = false;
+  c.innerHTML = items.map((it, i) => {
+    const last = i === items.length - 1;
+    return (i ? '<span class="sep">›</span>' : '') + (last ? `<span class="here">${it.label}</span>` : it.consulta !== undefined ? `<button data-consulta="${it.consulta}">${it.label}</button>` : `<button data-nav="${it.nav}">${it.label}</button>`);
+  }).join('');
+}
+
+/* ===== Nível 1: início da turma ===== */
+function openHome(){
+  contarTempo(); tMarca = null;
+  T = LI = null;
+  plate(`${SITE.disciplina} · ${SITE.escola}`, SITE.apelido, [SITE.turma, SITE.turmas.replace('Turmas ', ''), SITE.prof].filter(Boolean).join(' · '));
+  crumbs(null);
+  $('view').innerHTML = `
+    <section class="card intro">
+      <p class="sect-label">Como usar</p>
+      <p>${SITE.textoHome}</p>
+    </section>
+    ${typeof CONSULTA !== 'undefined' ? `<p class="sect-label">Consulta rápida</p>
+    <div class="cards">
+      <button class="tile th-form" data-consulta="">
+        <span class="ico">ƒ</span>
+        <span><span class="tt">Consulta rápida</span><span class="ds">Fórmulas, constantes e tabelas: tudo o que vale ter à mão enquanto resolve.</span>
+          <span class="meta"><span class="chip">${CONSULTA.length} páginas</span></span></span>
+        <span class="go">→</span></button>
+    </div>` : ''}
+    <p class="sect-label">Temas</p>
+    <div class="cards">
+      ${SITE.temas.map((t, i) => {
+        const nl = t.listas.length;
+        return `<button class="tile ${t.cls || ''}" data-tema="${i}">
+          <span class="ico">${t.ico}</span>
+          <span><span class="tt">${t.nome}</span><span class="ds">${t.resumo}</span>
+            <span class="meta"><span class="chip">${nl} ${nl === 1 ? 'lista' : 'listas'}</span></span></span>
+          <span class="go">→</span></button>`;
+      }).join('')}
+    </div>
+    ${SITE.notaHome ? `<p class="note">${SITE.notaHome}</p>` : ''}
+    <section class="card install" id="installCard" hidden></section>
+    ${getAluno() ? `<p class="note">Entrou como <b>${getAluno().email}</b>${getAluno().turma ? ' · Turma ' + getAluno().turma : ''}. <button class="btn ghost" data-act="sair" style="padding:0">Não é você? Trocar</button></p>` : ''}`;
+  showInstall();
+  toTop();
+}
+
+/* ===== Nível 2: tema ===== */
+function openTema(ti){
+  contarTempo(); tMarca = null;
+  T = SITE.temas[ti]; LI = null;
+  plate(`${SITE.disciplina} · ${SITE.turma}`, T.nome, T.resumo);
+  crumbs([{ label:'Início', nav:'home' }, { label:T.nome }]);
+  $('view').innerHTML = `
+    <p class="sect-label">Listas e práticas</p>
+    <div class="cards">
+      ${T.listas.map((l, i) => {
+        const s = stats(l);
+        const prog = s.n ? `<span class="chip ${s.n === s.total ? 'ok' : ''}">${s.n === s.total ? `Feita · ${s.c}/${s.total} certas` : `${s.n}/${s.total} respondidas`}</span>` : '';
+        return `<button class="tile ${l.cls || ''}" data-lista="${i}">
+          <span class="ico lane">L${l.num}</span>
+          <span><span class="tt">Lista ${l.num} · ${l.titulo}</span><span class="ds">${l.resumo}</span>
+            <span class="meta"><span class="chip">${s.total} questões</span><span class="chip">com resolução</span>${prog}</span></span>
+          <span class="go">→</span></button>`;
+      }).join('')}
+    </div>`;
+  toTop();
+}
+
+/* ===== Nível 3: lista interativa ===== */
+function openLista(li){
+  contarTempo();
+  LI = T.listas[li]; st = load(LI.key); st.cur = -1; tMarca = Date.now(); tInter = Date.now();
+  plate(`${SITE.disciplina} · ${SITE.turma} · ${T.nome}`, `Lista ${LI.num}`, LI.titulo);
+  crumbs([{ label:'Início', nav:'home' }, { label:T.nome, nav:'tema' }, { label:`Lista ${LI.num}` }]);
+  $('view').innerHTML = `
+    <nav class="road" aria-label="Progresso nas questões">
+      <div class="road-top"><span id="roadLabel"></span><span id="roadScore"></span></div>
+      ${trilha(LI.Q.length)}
+      <div class="marks" id="marks" style="grid-template-columns:repeat(${LI.Q.length},1fr)"></div>${levelRow()}
+    </nav>
+    <details class="tools">
+      <summary><span>Caixa de ferramentas: fórmulas e conversões</span><span class="chev">›</span></summary>
+      <div class="tools-grid">${LI.tools.map(([t,h])=>`<div class="tool"><h4>${t}</h4><div>${h}</div></div>`).join('')}</div>
+    </details>
+    <div id="qa"></div>`;
+  renderRoad(); renderIntro(); toTop();
+}
+
+
+const lvKey = n => ({'básico':'b','básico+':'bp','intermediário':'i','avançado':'a'})[n] || 'b';
+function levelGroups(){
+  const g = [];
+  LI.Q.forEach((q, i) => { if (!q.nivel) return; const last = g[g.length-1]; if (last && last.n === q.nivel && last.end === i) last.end = i + 1; else g.push({ n: q.nivel, start: i, end: i + 1 }); });
+  return g;
+}
+function levelRow(){
+  const g = levelGroups(); if (!g.length) return '';
+  return `<div class="lvrow" style="grid-template-columns:repeat(${LI.Q.length},1fr)">${g.map(x => `<span class="lv-${lvKey(x.n)}" style="grid-column:${x.start+1} / ${x.end+1}">${x.n}</span>`).join('')}</div>`;
+}
+function levelSummary(){
+  const g = levelGroups(); if (!g.length) return '';
+  const c = {}; g.forEach(x => c[x.n] = (c[x.n] || 0) + (x.end - x.start));
+  return `<div class="row" style="gap:6px">${Object.keys(c).map(n => `<span class="lvl lvl-${lvKey(n)}">${c[n]} ${n === 'básico' ? (c[n]>1?'básicas':'básica') : n === 'básico+' ? 'Básico+' : n === 'intermediário' ? (c[n]>1?'intermediárias':'intermediária') : (c[n]>1?'avançadas':'avançada')}</span>`).join('')}</div>`;
+}
+const save = () => store(LI.key, st);
+function resumoLista(){
+  const porNivel = n => { const idx = LI.Q.map((q,i) => i).filter(i => LI.Q[i].nivel === n); return idx.length ? idx.filter(i => status(i) === 'ok').length + '/' + idx.length : ''; };
+  return {
+    evento: 'lista concluída', tema: T.nome, lista: 'Lista ' + LI.num,
+    acertos: correctCount(), total: LI.Q.length,
+    basico: [porNivel('básico'), porNivel('básico+')].filter(Boolean).join(' + '), intermediario: porNivel('intermediário'), avancado: porNivel('avançado'),
+    erradas: LI.Q.map((q,i) => i).filter(i => status(i) !== 'ok').map(i => i + 1).join(', '),
+    dicas: Object.keys(st.hints || {}).filter(k => st.hints[k]).length,
+    tempoMin: Math.round((st.tempo || 0) / 6) / 10
+  };
+}
+function status(i){ const a = st.answers[i]; if (a === undefined) return 'none'; return a === LI.Q[i].ans ? 'ok' : 'bad'; }
+function correctCount(){ return LI.Q.reduce((n,_,i)=> n + (status(i)==='ok'?1:0), 0); }
+function answeredCount(){ return LI.Q.reduce((n,_,i)=> n + (status(i)!=='none'?1:0), 0); }
+
+function renderRoad(){
+  const Q = LI.Q;
+  $('marks').innerHTML = Q.map((_,i)=>{
+    const s = status(i);
+    const cls = ['mk', s==='ok'?'ok':s==='bad'?'bad':'', st.cur===i?'cur':''].join(' ');
+    const lab = s==='ok'?'certa':s==='bad'?'errada':'não respondida';
+    return `<button class="${cls}" data-go="${i}" aria-label="Questão ${i+1}, ${lab}">${i+1}</button>`;
+  }).join('');
+  const pos = st.cur < 0 ? 0 : st.cur >= Q.length ? Q.length - 0.5 : st.cur + 0.5;
+  const lane = $('lane'), pct = (pos/Q.length)*100;
+  if (lane.dataset.estilo === 'estrada') $('car').style.left = `calc(${pct}% + ${st.cur<0?17:0}px)`;
+  else { lane.style.setProperty('--p', pct.toFixed(2)); lane.querySelector('.ln-fill').style.clipPath = `inset(0 ${(100 - pct).toFixed(2)}% 0 0)`; }
+  const n = answeredCount();
+  $('roadLabel').textContent = st.cur>=0 && st.cur<Q.length ? `Questão ${st.cur+1} de ${Q.length}` : `Percurso: ${Q.length} questões`;
+  $('roadScore').textContent = n ? `${correctCount()} de ${n} certas` : '';
+}
+
+function renderIntro(){
+  const Q = LI.Q, n = answeredCount();
+  $('qa').innerHTML = `
+  <section class="card intro">
+    <div class="qnum">Antes de começar</div>
+    <p>São <b>${Q.length} questões</b> sobre ${LI.titulo.toLowerCase()}. ${LI.intro || ''}</p>${levelSummary()}
+    <ul>
+      <li>Responda uma questão por vez. Logo depois, aparece a <b>resolução detalhada</b>, passo a passo.</li>
+      <li>Travou? Use o botão <b>Ver dica</b> antes de responder.</li>
+      <li>A <b>caixa de ferramentas</b> acima tem as fórmulas e conversões que você vai usar.</li>
+      <li>Tenha papel e lápis à mão e tente resolver antes de clicar na alternativa.</li>
+    </ul>
+    <div class="row">
+      <button class="btn primary" id="startBtn">${n && n < Q.length ? 'Continuar de onde parei' : n === Q.length ? 'Ver meu resultado' : 'Começar a questão 1'}</button>
+      ${n ? `<span class="small">${n} de ${Q.length} questões respondidas neste aparelho.</span>` : ''}
+    </div>
+  </section>`;
+  $('startBtn').onclick = () => {
+    if (n === Q.length) goQ(Q.length);
+    else { const next = Q.findIndex((_,i)=>status(i)==='none'); goQ(next < 0 ? 0 : next); }
+  };
+}
+
+function renderQuestion(i){
+  const Q = LI.Q, q = Q[i], a = st.answers[i], done = a !== undefined, skipped = a === -1;
+  const opts = q.opts.map((o,k)=>{
+    let cls = 'opt', tag = '';
+    if (done){
+      if (k === q.ans){ cls += ' is-correct'; tag = '<span class="tag">✓ correta</span>'; }
+      else if (k === a){ cls += ' is-wrong'; tag = '<span class="tag">✗ sua resposta</span>'; }
+      else cls += ' is-dim';
+    }
+    return `<li><button class="${cls}" data-pick="${k}" ${done?'disabled':''}><span class="letter">${L[k]}</span><span>${o}</span>${tag}</button></li>`;
+  }).join('');
+  let fb = '';
+  if (done){
+    fb = a === q.ans
+      ? `<div class="feedback good" role="status"><span class="ico">✓</span>Correto! Confira a resolução para ver se o seu raciocínio bate.</div>`
+      : skipped
+        ? `<div class="feedback bad" role="status"><span class="ico">→</span>Sem problema. Acompanhe a resolução com calma e tente refazer no papel.</div>`
+        : `<div class="feedback bad" role="status"><span class="ico">✗</span>Não foi dessa vez. A resposta certa é a ${L[q.ans]}. Veja onde o raciocínio muda.</div>`;
+  }
+  const sol = done ? `
+    <section class="sol" aria-label="Resolução detalhada">
+      <h3>Resolução detalhada</h3>
+      <ol class="steps">
+        ${q.steps.map(([lab,html])=>`<li class="step"><div class="step-body"><div class="step-label">${lab}</div>${html}</div></li>`).join('')}
+      </ol>
+      <div class="answer"><span class="letter">${L[q.ans]}</span><span>Resposta: alternativa ${L[q.ans]} (${q.opts[q.ans]})</span></div>
+      ${q.alt ? `<div class="alt"><b class="lbl">Outro jeito de pensar</b>${q.alt}</div>` : ''}
+      ${q.deep ? `<details class="deep"><summary><span><b class="lbl">Para aprofundar</b>${q.deep[0]}</span><span class="chev">›</span></summary><div class="deep-body">${q.deep[1]}</div></details>` : ''}
+      ${q.warn ? `<div class="warn"><b class="lbl">Cuidado com a pegadinha</b>${q.warn}</div>` : ''}
+    </section>` : '';
+  const showHint = st.hints[i] && !done;
+  const last = i === Q.length - 1;
+  $('qa').innerHTML = `
+  <article class="card">
+    <div class="qhead">
+      <div class="qnum">Questão ${i+1} <span>/ ${Q.length}</span></div>
+      <span class="row" style="gap:6px">${q.nivel ? `<span class="lvl lvl-${lvKey(q.nivel)}">Nível ${q.nivel === 'básico+' ? 'Básico+' : q.nivel}</span>` : ''}${q.src ? `<span class="src">${q.src}</span>` : ''}</span>
+    </div>
+    <div class="stmt">${q.text}</div>
+    <ul class="opts">${opts}</ul>
+    ${!done ? `<div class="row">
+        ${showHint ? '' : `<button class="btn" id="hintBtn">Ver dica</button>`}
+        <span class="spacer"></span>
+        <button class="btn ghost" id="skipBtn">Não sei, mostrar a resolução</button>
+      </div>` : ''}
+    ${showHint ? `<div class="tip"><b>Dica</b>${q.hint}</div>` : ''}
+    ${fb}
+    ${sol}
+    <div class="row">
+      ${i > 0 ? `<button class="btn" id="prevBtn">← Anterior</button>` : ''}
+      <span class="spacer"></span>
+      ${done ? `<button class="btn primary" id="nextBtn">${last ? 'Ver meu resultado' : 'Próxima questão →'}</button>`
+             : (!last ? `<button class="btn ghost" id="jumpBtn">Pular por enquanto</button>` : '')}
+    </div>
+  </article>`;
+  $('qa').querySelectorAll('[data-pick]').forEach(b => b.onclick = () => answer(i, +b.dataset.pick));
+  const h = $('hintBtn'); if (h) h.onclick = () => { st.hints[i] = true; save(); renderQuestion(i); };
+  const s = $('skipBtn'); if (s) s.onclick = () => answer(i, -1);
+  const p = $('prevBtn'); if (p) p.onclick = () => goQ(i - 1);
+  const n = $('nextBtn'); if (n) n.onclick = () => goQ(i + 1);
+  const j = $('jumpBtn'); if (j) j.onclick = () => goQ(i + 1);
+}
+
+function answer(i, k){
+  if (st.answers[i] !== undefined) return;
+  st.answers[i] = k; save();
+  if (answeredCount() === LI.Q.length && !st.enviado){ contarTempo(); st.enviado = true; save(); enviar(resumoLista()); }
+  renderRoad(); renderQuestion(i);
+  const fb = $('qa').querySelector('.feedback');
+  if (fb) fb.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
+}
+
+function renderEnd(){
+  const Q = LI.Q, c = correctCount(), n = answeredCount();
+  const msg = n < Q.length
+    ? `Você ainda tem ${Q.length - n} questão(ões) sem responder. Toque nelas abaixo para terminar.`
+    : c >= Math.ceil(Q.length * 0.9) ? 'Excelente! Você domina este conteúdo. Releia as pegadinhas para chegar à prova ainda mais seguro.'
+    : c >= Math.ceil(Q.length * 0.6) ? 'Bom trabalho. Revise as questões que errou e leia com atenção as pegadinhas: é onde mais se perde ponto.'
+    : 'Vale revisar a caixa de ferramentas e refazer as questões com calma, acompanhando cada passo da resolução, antes da prova.';
+  $('qa').innerHTML = `
+  <section class="card">
+    <div class="qnum">Resultado</div>
+    <div class="score">${c}<span> / ${Q.length}</span></div>
+    <p style="margin:0">${msg}</p>
+    <ul class="reslist">
+      ${Q.map((q,i)=>{ const s = status(i); const t = s==='ok'?'✓ certa':s==='bad'?(st.answers[i]===-1?'→ vista':'✗ errada'):'— pendente';
+        return `<li><button class="res ${s}" data-go="${i}"><b>Questão ${i+1}</b><span class="st">${t}</span></button></li>`; }).join('')}
+    </ul>
+    <div class="row">
+      <button class="btn" id="resetBtn">Refazer a lista do zero</button>
+      <button class="btn primary" data-nav="tema">Voltar para ${T.nome}</button>
+      <span class="small" id="resetNote"></span>
+    </div>
+  </section>`;
+  const r = $('resetBtn'); let armed = false;
+  r.onclick = () => {
+    if (!armed){ armed = true; r.textContent = 'Confirmar: apagar minhas respostas'; $('resetNote').textContent = 'Toque de novo para confirmar.'; return; }
+    st = { answers:{}, hints:{}, cur:-1, tempo:0 }; save(); goQ(-1);
+  };
+}
+
+function goQ(i){
+  st.cur = i; save();
+  renderRoad();
+  if (i < 0) renderIntro();
+  else if (i >= LI.Q.length) renderEnd();
+  else renderQuestion(i);
+  toTop();
+}
+
+/* ===== Consulta rápida ===== */
+function abrirConsulta(titulo, sub, migalhas){
+  contarTempo(); tMarca = null; T = LI = null;
+  plate(`${SITE.disciplina} · ${SITE.turma} · Consulta rápida`, titulo, sub);
+  document.documentElement.classList.add('th-form');
+  crumbs(migalhas);
+}
+const tabelaHTML = (cab, linhas, cls) => `<div class="tblwrap tbl-txt ${cls || ''}"><table><tr>${cab.map(c => `<th>${c}</th>`).join('')}</tr>${linhas.map(r => `<tr>${r.map(c => `<td>${c}</td>`).join('')}</tr>`).join('')}</table></div>`;
+const outrasConsultas = atual => `<p class="sect-label">Outras páginas da Consulta rápida</p><div class="row" style="gap:6px">${CONSULTA.filter(c => c.id !== atual).map(c => `<button class="chip chip-link" data-consulta="${c.id}">${c.nome}</button>`).join('')}</div>`;
+function openConsultaHub(){
+  abrirConsulta('Consulta rápida', 'Material de apoio para ter à mão enquanto estuda.', [{ label:'Início', nav:'home' }, { label:'Consulta rápida' }]);
+  $('view').innerHTML = `<div class="cards">${CONSULTA.map(c => `<button class="tile th-form" data-consulta="${c.id}"><span class="ico">${c.ico}</span><span><span class="tt">${c.nome}</span><span class="ds">${c.resumo}</span></span><span class="go">→</span></button>`).join('')}</div>`;
+  toTop();
+}
+const migConsulta = nome => [{ label:'Início', nav:'home' }, { label:'Consulta rápida', consulta:'' }, { label: nome }];
+/* Formulário: cada fórmula fica numa linha só (sem quebrar no meio); as fórmulas de um mesmo bloco podem ir para linhas diferentes */
+function fxLinha(h){
+  return h.split(/<br\s*\/?>/).map(lin => lin.split('&nbsp;;&nbsp;').map(pc => {
+    const k = pc.indexOf('<small');
+    const fm = (k >= 0 ? pc.slice(0, k) : pc).trim(), nota = k >= 0 ? pc.slice(k) : '';
+    if (!fm) return nota;
+    if (!/[=≤]/.test(fm)) return fm + nota;
+    const r = fm.match(/^([^=<]{1,22}?:)\s+(.*)$/);   // rótulo ("série:", "sobre fio:") fica fora da fórmula
+    return (r ? `${r[1]} <span class="fx">${r[2]}</span>` : `<span class="fx">${fm}</span>`) + nota;
+  }).join('<span class="fx-sep">;</span>')).join('<br>');
+}
+const resumoHTML = nome => {
+  const L = RESUMO[nome]; if (!L) return '';
+  return `<div class="form-resumo"><p class="sect-label">Resumo: símbolos e unidades no SI</p><div class="rs-lista">${L.map(([sb, ds, un]) => `<div class="rs"><b>${sb}</b><span>${ds}<span class="un">${un}</span></span></div>`).join('')}</div></div>`;
+};
+function openFormulario(){
+  abrirConsulta('Formulário', 'As fórmulas por assunto, das essenciais às complementares.', migConsulta('Formulário'));
+  const nEss = FORMULARIO.reduce((n, s) => n + s.ess.length, 0), nExt = FORMULARIO.reduce((n, s) => n + s.ext.length, 0);
+  $('view').innerHTML = `
+    <section class="card intro formleg"><p><span class="leg leg-main">Essenciais</span> ${nEss} fórmulas: as que estão destacadas no material de fórmulas que você recebeu. Comece por elas.</p>
+      <p><span class="leg leg-extra">Para ir além</span> Mais ${nExt} fórmulas que também aparecem em provas. Abra em cada assunto quando as essenciais já estiverem firmes.</p></section>
+    <nav class="card formnav" aria-label="Assuntos do formulário"><p class="sect-label">Ir para</p><div class="row" style="gap:6px">${FORMULARIO.map((s, i) => `<a class="chip chip-link" href="#/consulta/formulario" data-sec="${i}">${s.nome}</a>`).join('')}</div></nav>
+    ${FORMULARIO.map((s, i) => `<section class="card formsec" id="sec${i}"><h2 class="formh">${s.nome}</h2>
+        <p class="form-tag"><span class="leg leg-main">Essenciais</span></p>
+        <div class="tools-grid form-grid">${s.ess.map(([t, h, a]) => `<div class="tool tool-main"><h4>${t}</h4><div class="fxbox">${fxLinha(h)}</div></div>`).join('')}</div>
+        ${s.ext.length ? `<details class="form-extra"><summary><span class="leg leg-extra">Para ir além</span><span class="small">${s.ext.length} ${s.ext.length > 1 ? 'fórmulas complementares' : 'fórmula complementar'}</span><span class="chev">›</span></summary>
+          <div class="tools-grid form-grid">${s.ext.map(([t, h]) => `<div class="tool tool-extra"><h4>${t}</h4><div class="fxbox">${fxLinha(h)}</div></div>`).join('')}</div></details>` : ''}
+        ${resumoHTML(s.nome)}
+      </section>`).join('')}
+    ${outrasConsultas('formulario')}`;
+  toTop();
+}
+function openPrefixos(){
+  abrirConsulta('Prefixos', 'Potências de 10 que aparecem nas unidades.', migConsulta('Prefixos'));
+  $('view').innerHTML = `
+    <section class="card"><h2 class="formh">Prefixos do SI</h2>
+      <p class="small" style="margin:0">Cada prefixo multiplica a unidade por uma potência de 10: 3 km = 3 × 10³ m; 20 mA = 20 × 10⁻³ A.</p>
+      ${tabelaHTML(['Prefixo','Símbolo','Vale','Exemplo'], PREFIXOS.map(([n, s, v, e]) => [`<b>${n}</b>`, s, `× ${v}`, e]), 'tbl-pref')}</section>
+    <section class="card"><h2 class="formh">Como converter sem errar</h2>
+      <div class="tools-grid form-grid">
+        <div class="tool tool-main"><h4>Troque o prefixo pela potência</h4><div>450 nm = 450 × 10⁻⁹ m = 4,5 × 10⁻⁷ m</div></div>
+        <div class="tool tool-main"><h4>Área e volume: o prefixo também é elevado</h4><div>1 cm² = (10⁻² m)² = 10⁻⁴ m²<br>1 cm³ = (10⁻² m)³ = 10⁻⁶ m³</div></div>
+        <div class="tool tool-main"><h4>Notação científica</h4><div>um número entre 1 e 10 × potência de 10<br>4 500 = 4,5 × 10³ &nbsp;;&nbsp; 0,020 = 2,0 × 10⁻²</div></div>
+        <div class="tool tool-main"><h4>Multiplicar e dividir potências</h4><div>10ᵃ · 10ᵇ = 10ᵃ⁺ᵇ &nbsp;;&nbsp; ${f('10ᵃ','10ᵇ')} = 10ᵃ⁻ᵇ</div></div>
+      </div></section>
+    ${outrasConsultas('prefixos')}`;
+  toTop();
+}
+function openGrandezas(){
+  abrirConsulta('Grandezas e unidades', 'O Sistema Internacional (SI): fundamentais e derivadas.', migConsulta('Grandezas e unidades'));
+  $('view').innerHTML = `
+    <section class="card"><h2 class="formh">Grandezas fundamentais</h2>
+      <p class="small" style="margin:0">São as 7 grandezas de base do SI. Todas as outras unidades são combinações delas.</p>
+      ${tabelaHTML(['Grandeza','Unidade','Símbolo'], GRANDEZAS_FUND.map(([g, u, s]) => [`<b>${g}</b>`, u, s]))}</section>
+    <section class="card"><h2 class="formh">Grandezas derivadas</h2>
+      <p class="small" style="margin:0">As mais cobradas, com a relação com as unidades de base.</p>
+      ${tabelaHTML(['Grandeza','Unidade (símbolo)','Relação'], GRANDEZAS_DERIV.map(([g, u, s, r]) => [`<b>${g}</b>`, `${u} <span class="simb">(${s})</span>`, r || '—']), 'tbl-deriv')}</section>
+    <section class="card"><h2 class="formh">Escalares e vetoriais</h2>
+      <div class="tools-grid form-grid">
+        <div class="tool tool-main"><h4>Escalares</h4><div>ficam definidas por valor e unidade<br><small>massa, tempo, temperatura, energia, potência, carga</small></div></div>
+        <div class="tool tool-main"><h4>Vetoriais</h4><div>precisam de valor, direção e sentido<br><small>deslocamento, velocidade, aceleração, força, impulso, campo</small></div></div>
+      </div></section>
+    ${outrasConsultas('grandezas')}`;
+  toTop();
+}
+function openConstantes(){
+  abrirConsulta('Constantes e conversões', 'Valores para usar nos cálculos.', migConsulta('Constantes e conversões'));
+  $('view').innerHTML = `
+    <section class="card"><h2 class="formh">Constantes físicas</h2>
+      <p class="small" style="margin:0">Valores arredondados, para cálculo. Na prova, use sempre o valor que o enunciado der.</p>
+      ${tabelaHTML(['Constante','Símbolo','Valor'], CONSTANTES.map(([n, s, v]) => [n, s, v]), 'tbl-const')}</section>
+    <section class="card"><h2 class="formh">Conversões úteis</h2>
+      <div class="tools-grid form-grid">${CONVERSOES.map(([t, h]) => `<div class="tool tool-main"><h4>${t}</h4><div>${h}</div></div>`).join('')}</div></section>
+    ${outrasConsultas('constantes')}`;
+  toTop();
+}
+
+function openPistas(){
+  abrirConsulta('Pistas do enunciado', 'O que o texto diz e o conceito que ele está cobrando.', migConsulta('Pistas do enunciado'));
+  $('view').innerHTML = `
+    <section class="card intro"><p>Questões do ENEM costumam esconder o conceito numa situação do cotidiano. Quando uma destas palavras ou situações aparecer, comece pensando no conceito ao lado.</p>
+      <div class="row" style="gap:6px">${PISTAS.map((s, i) => `<a class="chip chip-link" href="#/consulta/pistas" data-sec="${i}">${s.nome}</a>`).join('')}</div></section>
+    ${PISTAS.map((s, i) => `<section class="card formsec" id="sec${i}"><h2 class="formh">${s.nome}</h2>
+      ${tabelaHTML(['Se o enunciado fala em…','Pense em…'], s.itens, 'tbl-pistas')}</section>`).join('')}
+    ${outrasConsultas('pistas')}`;
+  toTop();
+}
+function openPegadinhas(){
+  abrirConsulta('Pegadinhas clássicas', 'Os erros que mais derrubam e como evitar cada um.', migConsulta('Pegadinhas clássicas'));
+  $('view').innerHTML = `
+    <section class="card intro"><p>As alternativas erradas do ENEM costumam ser exatamente o resultado destes erros. Antes de marcar, confira se não caiu em nenhum deles.</p>
+      <div class="row" style="gap:6px">${PEGADINHAS.map((s, i) => `<a class="chip chip-link" href="#/consulta/pegadinhas" data-sec="${i}">${s.nome}</a>`).join('')}</div></section>
+    ${PEGADINHAS.map((s, i) => `<section class="card formsec" id="sec${i}"><h2 class="formh">${s.nome}</h2>
+      <div class="tools-grid form-grid">${s.itens.map(([t, h]) => `<div class="tool tool-main"><h4>${t}</h4><div>${h}</div></div>`).join('')}</div></section>`).join('')}
+    ${outrasConsultas('pegadinhas')}`;
+  toTop();
+}
+
+/* ===== Navegação com endereço próprio (#/tema/lista) e botão Voltar do celular ===== */
+function go(h){ if (location.hash === h) route(); else location.hash = h; }
+function openLogin(){
+  contarTempo(); tMarca = null; T = LI = null;
+  plate(`${SITE.disciplina} · ${SITE.escola}`, SITE.apelido, [SITE.turma, SITE.turmas.replace('Turmas ', ''), SITE.prof].filter(Boolean).join(' · '));
+  crumbs(null);
+  $('view').innerHTML = `
+    <form class="card intro" id="loginForm" novalidate>
+      <p class="sect-label">Identificação</p>
+      <p>Para usar as listas, informe o seu <b>${QUALQUER ? 'e-mail' : 'e-mail do colégio'}</b>${CONFIG.turmas.length > 1 ? ' e a sua turma' : ''}. Você só faz isso uma vez neste aparelho.</p>
+      ${QUALQUER ? `<label class="fld"><span>Seu e-mail</span>
+        <input id="loginEmail" type="email" inputmode="email" autocomplete="email" autocapitalize="none" autocorrect="off" spellcheck="false" placeholder="voce@gmail.com" required></label>` : `<label class="fld"><span>E-mail do colégio <small class="fld-dica">(só a parte antes do @)</small></span>
+        <span class="emailbox">
+          <input id="loginEmail" type="text" inputmode="email" autocomplete="username" autocapitalize="none" autocorrect="off" spellcheck="false" placeholder="nome.sobrenome" required>
+          <span class="dom" aria-hidden="true">@${CONFIG.dominio.replace('.', '.<wbr>')}</span>
+        </span></label>`}
+      <label class="fld"${CONFIG.turmas.length > 1 ? '' : ' hidden'}><span>Turma</span>
+        <select id="loginTurma" required>${CONFIG.turmas.length > 1 ? '<option value="">Escolha</option>' : ''}${CONFIG.turmas.map(t => `<option value="${t}">${t}</option>`).join('')}</select></label>
+      <p class="small" id="loginErro" role="alert"></p>
+      <div class="row"><button class="btn primary" type="submit">Entrar</button></div>
+      <p class="note">${SITE.prof} recebe o seu e-mail, a turma, a data de acesso e os resultados das listas (acertos, tempo e dicas usadas), só para acompanhar os estudos da turma.</p>
+    </form>`;
+  $('loginForm').onsubmit = e => {
+    e.preventDefault();
+    let usuario = $('loginEmail').value.trim().toLowerCase().replace(/\s+/g, '');
+    let email;
+    if (QUALQUER){
+      email = usuario;
+      if (!email){ $('loginErro').textContent = 'Escreva o seu e-mail.'; $('loginEmail').focus(); return; }
+      if (!emailValido(email)){ $('loginErro').textContent = 'Confira o e-mail: ele precisa ter o @ e o final, como voce@gmail.com.'; $('loginEmail').focus(); return; }
+    } else {
+      const dom = '@' + CONFIG.dominio.toLowerCase().replace(/^@/, '');
+      if (usuario.endsWith(dom)) usuario = usuario.slice(0, -dom.length);   // se digitou o e-mail inteiro, aproveita
+      email = usuario + dom;
+      if (!usuario){ $('loginErro').textContent = 'Escreva a parte do seu e-mail antes do @.'; $('loginEmail').focus(); return; }
+      if (usuario.includes('@') || !emailValido(email)){ $('loginErro').textContent = `Escreva só a parte antes do @. O resto (${dom}) já está preenchido.`; $('loginEmail').focus(); return; }
+    }
+    const turma = $('loginTurma').value;
+    if (!turma){ $('loginErro').textContent = 'Escolha a sua turma.'; $('loginTurma').focus(); return; }
+    setAluno({ email, turma }); registrarAcessoDoDia(); route();
+  };
+  toTop();
+}
+function route(){
+  if (precisaLogin()){ openLogin(); return; }
+  registrarAcessoDoDia(); enviarFila();
+  const p = location.hash.replace(/^#\/?/, '').split('/').filter(Boolean);
+  document.documentElement.classList.remove('th-form');
+  if (p[0] === 'formulario'){ location.replace('#/consulta/formulario'); return; }
+  if (p[0] === 'consulta' && typeof CONSULTA !== 'undefined'){
+    const pg = { formulario: openFormulario, prefixos: openPrefixos, grandezas: openGrandezas, constantes: openConstantes, pistas: openPistas, pegadinhas: openPegadinhas }[p[1]];
+    (pg || openConsultaHub)(); return;
+  }
+  const ti = SITE.temas.findIndex(t => t.id === p[0]);
+  if (ti < 0){ openHome(); return; }
+  if (!p[1]){ openTema(ti); return; }
+  const li = SITE.temas[ti].listas.findIndex(l => l.id === p[1]);
+  if (li < 0){ openTema(ti); return; }
+  T = SITE.temas[ti]; openLista(li);
+}
+window.addEventListener('hashchange', route);
+document.addEventListener('click', e => {
+  const cs = e.target.closest('[data-consulta]'); if (cs){ go('#/consulta' + (cs.dataset.consulta ? '/' + cs.dataset.consulta : '')); return; }
+  const sc = e.target.closest('[data-sec]'); if (sc){ e.preventDefault(); const el = $('sec' + sc.dataset.sec); if (el) el.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' }); return; }
+  const act = e.target.closest('[data-act="sair"]'); if (act){ setAluno(null); try { localStorage.removeItem(DIA_KEY); } catch(err){} go('#/'); route(); return; }
+  const nav = e.target.closest('[data-nav]');
+  if (nav){ go(nav.dataset.nav === 'tema' && T ? '#/' + T.id : '#/'); return; }
+  const t = e.target.closest('[data-tema]'); if (t){ go('#/' + SITE.temas[+t.dataset.tema].id); return; }
+  const l = e.target.closest('[data-lista]'); if (l){ go('#/' + T.id + '/' + T.listas[+l.dataset.lista].id); return; }
+  const g = e.target.closest('[data-go]'); if (g && LI){ goQ(+g.dataset.go); }
+});
+
+/* ===== Instalação como aplicativo ===== */
+let installEvt = null;
+const standalone = () => (window.matchMedia && matchMedia('(display-mode: standalone)').matches) || navigator.standalone === true;
+const isIOS = /iphone|ipad|ipod/i.test(navigator.userAgent);
+window.addEventListener('beforeinstallprompt', e => { e.preventDefault(); installEvt = e; showInstall(); });
+window.addEventListener('appinstalled', () => { installEvt = null; const c = $('installCard'); if (c) c.hidden = true; });
+function showInstall(){
+  const c = $('installCard'); if (!c || standalone()) return;
+  if (installEvt){
+    c.hidden = false;
+    c.innerHTML = `<p class="sect-label">Instale no celular</p><p>Tenha as listas como um aplicativo: ícone na tela inicial e funcionando mesmo sem internet.</p><div class="row"><button class="btn primary" id="instBtn">Instalar o app</button></div>`;
+    $('instBtn').onclick = async () => { installEvt.prompt(); try { await installEvt.userChoice; } catch(e){} installEvt = null; c.hidden = true; };
+  } else if (isIOS){
+    c.hidden = false;
+    c.innerHTML = `<p class="sect-label">Instale no iPhone</p><p>No Safari, toque em <b>Compartilhar</b> (o quadrado com a seta para cima) e depois em <b>Adicionar à Tela de Início</b>.</p>`;
+  }
+}
+
+if ('serviceWorker' in navigator && location.protocol !== 'file:') navigator.serviceWorker.register('sw.js').catch(() => {});
+route();
+
+/* ===== Mini calculadora (quatro operações), flutuante, só nas telas das listas ===== */
+(function(){
+  const fab = document.createElement('button');
+  fab.className = 'calc-fab'; fab.type = 'button'; fab.hidden = true;
+  fab.setAttribute('aria-label', 'Abrir a calculadora'); fab.setAttribute('aria-expanded', 'false');
+  fab.innerHTML = `<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4.5" y="2.5" width="15" height="19" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.8"/><rect x="7.5" y="5.5" width="9" height="4" rx="1" fill="currentColor"/><g fill="currentColor"><circle cx="8.8" cy="13.2" r="1.15"/><circle cx="12" cy="13.2" r="1.15"/><circle cx="15.2" cy="13.2" r="1.15"/><circle cx="8.8" cy="17.2" r="1.15"/><circle cx="12" cy="17.2" r="1.15"/><circle cx="15.2" cy="17.2" r="1.15"/></g></svg>`;
+
+  const pn = document.createElement('div');
+  pn.className = 'calc'; pn.hidden = true;
+  pn.setAttribute('role', 'dialog'); pn.setAttribute('aria-label', 'Calculadora');
+  const K = [['C','limpar','fn'],['⌫','apagar','fn'],['÷','dividir','op'],['×','multiplicar','op'],
+             ['7'],['8'],['9'],['−','subtrair','op'],
+             ['4'],['5'],['6'],['+','somar','op'],
+             ['1'],['2'],['3'],['=','igual','eq'],
+             ['0',null,'zero'],[',','vírgula']];
+  pn.innerHTML = `<div class="calc-top"><span class="calc-tit">Calculadora</span><button type="button" class="calc-x" aria-label="Fechar a calculadora">×</button></div>
+    <div class="calc-tela"><div class="calc-exp" aria-live="polite"></div><div class="calc-res"></div></div>
+    <div class="calc-teclas">${K.map(([t, nome, c]) => `<button type="button" data-k="${t}"${c ? ` class="k-${c}"` : ''}${nome ? ` aria-label="${nome}"` : ''}>${t}</button>`).join('')}</div>`;
+  document.body.append(pn, fab);
+  const $exp = pn.querySelector('.calc-exp'), $res = pn.querySelector('.calc-res');
+
+  /* Expressão como lista de fichas: números (texto com ponto decimal) e operadores */
+  let tk = [], acabou = false;
+  const OPS = '+−×÷', ehOp = t => OPS.includes(t) && t.length === 1;
+
+  function fmt(s){
+    if (s === '-' ) return '−';
+    const neg = s.startsWith('-'), b = neg ? s.slice(1) : s;
+    let [i, d] = b.split('.');
+    const m = i.match(/e([+-]?\d+)$/);
+    if (m) return (neg ? '−' : '') + num(Number(b));
+    i = i.replace(/\B(?=(\d{3})+(?!\d))/g, ' ');
+    return (neg ? '−' : '') + i + (d !== undefined ? ',' + d : '');
+  }
+  function num(v){
+    if (!isFinite(v)) return 'Erro';
+    if (v === 0) return '0';
+    const a = Math.abs(v);
+    if (a >= 1e12 || a < 1e-6){
+      const [m, e] = v.toExponential(6).split('e');
+      return m.replace(/\.?0+$/, '').replace('.', ',').replace('-', '−') + ' × 10' + sup(+e);
+    }
+    const r = +v.toPrecision(10);
+    const [i, d] = String(Math.abs(r)).split('.');
+    return (r < 0 ? '−' : '') + i.replace(/\B(?=(\d{3})+(?!\d))/g, ' ') + (d ? ',' + d : '');
+  }
+  const sup = n => String(n).split('').map(c => '⁰¹²³⁴⁵⁶⁷⁸⁹'['0123456789'.indexOf(c)] || (c === '-' ? '⁻' : '')).join('');
+
+  function calcular(){
+    const t = tk.slice();
+    if (!t.length) return null;
+    while (t.length && (ehOp(t[t.length - 1]) || t[t.length - 1] === '-')) t.pop();
+    if (!t.length) return null;
+    const vals = [], ops = [];
+    t.forEach(x => ehOp(x) ? ops.push(x) : vals.push(Number(x)));
+    if (vals.some(v => isNaN(v))) return null;
+    // primeiro × e ÷, depois + e −
+    const v2 = [vals[0]], o2 = [];
+    ops.forEach((o, k) => {
+      const b = vals[k + 1];
+      if (o === '×') v2[v2.length - 1] *= b;
+      else if (o === '÷') v2[v2.length - 1] /= b;
+      else { o2.push(o); v2.push(b); }
+    });
+    return o2.reduce((acc, o, k) => o === '+' ? acc + v2[k + 1] : acc - v2[k + 1], v2[0]);
+  }
+
+  function mostrar(){
+    $exp.textContent = acabou && tk.length === 1 ? num(Number(tk[0])) : tk.length ? tk.map(x => ehOp(x) ? ` ${x} ` : fmt(x)).join('') : '0';
+    const r = calcular();
+    $res.textContent = acabou ? '' : (r === null || tk.length < 2 ? '' : '= ' + num(r));
+    $exp.classList.toggle('calc-final', acabou);
+  }
+
+  function tecla(k){
+    const ult = tk[tk.length - 1];
+    if (k === 'C'){ tk = []; acabou = false; }
+    else if (k === '⌫'){
+      if (acabou){ tk = []; acabou = false; }
+      else if (ult !== undefined){
+        if (ehOp(ult) || ult.length === 1 || /e/.test(ult)) tk.pop();
+        else tk[tk.length - 1] = ult.slice(0, -1);
+        if (tk[tk.length - 1] === '') tk.pop();
+      }
+    }
+    else if (k === '='){
+      const r = calcular();
+      if (r === null) return;
+      tk = isFinite(r) ? [String(+r.toPrecision(12))] : []; acabou = true;
+      if (!isFinite(r)){ $exp.textContent = 'Erro'; $res.textContent = 'divisão por zero'; return; }
+    }
+    else if (ehOp(k)){
+      acabou = false;
+      if (ult === undefined){ if (k === '−') tk.push('-'); }
+      else if (ult === '-'){ /* só o sinal: ignora */ }
+      else if (ehOp(ult)){
+        if (k === '−' && (ult === '×' || ult === '÷')) tk.push('-');
+        else tk[tk.length - 1] = k;
+      }
+      else tk.push(k);
+    }
+    else { // dígito ou vírgula
+      if (acabou){ tk = []; acabou = false; }
+      const u = tk[tk.length - 1];
+      const ehNum = u !== undefined && !ehOp(u);
+      if (k === ','){
+        if (!ehNum) tk.push('0.');
+        else if (u === '-') tk[tk.length - 1] = '-0.';
+        else if (!u.includes('.') && !/e/.test(u)) tk[tk.length - 1] = u + '.';
+      } else {
+        if (!ehNum) tk.push(k);
+        else if (/e/.test(u)) return;
+        else if (u.replace(/[-.]/g, '').length >= 12) return;
+        else if (u === '0') tk[tk.length - 1] = k;
+        else if (u === '-0') tk[tk.length - 1] = '-' + k;
+        else tk[tk.length - 1] = u + k;
+      }
+    }
+    mostrar();
+  }
+
+  function abrir(sim){
+    pn.hidden = !sim; fab.setAttribute('aria-expanded', String(sim));
+    fab.classList.toggle('on', sim);
+    fab.setAttribute('aria-label', sim ? 'Fechar a calculadora' : 'Abrir a calculadora');
+    if (sim) mostrar();
+  }
+  fab.onclick = () => abrir(pn.hidden);
+  pn.querySelector('.calc-x').onclick = () => { abrir(false); fab.focus(); };
+  pn.querySelector('.calc-teclas').addEventListener('click', e => { const b = e.target.closest('[data-k]'); if (b) tecla(b.dataset.k); });
+  document.addEventListener('keydown', e => {
+    if (pn.hidden || e.ctrlKey || e.metaKey || e.altKey) return;
+    if (/^(INPUT|TEXTAREA|SELECT)$/.test((e.target.tagName || ''))) return;
+    const m = { '*':'×', 'x':'×', '/':'÷', '-':'−', '+':'+', '.':',', ',':',', 'Enter':'=', '=':'=', 'Backspace':'⌫', 'Delete':'C' }[e.key] || (/^\d$/.test(e.key) ? e.key : null);
+    if (e.key === 'Escape'){ abrir(false); fab.focus(); e.preventDefault(); return; }
+    if (m){ tecla(m); e.preventDefault(); }
+  });
+
+  /* Mostra o botão só dentro de uma lista */
+  function naLista(){
+    const p = location.hash.replace(/^#\/?/, '').split('/').filter(Boolean);
+    const t = SITE.temas.find(x => x.id === p[0]);
+    return !!(t && p[1] && t.listas.some(l => l.id === p[1])) && !precisaLogin();
+  }
+  function atualizar(){
+    const ok = naLista();
+    fab.hidden = !ok; document.body.classList.toggle('com-calc', ok);
+    if (!ok) abrir(false);
+  }
+  window.addEventListener('hashchange', atualizar);
+  document.addEventListener('click', () => setTimeout(atualizar, 0));
+  atualizar();
+})();
+
+</script>
+</body>
+</html>
