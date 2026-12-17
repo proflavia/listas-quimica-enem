@@ -533,6 +533,805 @@ const listaSemQuebra = Q => Q.forEach(q => {
   q.opts = q.opts.map(semQuebra); q.steps = q.steps.map(([r, h]) => [r, semQuebra(h)]);
 });
 
+/* ---------- Propriedades da matéria · figuras e ferramentas das listas 1, 2 e 3 ---------- */
+const TOOLS_MAT = [
+  ['Massa e volume', 'Massa: quantidade de matéria (mg, g, kg, t). Volume: espaço ocupado (mL, L, cm³, m³). 1 mL = 1 cm³ · 1 L = 1000 mL.'],
+  ['Densidade', 'Relaciona massa e volume (d = m/V). Mesma massa: o de <b>menor volume</b> é o mais denso. Mesmo volume: o de <b>maior massa</b> é o mais denso. O menos denso flutua sobre o mais denso.'],
+  ['Densidades importantes', 'gasolina 0,74 · etanol 0,79 · óleo de soja 0,91 · gelo 0,92 · água 1,00 · água do mar 1,03 · mel 1,40 (g/mL, aproximados)'],
+  ['Mudanças de estado', 'Absorvem energia: fusão, vaporização (evaporação, ebulição, calefação), sublimação. Liberam energia: solidificação, condensação/liquefação.'],
+  ['PF e PE', 'Ponto de fusão = ponto de solidificação; ponto de ebulição = ponto de condensação. Água: PF 0 °C, PE 100 °C. Etanol: PF −115 °C, PE 78 °C (a 1 atm).'],
+  ['Pressão e ebulição', 'Maior altitude = menor pressão = menor PE. Maior pressão (panela de pressão) = maior PE. Substância pura: patamares de temperatura constantes.'],
+  ['Temperatura', '0 °C = 273 K. Temperatura mede a agitação das partículas; calor é energia em trânsito.']
+];
+
+const _c = (x, y, r, cor) => `<circle cx="${x}" cy="${y}" r="${r || 6}" fill="${cor || 'var(--sign)'}" stroke="var(--surface)" stroke-width="1.2"/>`;
+const _t = (x, y, t, cls, a) => `<text x="${x}" y="${y}" text-anchor="${a || 'middle'}" class="pt ${cls || 'pt-strong'}">${t}</text>`;
+const _r = (x, y, w, h, extra) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="none" stroke="var(--ink)" stroke-width="1.8" ${extra || ''}/>`;
+const _agua = 'var(--plot2)';
+
+/* L1 Q1: modelos de partículas */
+const FIG_PARTICULAS = fig('0 0 340 130', 'Três quadros com bolinhas que representam partículas de uma mesma substância. No modelo 1, poucas bolinhas bem afastadas e espalhadas por todo o quadro. No modelo 2, bolinhas encostadas e organizadas em fileiras regulares. No modelo 3, bolinhas próximas umas das outras, desordenadas, ocupando a parte de baixo do quadro.',
+  _r(8, 8, 100, 92, 'rx="6"') + _r(120, 8, 100, 92, 'rx="6"') + _r(232, 8, 100, 92, 'rx="6"') +
+  [[22, 26], [70, 20], [94, 50], [40, 62], [78, 84], [24, 88]].map(([x, y]) => _c(x, y)).join('') +
+  [0, 1, 2, 3, 4].map(i => [0, 1, 2, 3].map(j => _c(136 + i * 17, 38 + j * 16)).join('')).join('') +
+  [[246, 90], [259, 88], [272, 91], [286, 87], [300, 90], [316, 89], [252, 76], [266, 74], [281, 76], [296, 73], [311, 76], [258, 61], [274, 61], [290, 60], [305, 62]].map(([x, y]) => _c(x, y)).join('') +
+  _t(58, 120, 'modelo 1', 'pt-lab') + _t(170, 120, 'modelo 2', 'pt-lab') + _t(282, 120, 'modelo 3', 'pt-lab'), 340);
+
+/* L1 Q4: duas latas num tanque com água */
+const _lata = (x, y, lab) => `<rect x="${x}" y="${y}" width="34" height="50" rx="5" fill="var(--surface)" stroke="var(--ink)" stroke-width="2"/><line x1="${x}" y1="${y + 8}" x2="${x + 34}" y2="${y + 8}" stroke="var(--ink)" stroke-width="1.2"/>` + _t(x + 17, y + 32, lab);
+const FIG_LATAS = fig('0 0 300 180', 'Tanque com água visto de lado. A lata 1 está flutuando, com a parte de cima acima da superfície da água. A lata 2 está deitada no fundo do tanque.',
+  `<rect x="20" y="40" width="260" height="125" fill="${_agua}" opacity=".28"/>` +
+  `<path d="M20 15 V165 H280 V15" fill="none" stroke="var(--ink)" stroke-width="2.4"/>` +
+  `<line x1="20" y1="40" x2="280" y2="40" stroke="var(--ink)" stroke-width="1.2" stroke-dasharray="5 4"/>` +
+  _lata(70, 22, '1') +
+  `<rect x="180" y="128" width="58" height="34" rx="5" fill="var(--surface)" stroke="var(--ink)" stroke-width="2"/><line x1="188" y1="128" x2="188" y2="162" stroke="var(--ink)" stroke-width="1.2"/>` + _t(213, 150, '2') +
+  _t(272, 60, 'água', 'pt', 'end'), 300);
+
+/* L1 Q5: funil de decantação com duas camadas */
+const FIG_FUNIL = (() => {
+  const id = 'clf' + (++_uid);
+  const corpo = 'M120 30 C80 40 70 80 100 120 L135 160 L145 160 L180 120 C210 80 200 40 160 30 Z';
+  return fig('0 0 280 230', 'Funil de decantação preso a um suporte, com uma torneira embaixo. Dentro dele, dois líquidos separados em duas camadas: a camada X em cima e a camada Y embaixo.',
+    `<defs><clipPath id="${id}"><path d="${corpo}"/></clipPath></defs>` +
+    `<g clip-path="url(#${id})"><rect x="60" y="50" width="160" height="40" fill="var(--lane, #EED98E)" opacity=".75"/><rect x="60" y="90" width="160" height="80" fill="${_agua}" opacity=".35"/></g>` +
+    `<g clip-path="url(#${id})"><line x1="60" y1="90" x2="220" y2="90" stroke="var(--ink)" stroke-width="1.2"/></g>` +
+    `<path d="${corpo}" fill="none" stroke="var(--ink)" stroke-width="2.2"/>` +
+    `<rect x="130" y="14" width="20" height="16" rx="3" fill="var(--surface)" stroke="var(--ink)" stroke-width="2"/>` +
+    `<path d="M137 160 V205 M143 160 V205" stroke="var(--ink)" stroke-width="2"/><rect x="126" y="172" width="28" height="9" rx="2" fill="var(--ink)"/>` +
+    _t(232, 74, 'X', 'pt-lab', 'start') + _t(232, 124, 'Y', 'pt-lab', 'start') +
+    `<line x1="200" y1="70" x2="226" y2="70" stroke="var(--muted)"/><line x1="196" y1="120" x2="226" y2="120" stroke="var(--muted)"/>`, 280);
+})();
+
+/* L1 Q6: faixas de estado físico da água e do etanol */
+const FIG_FAIXAS = (() => {
+  const sx = t => +(40 + (t + 140) / 260 * 280).toFixed(1);
+  const barra = (y, pf, pe, nome) => {
+    const seg = (a, b, txt, op) => `<rect x="${sx(a)}" y="${y}" width="${sx(b) - sx(a)}" height="22" fill="var(--sign)" opacity="${op}"/>` + `<text x="${(sx(a) + sx(b)) / 2}" y="${y + 15}" text-anchor="middle" class="pt pt-car">${txt}</text>`;
+    return _t(36, y + 15, nome, 'pt-strong', 'end') + seg(-140, pf, 'S', .95) + seg(pf, pe, 'L', .7) + seg(pe, 120, 'G', .45);
+  };
+  const tk = [-115, 0, 78, 100];
+  return fig('0 0 340 180', 'Duas barras horizontais sobre uma escala de temperatura de −140 °C a 120 °C. Barra da água: sólido até 0 °C, líquido de 0 °C a 100 °C e gás acima de 100 °C. Barra do etanol: sólido até −115 °C, líquido de −115 °C a 78 °C e gás acima de 78 °C.',
+    barra(20, 0, 100, 'água') + barra(62, -115, 78, 'etanol') +
+    `<line x1="${sx(-140)}" y1="104" x2="${sx(120)}" y2="104" stroke="var(--muted)" stroke-width="1.5"/>` +
+    tk.map(t => `<line x1="${sx(t)}" y1="14" x2="${sx(t)}" y2="108" stroke="var(--ink)" stroke-width="1" stroke-dasharray="3 3"/><text x="${sx(t)}" y="${t === 78 ? 134 : 122}" text-anchor="middle" class="pt">${nf(t).replace('-', '−')}</text>`).join('') +
+    _t(330, 150, 'temperatura (°C) a 1 atm', 'pt', 'end') + _t(40, 170, 'S: sólido · L: líquido · G: gás', 'pt-strong', 'start'), 340);
+})();
+
+/* L2 Q1: curva de aquecimento de X */
+const FIG_CURVA_X = plot({ aria: 'Gráfico da temperatura, em graus Celsius, em função do tempo, em minutos, durante o aquecimento da substância X. A temperatura sobe de −40 °C a −20 °C entre 0 e 2 minutos, fica constante em −20 °C até 4 minutos, sobe até 60 °C aos 6 minutos, fica constante em 60 °C até 9 minutos e depois sobe até 90 °C aos 11 minutos.',
+  xmin: 0, xmax: 12, ymin: -40, ymax: 100, xt: [0, 2, 4, 6, 8, 10, 12], yt: [-40, -20, 0, 20, 40, 60, 80, 100],
+  xl: 'tempo (min)', yl: 'T (°C)', L: [{ p: [[0, -40], [2, -20], [4, -20], [6, 60], [9, 60], [11, 90]], c: 'var(--sign)' }] });
+
+/* L2 Q2: gelo em dois copos */
+const _copo = (x, lab, cuboY) => `<rect x="${x}" y="50" width="90" height="100" fill="${_agua}" opacity=".25"/>` +
+  `<path d="M${x - 4} 25 L${x} 150 H${x + 90} L${x + 94} 25" fill="none" stroke="var(--ink)" stroke-width="2.2"/>` +
+  `<line x1="${x}" y1="50" x2="${x + 90}" y2="50" stroke="var(--ink)" stroke-width="1.2" stroke-dasharray="5 4"/>` +
+  `<rect x="${x + 30}" y="${cuboY}" width="28" height="26" rx="4" fill="var(--surface)" stroke="var(--ink)" stroke-width="2" opacity=".95"/>` + _t(x + 45, 172, lab, 'pt-lab');
+const FIG_COPOS = fig('0 0 300 185', 'Dois copos iguais com líquidos incolores, até a mesma altura. No copo 1, o cubo de gelo flutua, com uma pequena parte acima da superfície. No copo 2, o cubo de gelo está no fundo.',
+  _copo(30, 'copo 1', 40) + _copo(180, 'copo 2', 122), 300);
+
+/* L2 Q4: três cubos de mesma massa */
+const _cubo = (x, s, lab) => { const y = 142 - s, d = s * .35;
+  return `<path d="M${x} ${y} h${s} v${s} h${-s} Z" fill="var(--surface)" stroke="var(--ink)" stroke-width="2"/>` +
+    `<path d="M${x} ${y} l${d} ${-d} h${s} l${-d} ${d} M${x + s} ${y} l${d} ${-d} v${s} l${-d} ${d}" fill="none" stroke="var(--ink)" stroke-width="2"/>` + _t(x + s / 2, 164, lab, 'pt-lab'); };
+const FIG_CUBOS = fig('0 0 320 175', 'Três cubos maciços desenhados lado a lado, todos com massa de 100 g. O cubo A é o menor, o cubo B tem tamanho intermediário e o cubo C é o maior.',
+  _t(160, 16, 'todos com massa de 100 g', 'pt-strong') + _cubo(30, 34, 'A') + _cubo(110, 54, 'B') + _cubo(200, 78, 'C'), 320);
+
+/* L2 Q6: ponto de ebulição da água × altitude (valores aproximados) */
+const FIG_ALTITUDE = plot({ aria: 'Gráfico do ponto de ebulição da água, em graus Celsius, em função da altitude, em metros, de 0 a 4 000 m. A curva desce de 100 °C ao nível do mar até cerca de 87 °C a 4 000 m.',
+  xmin: 0, xmax: 4000, ymin: 85, ymax: 100, xt: [0, 1000, 2000, 3000, 4000], yt: [85, 90, 95, 100], l: 40,
+  xl: 'altitude (m)', yl: 'PE (°C)', L: [{ p: [[0, 100], [1000, 96.7], [2000, 93.4], [3000, 90], [4000, 86.6]], c: 'var(--sign)' }] });
+
+/* L2 Q7: curvas de aquecimento das amostras 1 e 2 (esboço, sem escala) */
+const _curva = (pts, lab, aria) => plot({ aria, W: 300, H: 170, xmin: 0, xmax: 10, ymin: 0, ymax: 10, xt: [], yt: [], noxl: true,
+  xl: 'tempo', yl: 'T', L: [{ p: pts, c: 'var(--sign)' }], ann: [[5, 9.6, lab]] });
+const FIG_AMOSTRA1 = _curva([[0, 1], [1.5, 3], [3.5, 3], [5.5, 7], [8.5, 7], [9.8, 9]], 'amostra 1', 'Esboço da curva de aquecimento da amostra 1, temperatura em função do tempo: a temperatura sobe, fica constante num primeiro patamar horizontal, sobe de novo e fica constante num segundo patamar horizontal, depois sobe.');
+const FIG_AMOSTRA2 = _curva([[0, 1], [1.5, 2.8], [3.5, 3.6], [5.5, 6.6], [8.5, 7.6], [9.8, 9]], 'amostra 2', 'Esboço da curva de aquecimento da amostra 2, temperatura em função do tempo: a temperatura sobe sempre; nos dois trechos de mudança de estado ela continua subindo, mais devagar, sem formar patamares horizontais.');
+
+/* L2 Q10: seringa tampada antes e depois de empurrar o êmbolo */
+const _seringa = (y, emb, pts, lab) => `<rect x="30" y="${y}" width="230" height="40" rx="4" fill="none" stroke="var(--ink)" stroke-width="2"/>` +
+  `<rect x="18" y="${y + 13}" width="12" height="14" fill="var(--ink)"/>` +
+  `<rect x="${emb}" y="${y + 3}" width="8" height="34" fill="var(--ink)"/><line x1="${emb + 8}" y1="${y + 20}" x2="300" y2="${y + 20}" stroke="var(--ink)" stroke-width="4"/>` +
+  pts.map(([x, yy]) => _c(x, y + yy, 4.5)).join('') + _t(30, y - 6, lab, 'pt-strong', 'start');
+const FIG_SERINGA = fig('0 0 320 150', 'Duas seringas com a ponta tampada contendo ar. Na de cima, antes, o êmbolo está bem puxado e 8 bolinhas que representam partículas de ar estão espalhadas por um espaço grande. Na de baixo, depois, o êmbolo foi empurrado até a metade e as mesmas 8 bolinhas ocupam um espaço menor.',
+  _seringa(20, 240, [[50, 12], [80, 28], [110, 14], [140, 30], [170, 10], [195, 26], [220, 14], [60, 30]], 'antes') +
+  _seringa(96, 140, [[45, 12], [60, 28], [78, 14], [92, 30], [105, 12], [118, 26], [128, 12], [52, 22]], 'depois'), 320);
+
+/* L3 Q2: aquecimento de 100 g e 200 g do mesmo sólido */
+const FIG_DUAS_MASSAS = plot({ aria: 'Gráfico da temperatura, em graus Celsius, em função do tempo, em minutos, para duas amostras do mesmo sólido aquecidas pela mesma fonte. Amostra de 100 g, linha contínua: sobe de 20 °C a 80 °C em 2 minutos, fica em 80 °C até 5 minutos e sobe até 100 °C aos 6 minutos. Amostra de 200 g, linha tracejada: sobe de 20 °C a 80 °C em 4 minutos, fica em 80 °C até 10 minutos e sobe até 100 °C aos 12 minutos.',
+  xmin: 0, xmax: 12, ymin: 0, ymax: 120, xt: [0, 2, 4, 6, 8, 10, 12], yt: [0, 20, 40, 60, 80, 100, 120],
+  xl: 'tempo (min)', yl: 'T (°C)', L: [
+    { p: [[0, 20], [2, 80], [5, 80], [6, 100]], c: 'var(--sign)', lab: '100 g', lp: [4.8, 104] },
+    { p: [[0, 20], [4, 80], [10, 80], [12, 100]], c: 'var(--muted)', dash: '7 5', lab: '200 g', lp: [9.6, 64] }] });
+
+/* L3 Q3: teste de flutuação de três amostras */
+const _bq = (x, y, cheio, cima) => `<rect x="${x}" y="${y + 12}" width="56" height="44" fill="${cheio}" opacity=".3"/>` +
+  `<path d="M${x} ${y} V${y + 56} H${x + 56} V${y}" fill="none" stroke="var(--ink)" stroke-width="2"/>` +
+  `<line x1="${x}" y1="${y + 12}" x2="${x + 56}" y2="${y + 12}" stroke="var(--ink)" stroke-width="1" stroke-dasharray="4 3"/>` +
+  `<rect x="${x + 21}" y="${cima ? y + 6 : y + 44}" width="14" height="11" rx="2" fill="var(--ink)"/>`;
+const FIG_AMBAR = fig('0 0 320 250', 'Quadro com os resultados do teste. Colunas: água pura e água saturada com sal. Amostra 1: flutua na água pura e flutua na água com sal. Amostra 2: afunda na água pura e flutua na água com sal. Amostra 3: afunda na água pura e afunda na água com sal.',
+  _t(150, 16, 'água pura', 'pt-strong') + _t(250, 16, 'água com sal', 'pt-strong') +
+  [[true, true], [false, true], [false, false]].map(([a, b], i) => _t(64, 62 + i * 76, 'amostra ' + (i + 1), 'pt-strong', 'end') + _bq(122, 28 + i * 76, _agua, a) + _bq(222, 28 + i * 76, 'var(--lane, #EED98E)', b)).join(''), 320);
+
+/* L3 Q5: curva de aquecimento da mistura Y (dados fictícios) */
+const FIG_MISTURA_Y = plot({ aria: 'Gráfico da temperatura, em graus Celsius, em função do tempo, em minutos, durante o aquecimento da mistura Y. A temperatura sobe de −40 °C a −20 °C entre 0 e 2 minutos; entre 2 e 4 minutos, durante a fusão, continua subindo, mais devagar, até −12 °C; sobe até 78 °C aos 8 minutos; fica constante em 78 °C até 11 minutos e depois sobe.',
+  xmin: 0, xmax: 12, ymin: -40, ymax: 100, xt: [0, 2, 4, 6, 8, 10, 12], yt: [-40, -20, 0, 20, 40, 60, 80, 100],
+  xl: 'tempo (min)', yl: 'T (°C)', L: [{ p: [[0, -40], [2, -20], [4, -12], [8, 78], [11, 78], [12, 95]], c: 'var(--sign)' }] });
+
+/* L3 Q6: massa de água em dois recipientes ao longo do tempo */
+const FIG_EVAP = plot({ aria: 'Gráfico da massa de água, em gramas, em função do tempo, em horas, em dois recipientes deixados na mesma sala. Os dois começam com 100 g. No recipiente 1, linha contínua, a massa cai até 40 g em 6 horas. No recipiente 2, linha tracejada, a massa cai só até 90 g em 6 horas.',
+  xmin: 0, xmax: 6, ymin: 0, ymax: 100, xt: [0, 1, 2, 3, 4, 5, 6], yt: [0, 20, 40, 60, 80, 100],
+  xl: 'tempo (h)', yl: 'massa (g)', L: [
+    { p: [[0, 100], [6, 40]], c: 'var(--sign)', lab: 'recipiente 1', lp: [0.6, 70] },
+    { p: [[0, 100], [6, 90]], c: 'var(--muted)', dash: '7 5', lab: 'recipiente 2', lp: [3.2, 102] }] });
+
+/* L3 Q9: ponto de ebulição da água × pressão (valores aproximados) */
+const FIG_PRESSAO = plot({ aria: 'Gráfico do ponto de ebulição da água, em graus Celsius, em função da pressão, em atmosferas, de 0 a 2 atm. A curva é crescente e cada vez menos inclinada. Pontos marcados: 0,5 atm e 81 °C; 1 atm e 100 °C; 1,5 atm e 111 °C; 2 atm e 120 °C.',
+  xmin: 0, xmax: 2, ymin: 60, ymax: 130, xt: [0.5, 1, 1.5, 2], yt: [65, 81, 100, 111, 120], l: 42,
+  xl: 'pressão (atm)', yl: 'PE (°C)', pts: [[0.5, 81], [1, 100], [1.5, 111], [2, 120]],
+  L: [{ p: [[0.25, 65], [0.5, 81], [0.75, 91.7], [1, 100], [1.25, 106], [1.5, 111], [1.75, 116], [2, 120]], c: 'var(--sign)' }] });
+
+/* ---------- Propriedades da matéria · Lista 1 (só questões básicas, padrão ENEM) ---------- */
+const Q_MAT1 = [
+  {
+    nivel: 'básico',
+    mod: 'Inédita. Modelo de partículas dos estados físicos (aula 01, estados físicos). H17: relacionar informações em diferentes linguagens.',
+    text: `Em um material didático, um professor representou a mesma substância em três estados físicos diferentes usando bolinhas para as partículas, como mostram os modelos abaixo.
+      ${FIG_PARTICULAS}
+      Os modelos que representam a substância nos estados sólido, líquido e gasoso são, respectivamente,`,
+    opts: ['2, 3 e 1.', '1, 2 e 3.', '2, 1 e 3.', '3, 2 e 1.', '3, 1 e 2.'],
+    ans: 0,
+    hint: 'Em qual estado as partículas ficam presas em posições fixas? E em qual elas ocupam todo o espaço disponível?',
+    steps: [
+      ['Sólido', 'Partículas muito próximas, organizadas e com posições fixas: é o <b>modelo 2</b>. Por isso o sólido tem forma e volume próprios.'],
+      ['Líquido', 'Partículas próximas, mas desordenadas e livres para escorregar umas sobre as outras, no fundo do recipiente: <b>modelo 3</b>. Volume próprio, forma do recipiente.'],
+      ['Gasoso e resposta', 'Partículas afastadas, espalhadas por todo o espaço: <b>modelo 1</b>.<div class="eq"><span class="hl">2, 3 e 1</span></div>']
+    ],
+    alt: 'Pense na energia: do sólido para o gás, as partículas ganham energia, se agitam mais e se afastam. Basta ordenar os quadros do mais "arrumado" para o mais "espalhado".',
+    warn: erros([
+      ['1, 2 e 3:', 'seguiu só a numeração dos quadros, sem olhar como as partículas estão distribuídas.'],
+      ['2, 1 e 3:', 'acertou o sólido, mas trocou líquido e gás: no líquido as partículas continuam próximas.'],
+      ['3, 2 e 1:', 'achou que o líquido é o estado mais compacto e o sólido, o intermediário; no sólido as partículas são organizadas em fileiras.'],
+      ['3, 1 e 2:', 'confundiu os três: as partículas espalhadas pelo quadro inteiro são do gás, não do líquido.']
+    ])
+  },
+  {
+    nivel: 'básico',
+    mod: 'Inédita. Inspirada em itens do ENEM que pedem o nome da mudança de estado num fenômeno do cotidiano. H17/H18.',
+    text: `Depois de um banho quente, é comum o espelho do banheiro ficar embaçado, coberto por pequenas gotas de água, mesmo que nenhuma água tenha sido jogada nele.
+      O embaçamento do espelho é causado pela`,
+    opts: ['evaporação da água do espelho.', 'fusão do vapor de água no espelho.', 'condensação do vapor de água do ar.', 'sublimação da água sobre o espelho.', 'solidificação do vapor no espelho frio.'],
+    ans: 2,
+    hint: 'De onde vem a água que aparece no espelho, e em que estado ela estava antes de chegar lá?',
+    steps: [
+      ['De onde vem a água', 'O banho quente lança muito vapor de água no ar do banheiro.'],
+      ['O que acontece no espelho', 'O espelho está mais frio que o vapor. Ao tocar nele, o vapor perde energia e passa para o estado líquido, formando gotículas.'],
+      ['Resposta', 'Gás → líquido é a <span class="hl">condensação do vapor de água do ar</span>.']
+    ],
+    alt: 'O mesmo acontece na parte de fora de um copo com água gelada: as gotas não "atravessam" o vidro, vêm do vapor de água do ar que condensa na superfície fria.',
+    warn: erros([
+      ['evaporação:', 'é o caminho contrário (líquido → gás); ela acontece depois, quando o espelho desembaça.'],
+      ['fusão:', 'fusão é sólido → líquido; não há sólido nessa situação.'],
+      ['sublimação:', 'é a passagem direta entre sólido e gás, que não ocorre aqui: as gotas são líquidas.'],
+      ['solidificação:', 'formaria gelo (líquido → sólido); no espelho aparecem gotas de água líquida.']
+    ])
+  },
+  {
+    nivel: 'básico',
+    mod: 'Inédita. Massa × volume e suas unidades (aula 01, massa e volume). H24: códigos da química para caracterizar materiais.',
+    text: `Em uma aula sobre medidas, os estudantes anotaram a quantidade indicada na embalagem de cinco produtos.
+      ${tabela(['Produto', 'Quantidade na embalagem'], [['creme dental', '90 g'], ['xampu', '350 mL'], ['arroz', '5 kg'], ['óleo de soja', '900 mL'], ['gás de cozinha', '13 kg']])}
+      Os produtos cuja quantidade está expressa em unidade de volume são`,
+    opts: ['arroz e gás de cozinha.', 'creme dental e xampu.', 'óleo de soja e arroz.', 'creme dental e gás de cozinha.', 'xampu e óleo de soja.'],
+    ans: 4,
+    hint: 'Quais unidades da tabela medem o espaço ocupado, e quais medem a quantidade de matéria?',
+    steps: [
+      ['Unidades de massa', 'g (grama) e kg (quilograma) medem a <b>massa</b>, a quantidade de matéria: creme dental, arroz e gás de cozinha.'],
+      ['Unidades de volume', 'mL (mililitro) e L (litro) medem o <b>volume</b>, o espaço ocupado: xampu e óleo de soja.'],
+      ['Resposta', '<span class="hl">xampu e óleo de soja</span>']
+    ],
+    alt: 'Produtos líquidos costumam vir em volume, porque são medidos em recipientes graduados. O gás de cozinha é exceção: dentro do botijão ele está comprimido e é vendido pela massa, conferida na balança.',
+    warn: erros([
+      ['arroz e gás de cozinha:', 'escolheu os produtos com as maiores quantidades; kg é unidade de massa.'],
+      ['creme dental e xampu:', 'acertou o xampu, mas o creme dental vem em gramas, que é massa.'],
+      ['óleo de soja e arroz:', 'acertou o óleo, mas o arroz vem em quilogramas, que é massa.'],
+      ['creme dental e gás de cozinha:', 'trocou as grandezas: esses dois estão em unidades de massa (g e kg).']
+    ])
+  },
+  {
+    nivel: 'básico',
+    mod: 'Inédita. Exemplo da aula 01 (Coca original afunda, Coca zero flutua): densidade como conceito, sem cálculo. H18.',
+    text: `Em uma feira de ciências, duas latas fechadas de refrigerante, do mesmo tamanho e da mesma marca, foram colocadas em um tanque com água. Uma delas é da versão comum, com açúcar; a outra, da versão zero, sem açúcar. A figura mostra o resultado.
+      ${FIG_LATAS}
+      A lata 2, da versão comum, afundou porque, em comparação com a água, ela tem`,
+    opts: ['maior volume, o que a torna mais pesada que a água.', 'menos gás dissolvido, que é o que faria a lata boiar.', 'menor massa e, por isso, maior volume.', 'maior massa no mesmo volume, sendo mais densa.', 'mais líquido dentro, sendo menos densa.'],
+    ans: 3,
+    hint: 'As duas latas têm o mesmo tamanho. O que o açúcar dissolvido muda: o volume da lata ou a massa dela?',
+    steps: [
+      ['O que muda entre as latas', 'As latas têm o mesmo volume. O açúcar dissolvido acrescenta massa à versão comum sem mudar o tamanho da lata.'],
+      ['Densidade', 'Densidade relaciona massa e volume. Mesmo volume com mais massa significa <b>maior densidade</b>.'],
+      ['Afunda ou flutua', 'O que é mais denso que a água afunda; o que é menos denso flutua.A lata comum tem <span class="hl">maior massa no mesmo volume</span>, sendo mais densa que a água.']
+    ],
+    alt: 'Não é o "peso" sozinho que decide: um navio de aço muito pesado flutua. O que conta é quanta massa há em cada pedaço de volume, comparada com a água.',
+    warn: erros([
+      ['maior volume:', 'as latas têm o mesmo tamanho; e volume maior, sozinho, não faz nada afundar.'],
+      ['menos gás dissolvido:', 'as duas versões são gaseificadas; a diferença entre elas é o açúcar, que aumenta a massa.'],
+      ['menor massa e maior volume:', 'isso deixaria a lata menos densa, e ela flutuaria.'],
+      ['menos densa:', 'o que é menos denso que a água flutua; a lata 2 afundou, então é mais densa.']
+    ])
+  },
+  {
+    nivel: 'básico',
+    mod: 'Inédita. Decantação de água e óleo (aula 01: óleo menos denso em cima). H19: avaliar procedimentos das ciências.',
+    text: `Em uma cozinha industrial, a água com óleo de soja usada para lavar panelas é colocada em um funil de decantação antes do descarte. Depois de alguns minutos em repouso, a mistura se separa em duas camadas, X e Y, como na figura.
+      ${FIG_FUNIL}
+      A camada X é formada por`,
+    opts: ['óleo, que é menos denso que a água.', 'água, que é menos densa que o óleo.', 'óleo, que tem maior massa que a água.', 'água, que tem menor volume que o óleo.', 'óleo, que é mais denso que a água.'],
+    ans: 0,
+    hint: 'Num sistema em repouso, qual líquido sobe e fica por cima: o mais denso ou o menos denso?',
+    steps: [
+      ['Os dois líquidos', 'Água e óleo de soja não se misturam e, em repouso, se separam por densidade.'],
+      ['Densidades da aula', 'óleo de soja: 0,91 g/mL · água: 1,00 g/mL. O menos denso fica em cima.'],
+      ['Resposta', 'A camada X, em cima, é o <span class="hl">óleo, que é menos denso que a água</span>.']
+    ],
+    alt: 'Com a camada de cima já identificada, abrir a torneira escoa primeiro a água, que está embaixo. Fechando a torneira quando chega o óleo, as duas camadas ficam separadas.',
+    warn: erros([
+      ['água, menos densa que o óleo:', 'inverteu as densidades: a água (1,00 g/mL) é mais densa que o óleo (0,91 g/mL).'],
+      ['óleo, com maior massa:', 'o que define a posição é a densidade, não a massa de cada camada.'],
+      ['água, com menor volume:', 'o volume de cada camada depende de quanto líquido foi colocado; não explica quem fica em cima.'],
+      ['óleo, mais denso:', 'acertou que o óleo está em cima, mas o líquido de cima é o menos denso.']
+    ])
+  },
+  {
+    nivel: 'básico',
+    mod: 'Inédita. PF e PE da água e do etanol, valores da aula 01. H17: leitura de esquema.',
+    text: `Um laboratório guarda, dentro de um congelador mantido a −18 °C, um frasco com água e outro com álcool etílico (etanol). As faixas de temperatura em que cada substância é sólida, líquida ou gasosa, à pressão de 1 atm, estão no esquema.
+      ${FIG_FAIXAS}
+      Dentro do congelador, a água e o etanol estão, respectivamente, nos estados`,
+    opts: ['líquido e sólido.', 'sólido e sólido.', 'líquido e líquido.', 'gasoso e líquido.', 'sólido e líquido.'],
+    ans: 4,
+    hint: 'Marque −18 °C no esquema. Essa temperatura fica abaixo ou acima do ponto de fusão de cada substância?',
+    steps: [
+      ['Água', 'PF da água = 0 °C. Como −18 °C está abaixo de 0 °C, a água está <b>sólida</b> (gelo).'],
+      ['Etanol', 'PF do etanol = −115 °C e PE = 78 °C. −18 °C está entre os dois: o etanol está <b>líquido</b>.'],
+      ['Resposta', '<span class="hl">sólido e líquido</span>']
+    ],
+    alt: 'É por isso que uma garrafa de bebida alcoólica forte não congela no freezer de casa, enquanto a água vira gelo: o etanol só solidifica muito abaixo das temperaturas de um freezer.',
+    warn: erros([
+      ['líquido e sólido:', 'trocou as substâncias: quem congela a −18 °C é a água.'],
+      ['sólido e sólido:', 'usou o PF da água (0 °C) também para o etanol, que só solidifica a −115 °C.'],
+      ['líquido e líquido:', 'esqueceu que −18 °C está abaixo do PF da água.'],
+      ['gasoso e líquido:', 'confundiu PF com PE: a água só ferve a 100 °C.']
+    ])
+  },
+  {
+    nivel: 'básico',
+    mod: 'Inédita. Tipos de vaporização (aula 01: evaporação lenta, ebulição rápida, calefação muito rápida). H17.',
+    text: `Ao pingar algumas gotas de água em uma chapa de ferro muito quente, as gotas não espalham: ficam "dançando" sobre a chapa e desaparecem em poucos segundos, porque passam para o estado gasoso quase instantaneamente.
+      O nome dessa forma de vaporização é`,
+    opts: ['evaporação.', 'condensação.', 'calefação.', 'sublimação.', 'ebulição.'],
+    ans: 2,
+    hint: 'Existem três formas de vaporização, que se diferenciam pela rapidez. Qual delas acontece quando o líquido encontra uma superfície muito acima do seu ponto de ebulição?',
+    steps: [
+      ['É vaporização', 'A água passa do líquido para o gás: é uma vaporização.'],
+      ['Qual tipo', 'Evaporação é lenta, na superfície, em qualquer temperatura. Ebulição é rápida, no líquido todo, no PE. Quando o líquido toca uma superfície muito mais quente que o PE, a vaporização é <b>muito rápida</b>.'],
+      ['Resposta', '<span class="hl">calefação</span>']
+    ],
+    alt: 'A gota "dança" porque a parte de baixo vira vapor na hora e forma uma camada de gás que segura a gota por alguns instantes, longe do contato direto com a chapa.',
+    warn: erros([
+      ['evaporação:', 'é a vaporização lenta, como a da roupa no varal; aqui a água some em segundos.'],
+      ['condensação:', 'é o caminho contrário, do gás para o líquido.'],
+      ['sublimação:', 'é a passagem direta entre sólido e gás; a água estava líquida.'],
+      ['ebulição:', 'é rápida, mas acontece no líquido todo, aquecido até o PE; numa chapa muito acima dele a vaporização é ainda mais brusca.']
+    ])
+  },
+  {
+    nivel: 'básico',
+    mod: 'Inédita. Escalas Celsius e Kelvin (aula 01: 0 °C = 273 K).',
+    text: `O nitrogênio líquido é usado na conservação de células, de sêmen e de embriões em clínicas de reprodução assistida. À pressão de 1 atm, ele ferve a 77 K. Considere 0 °C = 273 K.
+      Na escala Celsius, a temperatura de ebulição do nitrogênio é`,
+    opts: ['−350 °C.', '−196 °C.', '−77 °C.', '196 °C.', '350 °C.'],
+    ans: 1,
+    hint: 'Uma variação de 1 K é igual a uma variação de 1 °C. Quantos kelvins 77 K está abaixo de 273 K?',
+    steps: [
+      ['Relação entre as escalas', 'As duas escalas têm o mesmo "tamanho" de grau; só o zero muda.<div class="eq">T(°C) = T(K) − 273</div>'],
+      ['Conta', '<div class="eq">77 − 273 = −196</div>'],
+      ['Resposta', '<span class="hl">−196 °C</span>']
+    ],
+    alt: 'Estimativa: 77 K é bem menos que 273 K (que é 0 °C), então o valor em Celsius tem de ser negativo, e bem abaixo de zero. Isso já descarta as positivas.',
+    warn: erros([
+      ['−350 °C:', 'somou 77 + 273 e pôs o sinal negativo; para passar de K para °C, subtrai-se 273.'],
+      ['−77 °C:', 'só trocou o sinal do valor em kelvin, sem usar a relação entre as escalas.'],
+      ['196 °C:', 'fez a conta ao contrário (273 − 77) e perdeu o sinal negativo.'],
+      ['350 °C:', 'somou 273 em vez de subtrair; isso seria converter °C em K.']
+    ])
+  },
+  {
+    nivel: 'básico',
+    mod: 'Inédita. Ponto de ebulição × altitude (aula 01). H21: leis físicas e químicas para interpretar processos.',
+    text: `Turistas que visitam La Paz, na Bolívia, a cerca de 3 600 m de altitude, costumam estranhar que o arroz e o feijão demorem bem mais para cozinhar em panela comum do que nas cidades litorâneas, mesmo com a água fervendo.
+      Isso acontece porque, em grandes altitudes,`,
+    opts: ['a água ferve acima de 100 °C, porque o ar é mais frio.', 'a água demora mais para ferver, porque há menos oxigênio.', 'a chama do fogão fica mais quente, pela pressão mais baixa.', 'a água ferve abaixo de 100 °C, pela menor pressão do ar.', 'a água ferve a 100 °C, mas evapora pela menor umidade.'],
+    ans: 3,
+    hint: 'Nas montanhas, a camada de ar acima de nós é menor. O que isso faz com a pressão atmosférica, e o que a pressão faz com o ponto de ebulição?',
+    steps: [
+      ['Altitude e pressão', 'Quanto maior a altitude, menor a pressão atmosférica.'],
+      ['Pressão e PE', 'Com menos pressão "empurrando" a superfície do líquido, ele ferve a uma temperatura menor.'],
+      ['Consequência', 'A água ferve a menos de 100 °C, então o alimento cozinha numa temperatura mais baixa e demora mais.<div class="eq"><span class="hl">ferve abaixo de 100 °C</span></div>']
+    ],
+    alt: 'Ferver não quer dizer "estar a 100 °C". A água ferve na temperatura em que consegue vencer a pressão do ambiente; ao nível do mar isso dá 100 °C, em La Paz dá perto de 88 °C.',
+    warn: erros([
+      ['ferve acima de 100 °C:', 'inverteu a relação: pressão menor faz o PE diminuir, e a temperatura do ar não muda o PE.'],
+      ['demora mais para ferver:', 'o problema não é o tempo até ferver: a água fervendo está mais fria; e o oxigênio não entra no PE.'],
+      ['a chama fica mais quente:', 'a chama não esquenta mais; e, se esquentasse, o cozimento seria mais rápido.'],
+      ['ferve a 100 °C, mas evapora:', 'o PE muda com a pressão; a evaporação não explica o cozimento lento.']
+    ])
+  },
+  {
+    nivel: 'básico',
+    mod: 'Inédita. Gelo × água líquida (aula 01: gelo 0,92 g/mL). Massa se conserva na mudança de estado. H18.',
+    text: `Um cubo de gelo de 10 g foi colocado em um saquinho plástico bem fechado e deixado sobre a mesa até derreter totalmente. Sabe-se que o gelo flutua na água líquida, porque é menos denso que ela.
+      Depois de derretido, a água líquida dentro do saquinho tem`,
+    opts: ['massa menor que 10 g e volume menor que o do gelo.', '10 g de massa e volume menor que o do gelo.', '10 g de massa e volume igual ao do gelo.', '10 g de massa e volume maior que o do gelo.', 'massa maior que 10 g e volume igual ao do gelo.'],
+    ans: 1,
+    hint: 'O saquinho está fechado: alguma matéria entrou ou saiu? E, se o gelo é menos denso, a mesma massa ocupa mais ou menos espaço quando está sólida?',
+    steps: [
+      ['Massa', 'Nada entrou nem saiu do saquinho: a massa continua <b>10 g</b>. Mudança de estado não cria nem destrói matéria.'],
+      ['Volume', 'O gelo é menos denso que a água líquida: a mesma massa ocupa <b>mais</b> volume como gelo. Ao derreter, o volume diminui.'],
+      ['Resposta', '<span class="hl">10 g de massa e volume menor que o do gelo</span>']
+    ],
+    alt: 'É o motivo de uma garrafa cheia de água estourar no congelador: ao virar gelo, a água aumenta de volume. Ao derreter, acontece o contrário.',
+    warn: erros([
+      ['massa menor que 10 g:', 'achou que parte da matéria "some" ao derreter; num saquinho fechado, a massa se conserva.'],
+      ['volume igual ao do gelo:', 'esqueceu que gelo e água líquida têm densidades diferentes.'],
+      ['volume maior que o do gelo:', 'inverteu: a água se expande ao congelar, então diminui de volume ao derreter.'],
+      ['massa maior que 10 g:', 'confundiu "mais denso" com "mais massa"; a massa não muda, o que muda é o volume.']
+    ])
+  }
+];
+
+/* ---------- Propriedades da matéria · Lista 2 (só questões intermediárias, padrão ENEM) ---------- */
+const Q_MAT2 = [
+  {
+    nivel: 'intermediário',
+    mod: 'Inédita. Leitura de curva de aquecimento (aula 01: PF e PE). Substância X hipotética. H17.',
+    text: `Uma amostra de uma substância pura X, inicialmente sólida, foi aquecida em um laboratório, à pressão de 1 atm, e a temperatura foi medida a cada minuto. Os dados são fictícios e estão no gráfico.
+      ${FIG_CURVA_X}
+      Os estados físicos da substância X a 25 °C e a 80 °C são, respectivamente,`,
+    opts: ['sólido e líquido.', 'líquido e líquido.', 'líquido e gasoso.', 'gasoso e gasoso.', 'sólido e gasoso.'],
+    ans: 2,
+    hint: 'Os dois trechos horizontais são as mudanças de estado. Em que temperatura fica cada um deles? Compare 25 °C e 80 °C com essas temperaturas.',
+    steps: [
+      ['Lendo os patamares', 'Primeiro patamar, a −20 °C: fusão (PF). Segundo patamar, a 60 °C: ebulição (PE).'],
+      ['25 °C', 'Está entre o PF (−20 °C) e o PE (60 °C): a substância está <b>líquida</b>.'],
+      ['80 °C e resposta', 'Está acima do PE: a substância está <b>gasosa</b>.<div class="eq"><span class="hl">líquido e gasoso</span></div>']
+    ],
+    alt: 'Regra rápida: abaixo do PF, sólido; entre PF e PE, líquido; acima do PE, gás. Exatamente no PF ou no PE, as duas fases convivem.',
+    warn: erros([
+      ['sólido e líquido:', 'tomou o patamar de 60 °C como fusão; o primeiro patamar (−20 °C) é que é a fusão.'],
+      ['líquido e líquido:', 'usou o PE da água (100 °C) em vez de ler o patamar do gráfico.'],
+      ['gasoso e gasoso:', 'tomou o patamar de −20 °C como ebulição, como se X já fosse gás acima dele.'],
+      ['sólido e gasoso:', 'achou que a fusão dura todo o trecho inclinado entre os patamares; ela acontece só no patamar de −20 °C.']
+    ])
+  },
+  {
+    nivel: 'intermediário',
+    mod: 'Inédita. Densidades da aula 01 (gelo 0,92; etanol 0,79; água 1,00). Comparar três densidades sem cálculo. H18.',
+    text: `Um professor mostrou aos alunos dois copos com líquidos incolores, um com água e outro com etanol (álcool comum), e colocou um cubo de gelo em cada um. As densidades aproximadas são: etanol, 0,79 g/mL; gelo, 0,92 g/mL; água, 1,00 g/mL.
+      ${FIG_COPOS}
+      O copo que contém o etanol e a justificativa correta são:`,
+    opts: ['copo 1, pois o etanol é mais denso que o gelo.', 'copo 2, pois o etanol é mais denso que o gelo.', 'copo 1, pois o etanol é menos denso que a água.', 'copo 2, pois o gelo é menos denso que o etanol.', 'copo 2, pois o etanol é menos denso que o gelo.'],
+    ans: 4,
+    hint: 'Para um sólido afundar num líquido, ele tem de ser mais ou menos denso que o líquido? Compare o gelo com cada um dos dois líquidos.',
+    steps: [
+      ['Gelo na água', 'Gelo (0,92) é menos denso que a água (1,00): flutua. O copo 1 tem água.'],
+      ['Gelo no etanol', 'Gelo (0,92) é mais denso que o etanol (0,79): afunda. O copo 2 tem etanol.'],
+      ['Resposta', '<span class="hl">copo 2, pois o etanol é menos denso que o gelo</span>']
+    ],
+    alt: 'O mesmo cubo de gelo serve como "detector" de densidade: ele flutua em qualquer líquido mais denso que 0,92 g/mL e afunda nos menos densos. Um teste simples para distinguir dois líquidos incolores, sem cheirar nem provar.',
+    warn: erros([
+      ['copo 1, etanol mais denso que o gelo:', 'inverteu as densidades e, com isso, trocou os copos.'],
+      ['copo 2, etanol mais denso que o gelo:', 'acertou o copo, mas pela razão errada: se o etanol fosse mais denso, o gelo flutuaria nele.'],
+      ['copo 1, etanol menos denso que a água:', 'a frase é verdadeira, mas não decide nada: no copo 1 o gelo flutua, o que só acontece em líquido mais denso que o gelo.'],
+      ['copo 2, gelo menos denso que o etanol:', 'acertou o copo, mas inverteu a comparação: o gelo afunda porque é mais denso que o etanol.']
+    ])
+  },
+  {
+    nivel: 'intermediário',
+    mod: 'Inédita. Inspirada no ENEM 2020 (ovos de parasitos separados por flutuação). Separação de plásticos em duas etapas, só comparação de densidades. H18/H8.',
+    text: `Em uma cooperativa de reciclagem, flocos de cinco plásticos misturados são separados por flutuação. Na primeira etapa, eles são jogados em um tanque com água (1,00 g/mL), e o que flutua é retirado. Na segunda etapa, os flocos que afundaram vão para um tanque com uma solução salina de densidade 1,20 g/mL.
+      ${tabela(['Plástico', 'Densidade aproximada (g/mL)'], [['PP (polipropileno)', '0,90'], ['PEAD (polietileno)', '0,95'], ['PS (poliestireno)', '1,05'], ['PVC', '1,38'], ['PET', '1,39']])}
+      O plástico que flutua na segunda etapa é o`,
+    opts: ['PP.', 'PEAD.', 'PVC.', 'PS.', 'PET.'],
+    ans: 3,
+    hint: 'Quais flocos chegam à segunda etapa? Entre eles, qual é menos denso que a solução salina?',
+    steps: [
+      ['Primeira etapa', 'Na água (1,00), flutuam os menos densos que ela: PP (0,90) e PEAD (0,95). Eles são retirados.'],
+      ['Quem afundou', 'PS (1,05), PVC (1,38) e PET (1,39) vão para a solução salina.'],
+      ['Segunda etapa e resposta', 'Na solução de 1,20 g/mL, flutua só o que tem densidade menor que 1,20: o <span class="hl">PS</span>. PVC e PET continuam no fundo.']
+    ],
+    alt: 'Cada tanque funciona como uma "peneira de densidade": o líquido separa o que está acima do que está abaixo do valor dele. Com dois líquidos, a mistura é separada em três grupos.',
+    warn: erros([
+      ['PP:', 'é o menos denso de todos, mas flutuou na água e saiu já na primeira etapa.'],
+      ['PEAD:', 'também flutua na água (0,95 < 1,00); não chega à solução salina.'],
+      ['PVC:', 'achou que o mais denso é o que flutua; 1,38 é maior que 1,20, então o PVC afunda.'],
+      ['PET:', 'escolheu o de maior densidade, invertendo a regra: o mais denso que o líquido vai para o fundo.']
+    ])
+  },
+  {
+    nivel: 'intermediário',
+    mod: 'Inédita. Aula 01: "para mesmas massas, a que ocupar o menor volume será a mais densa". Sem cálculo. H17.',
+    text: `Uma empresa de joias testou três ligas metálicas para fabricar pingentes. Para comparar as ligas, foram feitos três cubos maciços, A, B e C, todos com a mesma massa, de 100 g, mas com tamanhos diferentes, como na figura.
+      ${FIG_CUBOS}
+      Colocando as ligas em ordem crescente de densidade, obtém-se:`,
+    opts: ['C, B e A.', 'A, B e C.', 'B, A e C.', 'A, C e B.', 'B, C e A.'],
+    ans: 0,
+    hint: 'Se a massa é a mesma, o que muda de um cubo para o outro é o volume. Quanto mais espaço uma mesma massa ocupa, mais ou menos densa ela é?',
+    steps: [
+      ['O que é igual e o que muda', 'Massa: igual (100 g). Volume: A é o menor, C é o maior.'],
+      ['Densidade com mesma massa', 'Densidade relaciona massa e volume. Com a mesma massa, quanto <b>maior</b> o volume, <b>menor</b> a densidade.'],
+      ['Ordem crescente', 'C (maior volume) é o menos denso; A (menor volume) é o mais denso.<div class="eq"><span class="hl">C, B e A</span></div>']
+    ],
+    alt: 'Pense em 1 kg de algodão e 1 kg de chumbo: mesma massa, mas o algodão ocupa um saco enorme e o chumbo cabe na mão. O chumbo é muito mais denso.',
+    warn: erros([
+      ['A, B e C:', 'achou que o maior cubo é o mais denso; com massas iguais, é o contrário.'],
+      ['B, A e C:', 'acertou que o tamanho decide, mas não seguiu a ordem dos volumes do desenho.'],
+      ['A, C e B:', 'misturou a ordem de tamanho; e o cubo menor é o mais denso, não o menos.'],
+      ['B, C e A:', 'acertou o mais denso (A), mas trocou B e C: C é o maior cubo, portanto o menos denso.']
+    ])
+  },
+  {
+    nivel: 'intermediário',
+    mod: 'Inédita. Pressão × ponto de ebulição (aula 01). H21: leis físicas e químicas.',
+    text: `A panela de pressão tem uma tampa com borracha de vedação e uma válvula que só deixa o vapor sair quando a pressão interna fica bem maior que a do ambiente. Com ela, um feijão que levaria cerca de 2 horas para cozinhar em panela comum fica pronto em uns 30 minutos.
+      A panela de pressão cozinha mais rápido porque`,
+    opts: ['diminui a pressão interna, o que eleva o PE da água.', 'aumenta a pressão interna, o que reduz o PE da água.', 'mantém o PE em 100 °C, mas a água ferve mais depressa.', 'aumenta a temperatura da chama, por estar vedada.', 'aumenta a pressão interna, o que eleva o PE da água.'],
+    ans: 4,
+    hint: 'O que acontece com a pressão dentro de uma panela fechada cheia de vapor? E como a pressão sobre o líquido muda a temperatura em que ele ferve?',
+    steps: [
+      ['Pressão dentro da panela', 'O vapor fica preso pela tampa vedada: a pressão interna fica maior que a atmosférica.'],
+      ['Pressão e PE', 'Mais pressão sobre o líquido = maior ponto de ebulição. A água só ferve acima de 100 °C (perto de 120 °C).'],
+      ['Resposta', 'O alimento cozinha numa água mais quente, por isso mais rápido: <span class="hl">aumenta a pressão interna, o que eleva o PE da água</span>.']
+    ],
+    alt: 'É o contrário do que acontece no alto das montanhas: lá a pressão é menor e a água ferve abaixo de 100 °C. A panela de pressão "leva o fogão para baixo do nível do mar".',
+    warn: erros([
+      ['diminui a pressão interna:', 'a vedação prende o vapor e faz a pressão subir; pressão menor ainda reduziria o PE.'],
+      ['reduz o PE da água:', 'acertou que a pressão aumenta, mas inverteu o efeito: mais pressão, PE maior.'],
+      ['mantém o PE em 100 °C:', 'o PE de 100 °C só vale para 1 atm; na panela a pressão é maior.'],
+      ['aumenta a temperatura da chama:', 'a chama é a mesma das duas panelas; a diferença está dentro da panela.']
+    ])
+  },
+  {
+    nivel: 'intermediário',
+    mod: 'Inédita. Leitura de gráfico de PE × altitude (valores aproximados da literatura). H17/H21.',
+    text: `O gráfico mostra, de forma aproximada, a temperatura em que a água ferve em panela aberta conforme a altitude do local.
+      ${FIG_ALTITUDE}
+      Um alpinista acampado a 3 000 m de altitude coloca água para ferver em uma panela aberta. Quando a água estiver fervendo, sua temperatura será de, aproximadamente,`,
+    opts: ['87 °C.', '90 °C.', '97 °C.', '100 °C.', '110 °C.'],
+    ans: 1,
+    hint: 'Localize 3 000 m no eixo horizontal, suba até a curva e leia o valor no eixo vertical.',
+    steps: [
+      ['Leitura', 'No eixo da altitude, 3 000 m. Subindo até a curva, ela cruza a linha de <b>90 °C</b>.'],
+      ['Interpretação', 'Em altitude maior, a pressão do ar é menor e o PE da água diminui.'],
+      ['Resposta', '<span class="hl">90 °C</span>']
+    ],
+    alt: 'Pelo gráfico, o PE cai cerca de 3 °C a cada 1 000 m. Isso já permite estimar: 3 000 m dá uns 9 a 10 °C a menos que ao nível do mar.',
+    warn: erros([
+      ['87 °C:', 'leu o valor de 4 000 m, uma linha da grade à direita.'],
+      ['97 °C:', 'leu o valor de 1 000 m, perto do começo da curva.'],
+      ['100 °C:', 'ignorou o gráfico e usou o PE ao nível do mar.'],
+      ['110 °C:', 'achou que, quanto mais alto, maior o PE; a curva é decrescente.']
+    ])
+  },
+  {
+    nivel: 'intermediário',
+    mod: 'Inédita. Aula 01 (gráficos de misturas, ENEM 2020): substância pura × mistura comum. H17/H24.',
+    text: `Um técnico aqueceu, desde o estado sólido, duas amostras incolores: uma de água destilada e outra de água do mar. Os esboços das curvas de aquecimento obtidas estão abaixo.
+      ${FIG_AMOSTRA1}${FIG_AMOSTRA2}
+      Com base nas curvas, a água destilada é a amostra`,
+    opts: ['2, porque sua temperatura continua subindo nas mudanças.', '1, porque ferve a uma temperatura mais alta.', '2, porque muda de estado mais devagar.', '1, porque muda de estado a temperatura constante.', '1, porque demora mais para começar a ferver.'],
+    ans: 3,
+    hint: 'Uma substância pura e uma mistura se comportam de forma diferente durante a fusão e a ebulição. Em qual curva a temperatura para de subir nesses trechos?',
+    steps: [
+      ['Substância pura', 'A água destilada é uma substância pura: funde e ferve a temperatura constante. Isso aparece como <b>patamares horizontais</b>.'],
+      ['Mistura comum', 'A água do mar é água com sais dissolvidos: durante as mudanças de estado, a temperatura continua subindo.'],
+      ['Resposta', 'Patamares horizontais aparecem na amostra 1: <span class="hl">1, porque muda de estado a temperatura constante</span>.']
+    ],
+    alt: 'Os patamares servem como teste de pureza: se a temperatura não fica parada durante a fusão ou a ebulição, há outra substância misturada.',
+    warn: erros([
+      ['2, temperatura continua subindo:', 'esse é justamente o comportamento de uma mistura, como a água do mar.'],
+      ['1, ferve mais alto:', 'acertou a amostra, mas os esboços não têm escala de temperatura para comparar; o critério é o patamar.'],
+      ['2, muda de estado mais devagar:', 'a rapidez não define pureza; o que define é a temperatura ficar ou não constante.'],
+      ['1, demora mais para ferver:', 'acertou a amostra, mas o tempo depende da quantidade e da fonte de calor, não da pureza.']
+    ])
+  },
+  {
+    nivel: 'intermediário',
+    mod: 'Inédita. Sublimação do gelo seco e condensação do vapor de água do ar (aula 01: mudanças de estado). H3: senso comum × ciência.',
+    text: `Em shows e festas, a "fumaça" branca que cobre o palco costuma ser produzida colocando gelo seco em água morna. O gelo seco é gás carbônico (${qf('CO2')}) sólido, que passa diretamente para o estado gasoso a −78 °C, à pressão ambiente. O gás carbônico é incolor.
+      A névoa branca que se vê é formada por`,
+    opts: ['gotículas de água do ar, condensadas pelo frio.', 'gás carbônico, que fica visível ao sair do gelo.', 'vapor do gelo seco que volta a ficar sólido.', 'fumaça liberada pela queima do gelo seco.', 'água do gelo seco evaporando da superfície.'],
+    ans: 0,
+    hint: 'O texto diz que o gás carbônico é incolor. Então, o que pode ficar visível? O que acontece com o vapor de água de um ambiente quando ele é muito resfriado?',
+    steps: [
+      ['O gelo seco', 'O gelo seco sublima (sólido → gás) e libera gás carbônico muito frio, que é incolor.'],
+      ['O vapor de água', 'Esse gás gelado resfria o ar e o vapor de água que sobe da água morna. O vapor perde energia e <b>condensa</b> em gotículas minúsculas.'],
+      ['Resposta', 'O que se vê são <span class="hl">gotículas de água do ar, condensadas pelo frio</span>.']
+    ],
+    alt: 'Gás não é visível; nuvem também não é gás: é água líquida em gotinhas. O mesmo vale para a "fumacinha" da chaleira e para o hálito num dia frio.',
+    warn: erros([
+      ['gás carbônico visível:', 'o texto diz que o gás carbônico é incolor; gás, em geral, não se vê.'],
+      ['vapor que volta a ficar sólido:', 'isso seria ressublimação; se acontecesse, formaria gelo seco de novo, não uma névoa.'],
+      ['queima do gelo seco:', 'não há combustão: o gelo seco só muda de estado.'],
+      ['água do gelo seco evaporando:', 'gelo seco não é água congelada: é gás carbônico sólido.']
+    ])
+  },
+  {
+    nivel: 'intermediário',
+    mod: 'Inédita. Mudanças de estado com absorção de energia (aula 01). H21.',
+    text: `Antes de uma injeção, a enfermeira passa um algodão com álcool na pele do paciente, que logo sente o local mais frio, mesmo estando o álcool à temperatura ambiente. Em poucos segundos, a pele fica seca.
+      A sensação de frio acontece porque o álcool`,
+    opts: ['condensa sobre a pele, liberando energia.', 'evapora e libera energia para o ambiente.', 'evapora, absorvendo energia da pele.', 'está mais frio que a pele desde o início.', 'sublima, absorvendo energia da pele.'],
+    ans: 2,
+    hint: 'O álcool some da pele: que mudança de estado é essa? Para acontecer, ela precisa receber ou liberar energia, e de onde vem essa energia?',
+    steps: [
+      ['A mudança de estado', 'O álcool passa de líquido para gás na superfície da pele: é uma <b>evaporação</b>.'],
+      ['Energia', 'Vaporizar exige energia: o álcool <b>absorve</b> calor. Ele retira essa energia da pele.'],
+      ['Resposta', 'A pele perde energia e esfria: <span class="hl">evapora, absorvendo energia da pele</span>.']
+    ],
+    alt: 'O suor funciona do mesmo jeito: a evaporação da água da pele retira calor do corpo. O álcool parece "mais gelado" porque evapora mais depressa que a água.',
+    warn: erros([
+      ['condensa:', 'condensar é gás → líquido; o álcool está fazendo o contrário, sumindo da pele.'],
+      ['evapora e libera energia:', 'acertou a mudança, mas vaporizar absorve energia; liberar aqueceria a pele.'],
+      ['está mais frio desde o início:', 'o texto diz que o álcool está à temperatura ambiente.'],
+      ['sublima:', 'sublimação é sólido → gás; o álcool está líquido.']
+    ])
+  },
+  {
+    nivel: 'intermediário',
+    mod: 'Inédita. Aula 01 (estado físico × medidas: no gás, o volume depende da pressão). Densidade como conceito. H17/H21.',
+    text: `Um estudante tampou a ponta de uma seringa cheia de ar e empurrou o êmbolo até a metade, sem deixar nenhum ar sair. O modelo de partículas da figura representa o ar antes e depois.
+      ${FIG_SERINGA}
+      Em relação ao ar de antes, o ar de depois tem`,
+    opts: ['massa maior, volume menor e densidade maior.', 'massa igual, volume menor e densidade maior.', 'massa menor, volume igual e densidade menor.', 'massa igual, volume maior e densidade menor.', 'massa menor, volume menor e densidade igual.'],
+    ans: 1,
+    hint: 'Conte as partículas nos dois desenhos. Se nada saiu, o que muda é só o espaço que elas ocupam. O que isso faz com a densidade?',
+    steps: [
+      ['Massa', 'A ponta está tampada e as partículas são as mesmas 8: a massa <b>não muda</b>.'],
+      ['Volume', 'O êmbolo foi empurrado: o gás ocupa <b>menos espaço</b>. Gases podem ser comprimidos porque as partículas estão afastadas.'],
+      ['Densidade e resposta', 'Mesma massa em volume menor: densidade <b>maior</b>. Resposta: <span class="hl">massa igual, volume menor e densidade maior</span>.']
+    ],
+    alt: 'É o que acontece num cilindro de mergulho ou num botijão: muito gás comprimido num espaço pequeno, com densidade bem maior que a do ar livre.',
+    warn: erros([
+      ['massa maior:', 'nenhum ar entrou na seringa; o número de partículas é o mesmo.'],
+      ['massa menor, volume igual:', 'nada saiu e o volume diminuiu, como mostra o êmbolo.'],
+      ['volume maior:', 'empurrar o êmbolo diminui o espaço do gás.'],
+      ['densidade igual:', 'com a mesma massa num volume menor, a densidade aumenta; e a massa não diminuiu.']
+    ])
+  }
+];
+
+/* ---------- Propriedades da matéria · Lista 3 (só questões avançadas, padrão ENEM) ---------- */
+const Q_MAT3 = [
+  {
+    nivel: 'avançado',
+    mod: 'Inédita. Escolha de líquido termométrico por PF e PE (aula 01). Valores de PF/PE da literatura, arredondados; etanol com o valor da aula. H18.',
+    text: `Uma estação de pesquisa precisa de termômetros de líquido em vidro capazes de medir temperaturas de −60 °C a 70 °C. Para funcionar, o líquido do termômetro deve permanecer líquido em toda essa faixa. A tabela traz o ponto de fusão (PF) e o ponto de ebulição (PE) de cinco substâncias a 1 atm.
+      ${tabela(['Substância', 'PF (°C)', 'PE (°C)'], [['mercúrio', '−39', '357'], ['etanol', '−115', '78'], ['acetona', '−95', '56'], ['água', '0', '100'], ['glicerina', '18', '290']])}
+      A substância adequada para esses termômetros é o(a)`,
+    opts: ['mercúrio.', 'etanol.', 'acetona.', 'água.', 'glicerina.'],
+    ans: 1,
+    hint: 'São duas condições ao mesmo tempo: não pode solidificar no frio mais intenso da faixa nem ferver no calor máximo. Qual temperatura você compara com o PF, e qual com o PE?',
+    steps: [
+      ['As duas condições', 'Não solidificar a −60 °C: PF abaixo de −60 °C. Não ferver a 70 °C: PE acima de 70 °C.'],
+      ['Testando o PF', 'PF abaixo de −60 °C: só etanol (−115 °C) e acetona (−95 °C). Mercúrio, água e glicerina solidificariam.'],
+      ['Testando o PE e resposta', 'Acetona ferve a 56 °C, antes de 70 °C. Etanol só ferve a 78 °C.<div class="eq"><span class="hl">etanol</span></div>']
+    ],
+    alt: 'Desenhe a faixa de −60 °C a 70 °C e, para cada substância, a faixa entre PF e PE. A substância serve se a faixa dela "cobrir" a do termômetro inteira. É por isso que termômetros de regiões muito frias usam álcool colorido, e não mercúrio.',
+    warn: erros([
+      ['mercúrio:', 'é o líquido de termômetro mais conhecido, mas solidifica a −39 °C, antes de chegar a −60 °C.'],
+      ['acetona:', 'testou só o PF; a acetona ferveria a 56 °C, antes do máximo da faixa.'],
+      ['água:', 'congelaria já a 0 °C, bem dentro da faixa de medida.'],
+      ['glicerina:', 'testou só o PE (290 °C); ela é sólida abaixo de 18 °C.']
+    ])
+  },
+  {
+    nivel: 'avançado',
+    mod: 'Inédita. Propriedade específica (PF) × quantidade de amostra, a partir de duas curvas de aquecimento. Dados fictícios. H17/H24.',
+    text: `Em um laboratório, duas amostras de um mesmo sólido puro, uma de 100 g e outra de 200 g, foram aquecidas separadamente pela mesma fonte de calor, à pressão de 1 atm. As curvas obtidas, com dados fictícios, estão no gráfico: linha contínua para 100 g e linha tracejada para 200 g.
+      ${FIG_DUAS_MASSAS}
+      A comparação entre as curvas permite concluir que`,
+    opts: ['a temperatura de fusão depende da massa, pois o patamar de 200 g dura mais.', 'as amostras são de substâncias diferentes, pois os patamares têm durações diferentes.', 'a amostra de 200 g funde a uma temperatura maior, pois precisa de mais energia.', 'o PF não depende da massa da amostra, mas o tempo de fusão depende.', 'nem o PF nem o tempo de fusão dependem da massa da amostra aquecida.'],
+    ans: 3,
+    hint: 'Olhe separadamente para a altura dos patamares (temperatura) e para o comprimento deles (tempo). Qual dessas duas coisas mudou de uma amostra para a outra?',
+    steps: [
+      ['Altura do patamar', 'Os dois patamares estão na mesma temperatura, 80 °C: o PF é o mesmo para 100 g e para 200 g.'],
+      ['Comprimento do patamar', 'O patamar de 100 g vai de 2 a 5 min (3 min); o de 200 g, de 4 a 10 min (6 min). Mais massa exige mais energia para fundir tudo, e a mesma fonte demora mais.'],
+      ['Resposta', '<span class="hl">o PF não depende da massa da amostra, mas o tempo de fusão depende</span>']
+    ],
+    alt: 'O PF é uma <b>propriedade específica</b>: identifica a substância, não importa a quantidade. Massa, volume e tempo de aquecimento são <b>propriedades gerais</b> ou dependem da quantidade. Por isso o PF serve para reconhecer uma substância e a massa não.',
+    warn: erros([
+      ['a temperatura de fusão depende da massa:', 'confundiu a duração do patamar com a temperatura dele; a altura é a mesma.'],
+      ['substâncias diferentes:', 'substâncias diferentes teriam patamares em temperaturas diferentes; aqui a diferença é só no tempo.'],
+      ['funde a uma temperatura maior:', 'precisar de mais energia aumenta o tempo, não a temperatura do patamar.'],
+      ['nem o PF nem o tempo dependem:', 'acertou o PF, mas o gráfico mostra o patamar de 200 g com o dobro da duração.']
+    ])
+  },
+  {
+    nivel: 'avançado',
+    mod: 'Inédita. Inspirada no ENEM 2020 (teste de densidade de moedas). Teste do âmbar em água salgada, com intervalo de densidade e sem cálculo. H7/H18.',
+    text: `O âmbar é uma resina fóssil usada em joias, e tem densidade entre 1,05 e 1,10 g/mL. Para identificar imitações, um joalheiro coloca cada peça em água pura (1,00 g/mL) e depois em água saturada com sal de cozinha (cerca de 1,20 g/mL). Os resultados para três peças estão no quadro.
+      ${FIG_AMBAR}
+      Pode ser de âmbar verdadeiro a amostra`,
+    opts: ['2, pois sua densidade fica entre 1,00 e 1,20 g/mL.', '1, pois flutua nos dois líquidos, como o âmbar leve.', '3, pois afunda nos dois, sendo a mais densa e pura.', '2, pois sua densidade é maior que a da água com sal.', '1, pois sua densidade é menor que a da água pura.'],
+    ans: 0,
+    hint: 'Cada resultado diz se a peça é mais ou menos densa que um líquido. Juntando os dois testes, entre quais valores fica a densidade de cada amostra?',
+    steps: [
+      ['Amostra 1', 'Flutua na água pura: densidade menor que 1,00 g/mL. Fora da faixa do âmbar.'],
+      ['Amostra 3', 'Afunda até na água com sal: densidade maior que 1,20 g/mL (vidro, por exemplo). Fora da faixa.'],
+      ['Amostra 2 e resposta', 'Afunda na água pura (> 1,00) e flutua na água com sal (< 1,20): densidade entre 1,00 e 1,20 g/mL, onde está o âmbar (1,05 a 1,10).<div class="eq"><span class="hl">amostra 2</span></div>']
+    ],
+    alt: 'O teste não prova que a peça é âmbar: só mostra que a densidade é compatível. Alguns plásticos também ficam nessa faixa. Por isso o texto pergunta qual "pode ser" âmbar; para ter certeza, outros testes são necessários.',
+    warn: erros([
+      ['1, flutua nos dois:', 'flutuar na água pura significa densidade menor que 1,00 g/mL, abaixo da faixa do âmbar.'],
+      ['3, a mais densa e pura:', 'afundar nos dois mostra densidade acima de 1,20 g/mL; densidade alta não indica pureza.'],
+      ['2, maior que a da água com sal:', 'acertou a amostra, mas inverteu: ela flutua na água com sal, então é menos densa que ela.'],
+      ['1, menor que a da água pura:', 'a frase vale para a amostra 1, mas o âmbar é mais denso que a água pura.']
+    ])
+  },
+  {
+    nivel: 'avançado',
+    mod: 'Inédita. Combina dois efeitos sobre o PE: altitude e panela de pressão (aula 01). H21.',
+    text: `Uma rede de restaurantes quer padronizar o tempo de cozimento do feijão em suas unidades. Foram comparadas três situações, sempre com a água já fervendo: na situação 1, panela aberta em Santos, no litoral; na situação 2, panela de pressão em Santos; na situação 3, panela aberta em La Paz, a cerca de 3 600 m de altitude.
+      Colocando as situações em ordem decrescente de temperatura da água fervente, obtém-se:`,
+    opts: ['1, 2 e 3.', '3, 1 e 2.', '2, 3 e 1.', '1, 3 e 2.', '2, 1 e 3.'],
+    ans: 4,
+    hint: 'Para cada situação, pergunte: a pressão sobre a água é maior, igual ou menor que 1 atm? Depois lembre como a pressão muda o ponto de ebulição.',
+    steps: [
+      ['Situação 1', 'Panela aberta ao nível do mar: pressão de cerca de 1 atm, água fervendo a cerca de 100 °C.'],
+      ['Situações 2 e 3', 'Panela de pressão: pressão interna maior que 1 atm, PE acima de 100 °C. La Paz: pressão atmosférica menor que 1 atm, PE abaixo de 100 °C.'],
+      ['Resposta', 'Maior pressão, maior PE:<div class="eq"><span class="hl">2, 1 e 3</span></div>']
+    ],
+    alt: 'O tempo de cozimento segue a ordem contrária: quanto mais quente a água fervente, mais rápido o feijão cozinha. A unidade de La Paz é a que mais ganha usando panela de pressão.',
+    warn: erros([
+      ['1, 2 e 3:', 'achou que a panela de pressão só acelera o aquecimento, sem mudar o PE; ela aumenta o PE.'],
+      ['3, 1 e 2:', 'inverteu tudo: em La Paz a pressão é menor, e por isso a água ferve mais fria.'],
+      ['2, 3 e 1:', 'acertou a panela de pressão, mas achou que a altitude aumenta o PE.'],
+      ['1, 3 e 2:', 'achou que a pressão maior da panela de pressão diminui o PE.']
+    ])
+  },
+  {
+    nivel: 'avançado',
+    mod: 'Inédita. Aula 01 (gráficos de misturas: eutética × azeotrópica, ENEM 2020). Mistura Y com dados fictícios. H17/H24.',
+    text: `O álcool 96 °GL, vendido em farmácias, é uma mistura de etanol e água que não pode ser purificada por destilação comum. Uma mistura Y, com comportamento semelhante, foi aquecida desde o estado sólido. O gráfico mostra a curva obtida, com dados fictícios.
+      ${FIG_MISTURA_Y}
+      A mistura Y é classificada como`,
+    opts: ['substância pura, pois tem patamar na ebulição.', 'mistura comum, pois a fusão ocorre com variação de temperatura.', 'mistura azeotrópica, pois só ferve a temperatura constante.', 'mistura eutética, pois só ferve a temperatura constante.', 'mistura eutética, pois funde com variação de temperatura.'],
+    ans: 2,
+    hint: 'Analise as duas mudanças de estado separadamente. Em qual delas a temperatura fica constante? Que nome recebe a mistura que tem esse comportamento?',
+    steps: [
+      ['Fusão', 'Entre 2 e 4 min, a temperatura sobe de −20 °C para −12 °C durante a fusão: não há patamar.'],
+      ['Ebulição', 'Entre 8 e 11 min, a temperatura fica constante em 78 °C: há patamar.'],
+      ['Classificação', 'Fusão com variação e ebulição constante caracterizam a <span class="hl">mistura azeotrópica</span>. Na eutética é o contrário: fusão constante e ebulição com variação.']
+    ],
+    alt: 'Como o azeótropo ferve a temperatura constante, o vapor sai com a mesma composição do líquido: destilar não separa os componentes. É o motivo de o álcool 96 °GL não chegar a 100% por destilação simples.',
+    warn: erros([
+      ['substância pura:', 'uma substância pura teria patamar também na fusão; aqui a fusão acontece com a temperatura subindo.'],
+      ['mistura comum:', 'acertou a fusão, mas uma mistura comum também teria a ebulição com variação; aqui ela é constante.'],
+      ['eutética, ferve a temperatura constante:', 'trocou os nomes: a eutética tem a fusão constante, não a ebulição.'],
+      ['eutética, funde com variação:', 'na mistura eutética a fusão é que fica constante.']
+    ])
+  },
+  {
+    nivel: 'avançado',
+    mod: 'Inédita. Evaporação × ebulição e fator de superfície, a partir de gráfico com duas curvas. Dados fictícios. H17/H19.',
+    text: `Para testar o que acelera a secagem de materiais, um estudante colocou 100 g de água em um prato raso e largo (recipiente 1) e 100 g de água em um copo estreito (recipiente 2), deixando os dois na mesma sala, a 25 °C. A massa de água em cada recipiente foi medida ao longo de 6 horas, com dados fictícios: linha contínua para o recipiente 1 e linha tracejada para o recipiente 2.
+      ${FIG_EVAP}
+      Os dados indicam que a água passou para o estado gasoso por`,
+    opts: ['ebulição, favorecida pela maior área de contato com o ar.', 'evaporação, favorecida pela maior área de contato com o ar.', 'ebulição, favorecida pela temperatura mais alta do recipiente 1.', 'evaporação, favorecida pela temperatura mais alta do recipiente 1.', 'ebulição, favorecida pela menor pressão sobre o recipiente 1.'],
+    ans: 1,
+    hint: 'A 25 °C, a água está fervendo? E, se os dois recipientes estão na mesma sala, com a mesma massa de água, o que é diferente entre eles?',
+    steps: [
+      ['Qual vaporização', 'A 25 °C, muito abaixo do PE da água, não há ebulição. A água sai aos poucos, pela superfície: é <b>evaporação</b>.'],
+      ['Lendo as curvas', 'Em 6 h, o recipiente 1 perdeu 60 g e o recipiente 2, só 10 g.'],
+      ['O que explica', 'Temperatura, pressão e massa inicial são iguais. A diferença é a <b>área exposta ao ar</b>, maior no prato.<div class="eq"><span class="hl">evaporação, pela maior área</span></div>']
+    ],
+    alt: 'A evaporação acontece só na superfície do líquido: mais área, mais partículas conseguem escapar ao mesmo tempo. Por isso estender a roupa aberta seca mais rápido do que deixá-la embolada.',
+    warn: erros([
+      ['ebulição, pela maior área:', 'acertou o fator, mas a 25 °C a água não ferve; ela evapora.'],
+      ['ebulição, temperatura mais alta:', 'a água não ferve a 25 °C, e os dois recipientes estão na mesma sala.'],
+      ['evaporação, temperatura mais alta:', 'acertou o processo, mas a temperatura é a mesma nos dois recipientes.'],
+      ['ebulição, menor pressão:', 'os dois estão sob a mesma pressão atmosférica, e não há ebulição a 25 °C.']
+    ])
+  },
+  {
+    nivel: 'avançado',
+    mod: 'Inédita. Gelo menos denso que a água líquida (aula 01: gelo 0,92 g/mL) e o congelamento de lagos. H18/H21.',
+    text: `Em regiões de inverno rigoroso, a superfície de lagos chega a congelar, mas peixes e outros organismos continuam vivos na água abaixo do gelo durante meses. O gelo tem densidade de cerca de 0,92 g/mL, e a água líquida, de cerca de 1,00 g/mL. Além disso, o gelo conduz mal o calor.
+      A sobrevivência desses organismos é possível porque`,
+    opts: ['o gelo, mais denso, afunda e protege o fundo do lago.', 'a água do fundo congela primeiro, por estar mais fria.', 'o gelo forma uma camada no fundo, isolando a água acima.', 'a água congela por inteiro, mas os peixes resistem ao gelo.', 'o gelo, menos denso, flutua e isola a água abaixo dele.'],
+    ans: 4,
+    hint: 'Compare as duas densidades do texto: onde o gelo fica, em cima ou embaixo? E qual é o efeito de uma camada que conduz mal o calor?',
+    steps: [
+      ['Onde fica o gelo', 'Gelo (0,92) é menos denso que a água líquida (1,00): ele flutua e forma uma camada na superfície.'],
+      ['Isolamento', 'O gelo conduz mal o calor: a camada de cima dificulta a perda de energia da água de baixo, que continua líquida.'],
+      ['Resposta', '<span class="hl">o gelo, menos denso, flutua e isola a água abaixo dele</span>']
+    ],
+    alt: 'Se o gelo fosse mais denso que a água, como acontece com a maioria dos sólidos em relação aos seus líquidos, ele afundaria, e o lago iria congelando de baixo para cima até ficar todo sólido. A água é uma exceção importante para a vida.',
+    warn: erros([
+      ['gelo mais denso:', 'inverteu as densidades do texto: 0,92 é menor que 1,00, então o gelo flutua.'],
+      ['a água do fundo congela primeiro:', 'o gelo que se forma sobe; o congelamento fica na superfície.'],
+      ['camada no fundo:', 'gelo menos denso não fica no fundo; e a água acima dele estaria exposta ao frio.'],
+      ['congela por inteiro:', 'o lago não congela todo justamente porque o gelo de cima isola a água de baixo.']
+    ])
+  },
+  {
+    nivel: 'avançado',
+    mod: 'Inédita. Inspirada no ENEM 2020 (derramamento de petróleo, aula 01). Óleo pesado com densidade hipotética entre a da água doce e a da água do mar (aula: 1,00 e 1,03). H18/H27.',
+    text: `Barreiras flutuantes, que cercam a mancha, e equipamentos que recolhem o óleo da superfície são as técnicas mais usadas em derramamentos. Considere um tipo hipotético de óleo combustível pesado com densidade de 1,01 g/mL, que não se mistura com a água. A água doce de um rio tem densidade de cerca de 1,00 g/mL, e a água do mar, de cerca de 1,03 g/mL.
+      Em um derramamento desse óleo, essas técnicas de contenção funcionam`,
+    opts: ['no mar, mas falham no rio, onde o óleo afunda.', 'no rio, mas falham no mar, onde o óleo afunda.', 'nos dois ambientes, pois todo óleo flutua na água.', 'nos dois, pois o óleo não se mistura com a água.', 'em nenhum dos dois, pois o óleo afunda em ambos.'],
+    ans: 0,
+    hint: 'As técnicas só funcionam se o óleo ficar na superfície. Compare 1,01 g/mL com a densidade de cada tipo de água.',
+    steps: [
+      ['No mar', 'Óleo (1,01) menos denso que a água do mar (1,03): flutua. Barreiras e recolhimento na superfície funcionam.'],
+      ['No rio', 'Óleo (1,01) mais denso que a água doce (1,00): afunda. A mancha vai para o fundo e as técnicas de superfície não alcançam o óleo.'],
+      ['Resposta', '<span class="hl">no mar, mas falham no rio, onde o óleo afunda</span>']
+    ],
+    alt: 'Os sais dissolvidos aumentam a densidade da água do mar. Por isso é mais fácil boiar no mar que na piscina, e por isso um material com densidade intermediária pode boiar num e afundar no outro.',
+    warn: erros([
+      ['no rio, mas falham no mar:', 'inverteu as densidades das águas: a do mar, com sais, é a mais densa.'],
+      ['todo óleo flutua:', 'generalizou "óleo é menos denso que a água"; este óleo pesado é mais denso que a água doce.'],
+      ['o óleo não se mistura:', 'não se misturar não garante ficar em cima: no rio o óleo forma uma camada no fundo.'],
+      ['afunda em ambos:', 'no mar, 1,01 é menor que 1,03: o óleo flutua.']
+    ])
+  },
+  {
+    nivel: 'avançado',
+    mod: 'Inédita. Gráfico de PE da água × pressão (valores aproximados da literatura), combinando pressão externa e panela de pressão. H17/H21.',
+    text: `Em um acampamento de pesquisa a cerca de 5 500 m de altitude, a pressão atmosférica é de aproximadamente 0,5 atm. Os pesquisadores usam uma panela de pressão cuja válvula mantém a pressão interna 1,0 atm acima da pressão do ambiente. O gráfico mostra, de forma aproximada, o ponto de ebulição da água em função da pressão.
+      ${FIG_PRESSAO}
+      No acampamento, a água fervendo dentro dessa panela de pressão está a cerca de`,
+    opts: ['81 °C.', '100 °C.', '111 °C.', '120 °C.', '243 °C.'],
+    ans: 2,
+    hint: 'Primeiro descubra a pressão dentro da panela, somando o que a válvula acrescenta à pressão do lugar. Depois leia no gráfico.',
+    steps: [
+      ['Pressão dentro da panela', '<div class="eq">0,5 atm + 1,0 atm = 1,5 atm</div>'],
+      ['Leitura no gráfico', 'Em 1,5 atm, a curva está em 111 °C.'],
+      ['Resposta', '<span class="hl">111 °C</span>, acima até da água fervendo em panela aberta ao nível do mar.']
+    ],
+    alt: 'Note que a curva não é uma reta: dobrar a pressão de 1 para 2 atm não dobra o PE, só leva de 100 °C a 120 °C. Por isso não dá para usar proporção direta entre pressão e PE.',
+    warn: erros([
+      ['81 °C:', 'leu o PE na pressão do ambiente (0,5 atm), como se a panela estivesse aberta.'],
+      ['100 °C:', 'usou só o acréscimo da válvula (1,0 atm) como se fosse a pressão total.'],
+      ['120 °C:', 'somou o 1,0 atm da válvula à pressão do nível do mar (1 atm), e não à do acampamento.'],
+      ['243 °C:', 'supôs proporção direta: pressão 3 vezes maior que a do lugar, temperatura 3 vezes maior (3 × 81).']
+    ])
+  },
+  {
+    nivel: 'avançado',
+    mod: 'Inédita. PF como critério de pureza e identidade em controle de qualidade (aula 01: substância pura × mistura). PF do ácido acetilsalicílico ≈ 135 °C (literatura). H7/H24.',
+    text: `Em uma indústria farmacêutica, cada lote de ácido acetilsalicílico (AAS) só é aprovado se o material for AAS puro. Sabe-se que o AAS puro funde a cerca de 135 °C, a temperatura constante, e que impurezas fazem a fusão começar abaixo desse valor e acontecer com a temperatura variando. Quatro lotes foram analisados.
+      ${tabela(['Lote', 'Como ocorreu a fusão'], [['1', 'a 135 °C, temperatura constante'], ['2', 'entre 128 °C e 133 °C'], ['3', 'a 135 °C, temperatura constante'], ['4', 'a 131 °C, temperatura constante']], true)}
+      Devem ser aprovados`,
+    opts: ['os lotes 2 e 4.', 'os lotes 1, 2 e 3.', 'os lotes 1, 2, 3 e 4.', 'os lotes 1 e 3.', 'os lotes 1, 3 e 4.'],
+    ans: 3,
+    hint: 'São dois critérios juntos: a temperatura fica constante durante a fusão? E o valor é o do AAS?',
+    steps: [
+      ['Lote 2', 'Funde com a temperatura variando e abaixo de 135 °C: tem impurezas. Reprovado.'],
+      ['Lote 4', 'Funde a temperatura constante, então parece puro, mas a 131 °C: é outra substância, não AAS. Reprovado.'],
+      ['Lotes 1 e 3 e resposta', 'Fusão constante a 135 °C: AAS puro.<div class="eq"><span class="hl">os lotes 1 e 3</span></div>']
+    ],
+    alt: 'O PF responde a duas perguntas de uma vez: "é puro?" (patamar constante) e "é a substância certa?" (o valor do patamar). Um lote pode passar na primeira e falhar na segunda, como o lote 4.',
+    warn: erros([
+      ['2 e 4:', 'inverteu o critério, como se fundir abaixo de 135 °C indicasse maior pureza.'],
+      ['1, 2 e 3:', 'aceitou o lote 2 por fundir perto de 135 °C, sem ver que a temperatura variou.'],
+      ['1, 2, 3 e 4:', 'aprovou tudo, sem usar o PF como critério de pureza nem de identidade.'],
+      ['1, 3 e 4:', 'olhou só se a temperatura ficou constante e esqueceu de conferir o valor de 135 °C.']
+    ])
+  }
+];
+
 /* ===== Configuração do app: turma, temas e listas =====
    É o único arquivo que muda a cada lista nova (além do arquivo da lista em fonte/listas/).
    Para incluir uma lista: crie fonte/listas/<tema>-<n>.js com TOOLS_... e Q_... e acrescente um item em "listas" do tema.
@@ -548,7 +1347,30 @@ const SITE = {
   decoHome: 'vidraria',                 // desenho do cabeçalho da tela inicial: vidraria, molecula, tabela, capelo
   textoHome: 'Aqui ficam as listas de Química do grupo. Escolha um tema e depois a lista. Cada lista mostra uma questão por vez, do nível básico ao avançado, com dica e resolução detalhada logo depois de responder.',
   notaHome: 'Novas listas entram aqui ao longo do ano.',
-  temas: []
+  temas: [
+    {
+      id: 'materia', ico: 'M', nome: 'Propriedades da matéria', curto: 'Matéria',
+      cls: 'th-lab', estilo: 'onda', deco: 'vidraria',
+      resumo: 'Massa, volume, densidade, estados físicos, mudanças de estado, ponto de fusão e de ebulição.',
+      listas: [
+        { id: 'lista-1', key: 'fqenem-materia-1-v1', num: 1,
+          titulo: 'matéria: nível básico',
+          resumo: 'Modelos de partículas, nomes das mudanças de estado, massa × volume, afunda ou flutua, PF e PE.',
+          intro: 'Dez questões básicas, para firmar a base. Na caixa de ferramentas estão as densidades e os PF e PE que você vai usar.',
+          tools: TOOLS_MAT, Q: Q_MAT1 },
+        { id: 'lista-2', key: 'fqenem-materia-2-v1', num: 2,
+          titulo: 'matéria: nível intermediário',
+          resumo: 'Curvas de aquecimento, comparação de densidades, separação por flutuação, pressão e ebulição.',
+          intro: 'Dez questões intermediárias, com mais gráficos e comparações. Faça depois da lista básica.',
+          tools: TOOLS_MAT, Q: Q_MAT2 },
+        { id: 'lista-3', key: 'fqenem-materia-3-v1', num: 3,
+          titulo: 'matéria: nível avançado',
+          resumo: 'Escolha de materiais por PF e PE, testes de densidade, misturas azeotrópicas e controle de qualidade.',
+          intro: 'Dez questões avançadas, que juntam duas ou mais ideias. Leia os dados com calma: quase sempre há duas condições ao mesmo tempo.',
+          tools: TOOLS_MAT, Q: Q_MAT3 }
+      ]
+    }
+  ]
 };
 
 /* ===== Registro dos alunos (preencher ao publicar) ===== */

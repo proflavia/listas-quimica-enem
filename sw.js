@@ -1,6 +1,6 @@
 /* Funciona sem internet: guarda o app no celular.
    A VERSAO é trocada sozinha pelo montar.py a cada montagem. */
-const VERSAO = 'app-bcb66a17';
+const VERSAO = 'app-6484410d';
 const BASE = ['./', './index.html', './manifest.webmanifest', './icons/icon-192.png', './icons/icon-512.png', './icons/maskable-512.png', './icons/apple-touch-icon.png', './icons/favicon.png', './icons/logo-fq.png', './fonts/archivo-latin-wdth-normal.woff2', './fonts/montserrat-latin-wght-normal.woff2'];
 
 self.addEventListener('install', e => {

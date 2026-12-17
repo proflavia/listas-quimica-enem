@@ -6,5 +6,30 @@
  "turmas": [
   "Fórmula Química 2027"
  ],
- "listas": []
+ "listas": [
+  {
+   "tema": "Propriedades da matéria",
+   "curto": "Matéria",
+   "lista": "Lista 1",
+   "titulo": "matéria: nível básico",
+   "rota": "#/materia/lista-1",
+   "questoes": 10
+  },
+  {
+   "tema": "Propriedades da matéria",
+   "curto": "Matéria",
+   "lista": "Lista 2",
+   "titulo": "matéria: nível intermediário",
+   "rota": "#/materia/lista-2",
+   "questoes": 10
+  },
+  {
+   "tema": "Propriedades da matéria",
+   "curto": "Matéria",
+   "lista": "Lista 3",
+   "titulo": "matéria: nível avançado",
+   "rota": "#/materia/lista-3",
+   "questoes": 10
+  }
+ ]
 }
