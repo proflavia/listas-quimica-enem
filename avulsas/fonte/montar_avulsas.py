@@ -36,6 +36,14 @@ LISTAS = [
        lista=('intermediaria', 'funções inorgânicas e pH: nível intermediário', 'Força de ácidos e bases, caráter de óxidos e sais, indicadores e o significado da escala de pH.',
               'Dez questões intermediárias: força de ácidos e bases, caráter ácido ou básico de óxidos e sais e contextos ambientais. Faça depois da lista básica.'),
        tools='TOOLS_INO', Q='Q_INO2', key='fqavulsa-ino-2-v1'),
+  dict(arq='nox-oxidante-redutor-1-basica', tema=('nox', 'NOX e oxirredução', 'e⁻', 'th-eletr', 'raio', 'circuito'),
+       lista=('basica', 'NOX e oxirredução: nível básico', 'Cálculo de NOX em substâncias e íons, oxidação × redução, agente oxidante e agente redutor.',
+              'Dez questões básicas: calcular o NOX, reconhecer quem se oxida e quem se reduz e apontar o agente oxidante e o redutor. As regras do NOX estão na caixa de ferramentas.'),
+       tools='TOOLS_NOX', Q='Q_NOX1', key='fqavulsa-nox-1-v1'),
+  dict(num=2, arq='nox-oxidante-redutor-2-intermediaria', tema=('nox', 'NOX e oxirredução', 'e⁻', 'th-eletr', 'raio', 'circuito'),
+       lista=('intermediaria', 'NOX e oxirredução: nível intermediário', 'NOX com vários átomos e em íons, peróxidos, elétrons transferidos, pilha, bafômetro e ciclos naturais.',
+              'Dez questões intermediárias, com duas etapas e contextos do cotidiano e do ambiente. Faça depois da lista básica.'),
+       tools='TOOLS_NOX', Q='Q_NOX2', key='fqavulsa-nox-2-v1'),
 ]
 
 def b64(caminho, mime):
