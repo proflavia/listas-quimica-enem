@@ -15,6 +15,8 @@ self.addEventListener('fetch', e => {
   const req = e.request;
   if (req.method !== 'GET') return;
   // Páginas: tenta a internet primeiro (pega a versão mais nova) e usa a cópia guardada se estiver offline.
+  // Listas avulsas (pasta avulsas/) não fazem parte do app: o navegador cuida delas sozinho.
+  if (new URL(req.url).pathname.includes('/avulsas/')) return;
   if (req.mode === 'navigate'){
     e.respondWith(fetch(req.url, { cache: 'no-cache' }).then(r => { const cp = r.clone(); caches.open(VERSAO).then(c => c.put('./index.html', cp)); return r; })
       .catch(() => caches.match('./index.html')));
