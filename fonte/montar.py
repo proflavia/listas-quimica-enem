@@ -1,7 +1,7 @@
 # Monta o app a partir dos arquivos desta pasta. Uso (na raiz do repositório):  python3 fonte/montar.py
 # Gera: index.html (o app), manifest.webmanifest (nome e cores do app instalado), listas.json (catálogo que a
 # planilha lê sozinha para criar as colunas) e atualiza a VERSAO do sw.js (os celulares baixam a versão nova).
-# Ordem do JavaScript: data.js → listas/*.js (ordem alfabética) → consulta.js (se existir) → site.js → engine_app.js → calc.js
+# Ordem do JavaScript: data.js → listas/*.js (ordem alfabética) → consulta.js (se existir) → site.js → engine_app.js → calc.js → ptab.js
 import os, json, glob, hashlib, re, subprocess, sys
 B = os.path.dirname(os.path.abspath(__file__)) + '/'
 R = B + '../'
@@ -9,7 +9,7 @@ app = json.load(open(B + 'app.json', encoding='utf-8'))
 ler = lambda n: open(n, encoding='utf-8').read()
 
 listas = sorted(glob.glob(B + 'listas/*.js'))
-ordem = [B + 'data.js'] + listas + ([B + 'consulta.js'] if os.path.exists(B + 'consulta.js') else []) + [B + 'site.js', B + 'engine_app.js', B + 'calc.js']
+ordem = [B + 'data.js'] + listas + ([B + 'consulta.js'] if os.path.exists(B + 'consulta.js') else []) + [B + 'site.js', B + 'engine_app.js', B + 'calc.js', B + 'ptab.js']
 js = '\n'.join(ler(n) for n in ordem)
 
 head = ler(B + 'head.html').replace('<title>Lista de Cinemática 9º Ano</title>', f'''<title>{app['titulo']}</title>
