@@ -123,8 +123,9 @@
     pn.hidden = !sim; fab.setAttribute('aria-expanded', String(sim));
     fab.classList.toggle('on', sim);
     fab.setAttribute('aria-label', sim ? 'Fechar a calculadora' : 'Abrir a calculadora');
-    if (sim) mostrar();
+    if (sim){ mostrar(); document.dispatchEvent(new CustomEvent('ferramenta', { detail: 'calc' })); }
   }
+  document.addEventListener('ferramenta', ev => { if (ev.detail !== 'calc' && !pn.hidden) abrir(false); });
   fab.onclick = () => abrir(pn.hidden);
   pn.querySelector('.calc-x').onclick = () => { abrir(false); fab.focus(); };
   pn.querySelector('.calc-teclas').addEventListener('click', e => { const b = e.target.closest('[data-k]'); if (b) tecla(b.dataset.k); });
