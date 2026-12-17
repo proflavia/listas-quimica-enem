@@ -15,11 +15,11 @@ const _r = (x, y, w, h, extra) => `<rect x="${x}" y="${y}" width="${w}" height="
 const _agua = 'var(--plot2)';
 
 /* L1 Q1: modelos de partículas */
-const FIG_PARTICULAS = fig('0 0 340 130', 'Três quadros com bolinhas que representam partículas de uma mesma substância. No modelo 1, poucas bolinhas bem afastadas e espalhadas por todo o quadro. No modelo 2, bolinhas encostadas e organizadas em fileiras regulares. No modelo 3, bolinhas próximas umas das outras, desordenadas, ocupando a parte de baixo do quadro.',
+const FIG_PARTICULAS = fig('0 0 340 130', 'Três quadros, cada um com 12 bolinhas que representam partículas de uma mesma substância. No modelo 1, as 12 bolinhas estão bem afastadas e espalhadas por todo o quadro. No modelo 2, as 12 bolinhas estão encostadas e organizadas em fileiras regulares. No modelo 3, as 12 bolinhas estão próximas umas das outras, desordenadas, ocupando a parte de baixo do quadro.',
   _r(8, 8, 100, 92, 'rx="6"') + _r(120, 8, 100, 92, 'rx="6"') + _r(232, 8, 100, 92, 'rx="6"') +
-  [[22, 26], [70, 20], [94, 50], [40, 62], [78, 84], [24, 88]].map(([x, y]) => _c(x, y)).join('') +
-  [0, 1, 2, 3, 4].map(i => [0, 1, 2, 3].map(j => _c(136 + i * 17, 38 + j * 16)).join('')).join('') +
-  [[246, 90], [259, 88], [272, 91], [286, 87], [300, 90], [316, 89], [252, 76], [266, 74], [281, 76], [296, 73], [311, 76], [258, 61], [274, 61], [290, 60], [305, 62]].map(([x, y]) => _c(x, y)).join('') +
+  [[20, 22], [52, 18], [90, 24], [34, 44], [72, 40], [97, 52], [18, 66], [55, 62], [83, 74], [30, 88], [64, 90], [96, 88]].map(([x, y]) => _c(x, y)).join('') +
+  [0, 1, 2, 3].map(i => [0, 1, 2].map(j => _c(144 + i * 17, 56 + j * 16)).join('')).join('') +
+  [[248, 90], [262, 88], [277, 91], [292, 87], [307, 90], [320, 88], [255, 76], [270, 74], [285, 77], [300, 73], [314, 76], [278, 61]].map(([x, y]) => _c(x, y)).join('') +
   _t(58, 120, 'modelo 1', 'pt-lab') + _t(170, 120, 'modelo 2', 'pt-lab') + _t(282, 120, 'modelo 3', 'pt-lab'), 340);
 
 /* L1 Q4: duas latas num tanque com água */

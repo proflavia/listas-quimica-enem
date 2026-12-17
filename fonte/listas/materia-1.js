@@ -3,7 +3,7 @@ const Q_MAT1 = [
   {
     nivel: 'básico',
     mod: 'Inédita. Modelo de partículas dos estados físicos (aula 01, estados físicos). H17: relacionar informações em diferentes linguagens.',
-    text: `Em um material didático, um professor representou a mesma substância em três estados físicos diferentes usando bolinhas para as partículas, como mostram os modelos abaixo.
+    text: `Em um material didático, um professor representou a mesma substância em três estados físicos diferentes usando bolinhas para as partículas, sempre com a mesma quantidade de partículas, como mostram os modelos abaixo.
       ${FIG_PARTICULAS}
       Os modelos que representam a substância nos estados sólido, líquido e gasoso são, respectivamente,`,
     opts: ['2, 3 e 1.', '1, 2 e 3.', '2, 1 e 3.', '3, 2 e 1.', '3, 1 e 2.'],
@@ -14,7 +14,7 @@ const Q_MAT1 = [
       ['Líquido', 'Partículas próximas, mas desordenadas e livres para escorregar umas sobre as outras, no fundo do recipiente: <b>modelo 3</b>. Volume próprio, forma do recipiente.'],
       ['Gasoso e resposta', 'Partículas afastadas, espalhadas por todo o espaço: <b>modelo 1</b>.<div class="eq"><span class="hl">2, 3 e 1</span></div>']
     ],
-    alt: 'Pense na energia: do sólido para o gás, as partículas ganham energia, se agitam mais e se afastam. Basta ordenar os quadros do mais "arrumado" para o mais "espalhado".',
+    alt: 'Pense na energia: do sólido para o gás, as partículas ganham energia, se agitam mais e se afastam. Basta ordenar os quadros do mais "arrumado" para o mais "espalhado". Repare que os três quadros têm 12 partículas: mudar de estado não cria nem destrói partículas, só muda a distância e a organização entre elas.',
     warn: erros([
       ['1, 2 e 3:', 'seguiu só a numeração dos quadros, sem olhar como as partículas estão distribuídas.'],
       ['2, 1 e 3:', 'acertou o sólido, mas trocou líquido e gás: no líquido as partículas continuam próximas.'],
